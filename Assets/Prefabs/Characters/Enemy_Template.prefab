@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3748285290919146083}
   - component: {fileID: 1467830479688031392}
   - component: {fileID: 5508758590488913031}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_Template
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137,7 +137,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8023440433673117920}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -170,7 +170,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3811437579819336852}
   - component: {fileID: 8464603198179301670}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

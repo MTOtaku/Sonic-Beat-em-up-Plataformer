@@ -8,10 +8,6 @@ namespace Stage {
 
         private void Awake(){
             health = GetComponent<Health>();
-            
-            if (health == null){
-                Debug.LogWarning($"{name} tem Hurtbox mas sem Health nele ou nos pais", this);
-            }
         }
         
         private void OnEnable(){

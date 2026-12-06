@@ -1,5 +1,4 @@
-﻿using Combat;
-using UnityEngine;
+﻿using UnityEngine;
 using Core.FSM;
 
 namespace Characters.Enemies {
@@ -7,7 +6,7 @@ namespace Characters.Enemies {
 
         private readonly EnemyController enemy;
         private float timer;
-        
+        private const float HitstunDuration = 0.4f;
         public EnemyHurtState(EnemyController enemy){
             this.enemy = enemy;
         }
@@ -20,7 +19,7 @@ namespace Characters.Enemies {
 
         public void Tick(){
             timer += Time.deltaTime;
-            if (timer >= 0.4f) { //este tempo posso colocar depois uma variavel de StunTimer que deve pegar uma propriedade de stun do ataque talvez
+            if (timer >= HitstunDuration) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
             }
         }

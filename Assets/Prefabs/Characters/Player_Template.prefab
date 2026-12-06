@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3510194185540014632}
   - component: {fileID: 3588411438324917155}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 2944390214109363919}
   - component: {fileID: 8098584030102968252}
   - component: {fileID: 2700733975639659739}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166,7 +166,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2767482934225544664}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,7 +205,7 @@ GameObject:
   - component: {fileID: 7635139375084160626}
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
   m_Icon: {fileID: 0}

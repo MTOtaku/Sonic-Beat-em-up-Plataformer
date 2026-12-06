@@ -1,5 +1,4 @@
-﻿using Characters.Player;
-using Characters.Shared;
+﻿using Characters.Shared;
 using Combat;
 using Core.FSM;
 using UnityEngine;
@@ -28,15 +27,15 @@ namespace Characters.Enemies {
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Visual = GetComponent<CharacterVisual>();
-            Health = GetComponentInChildren<Health>();
+            Health = GetComponent<Health>();
             Hitbox = GetComponentInChildren<Hitbox>();
             
             StateMachine = new StateMachine();
             IdleState = new EnemyIdleState(this);
             HurtState = new EnemyHurtState(this);
-            //WalkState = new PlayerWalkState(this);
-            //AirState = new PlayerAirState(this);
-            //AttackState = new PlayerAttackState(this);
+            //WalkState = new EnemyWalkState(this);
+            //AirState = new EnemyAirState(this);
+            //AttackState = new EnemyAttackState(this);
         }
 
         private void Start(){
