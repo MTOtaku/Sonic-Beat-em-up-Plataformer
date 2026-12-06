@@ -2,7 +2,6 @@
 using UnityEngine;
 
 namespace Combat {
-    [RequireComponent(typeof(Health))]
     public class Hurtbox : MonoBehaviour {
         
         private Health health;
