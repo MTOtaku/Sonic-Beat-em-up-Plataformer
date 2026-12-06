@@ -1,11 +1,11 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
+using Characters.Shared;
 
 namespace Characters.Player {
     [RequireComponent(typeof(CharacterMovement))]
     public class PlayerController : MonoBehaviour {
-        [SerializeField] private CharacterMovement movement;
+        private CharacterMovement movement;
 
         private void Awake(){
             movement = GetComponent<CharacterMovement>();

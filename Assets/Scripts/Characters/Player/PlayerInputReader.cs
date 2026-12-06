@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 namespace Characters.Player {
-    public class PlayerInput : MonoBehaviour {
+    public class PlayerInputReader : MonoBehaviour {
         
     }
 }
