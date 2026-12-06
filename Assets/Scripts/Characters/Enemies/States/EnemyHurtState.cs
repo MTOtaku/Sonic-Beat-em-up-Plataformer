@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Combat;
+using UnityEngine;
 using Core.FSM;
 
 namespace Characters.Enemies {
@@ -7,11 +8,18 @@ namespace Characters.Enemies {
         private readonly EnemyController enemy;
         private float timer;
         private const float HitstunDuration = 0.4f;
+        private HitData hitValue;
+        
+        
         public EnemyHurtState(EnemyController enemy){
             this.enemy = enemy;
         }
-        
-        public void Enter(){
+
+        public void SetHit(HitData hit){
+            hitValue = hit;
+        }
+
+    public void Enter(){
             enemy.Movement.Stop();
             timer = 0f;
             Debug.Log("Inimigo em Estado Atordoado");
