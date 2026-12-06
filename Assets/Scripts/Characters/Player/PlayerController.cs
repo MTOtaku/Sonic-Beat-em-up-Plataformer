@@ -34,7 +34,6 @@ namespace Characters.Player {
         private void Update(){
             Reader.ReadInput();
             StateMachine.Tick();
-            Debug.Log(StateMachine.CurrentState);
         }
     }
 }

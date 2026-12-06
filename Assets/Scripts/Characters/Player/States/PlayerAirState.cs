@@ -19,8 +19,11 @@ namespace Characters.Player {
                 else {
                     player.StateMachine.ChangeState(player.IdleState);
                 }
-                return; // Esta linha pelo proprio rider mostra cinza, pois não está fazendo nada, então pelo visto não preciso de return neste?
+                return;
             }
+            Vector2 input = player.Reader.MoveInput;
+            player.Movement.Move(input);
+            player.Visual.FaceDirection(input.x);
         }
         
         public void Exit(){}
