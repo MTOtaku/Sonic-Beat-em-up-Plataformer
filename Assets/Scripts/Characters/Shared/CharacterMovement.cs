@@ -1,22 +1,19 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace Characters.Shared {
     [RequireComponent(typeof(CharacterController))]
     public class CharacterMovement : MonoBehaviour {
 
-        [Header("Basic Settings")] [SerializeField]
-        private float moveSpeed = 10.0f;
-
+        [Header("Basic Settings")] 
+        [SerializeField] private float moveSpeed = 10.0f;
         [SerializeField] private float jumpHeight = 1.0f;
         [SerializeField] private float gravity = 30f;
-
+        
         public bool IsGrounded { get; private set; }
 
         private CharacterController controller;
-
-        // As 2 seguintes linhas eu não sei se são necessarias mesmo
-        private Vector3 moveDirection; // Posso usar o Vector3 Direto ou teria que pegar o Vector2 e converter pro 3?
+        
+        private Vector2 moveInput;
         private float verticalVelocity;
 
         private void Awake(){
@@ -24,32 +21,30 @@ namespace Characters.Shared {
         }
 
 
-        public void Move(Vector3 direction){
-            direction.y = 0f; // Pelo visto isso garante que não se mova no Y sem ser pulo
-            new Vector3(moveDirection.x, 0f, moveDirection.y);
+        public void Move(Vector2 input){
+            moveInput = input;
         }
 
         public void Jump(){
             if (IsGrounded) {
                 verticalVelocity =
-                    Mathf.Sqrt(2f * gravity *
-                               jumpHeight); // Provavelmente posso fazer de outra forma se for melhor, também mudar para double jump que com certeza terá
+                    Mathf.Sqrt(2f * gravity * jumpHeight);
             }
         }
 
         public void Stop(){
-            moveDirection = Vector3.zero;
+            moveInput = Vector2.zero;
         }
 
         void Update(){
             IsGrounded = controller.isGrounded;
 
             if (IsGrounded && verticalVelocity < 0f) {
-                verticalVelocity = -2f; // Não sei o porque disso, quero entender se pode remover ou tem que mudar isso
+                verticalVelocity = -2f;
             }
 
-            Vector3 horizontal = new Vector3(moveDirection.x, 0f, moveDirection.y);
-            if (horizontal.sqrMagnitude > 1f) { // Preciso entender o que é este sqrMagnitude
+            Vector3 horizontal = new Vector3(moveInput.x, 0f, moveInput.y);
+            if (horizontal.sqrMagnitude > 1f) {
                 horizontal.Normalize();
             }
 
