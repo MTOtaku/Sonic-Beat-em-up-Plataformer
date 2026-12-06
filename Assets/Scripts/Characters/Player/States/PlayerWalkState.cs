@@ -12,6 +12,11 @@ namespace Characters.Player {
         public void Enter(){ }
 
         public void Tick(){
+            if (player.Reader.AttackPressed) {
+                player.StateMachine.ChangeState(player.AttackState);
+                return;
+            }
+            
             if (!player.Movement.IsGrounded) {
                 player.StateMachine.ChangeState(player.AirState);
                 return;

@@ -15,6 +15,7 @@ namespace Characters.Player {
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
         public PlayerAirState AirState { get; private set; }
+        public PlayerAttackState AttackState { get; private set; }
         
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -25,6 +26,7 @@ namespace Characters.Player {
             IdleState = new PlayerIdleState(this);
             WalkState = new PlayerWalkState(this);
             AirState = new PlayerAirState(this);
+            AttackState = new PlayerAttackState(this);
         }
 
         private void Start(){
