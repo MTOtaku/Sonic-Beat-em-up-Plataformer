@@ -10,7 +10,8 @@ namespace Characters.Shared {
         [SerializeField] private float gravity = 30f;
         
         public bool IsGrounded { get; private set; }
-
+        public float VerticalVelocity => verticalVelocity;
+        
         private CharacterController controller;
         
         private Vector2 moveInput;
