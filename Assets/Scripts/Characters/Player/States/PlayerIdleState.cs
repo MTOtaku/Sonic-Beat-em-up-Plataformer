@@ -18,7 +18,12 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-
+            
+            if (player.Reader.AttackPressed) {
+                player.StateMachine.ChangeState(player.AttackState);
+                return;
+            }
+            
             if (player.Reader.JumpPressed) {
                 player.Movement.Jump();
                 player.StateMachine.ChangeState(player.AirState);
