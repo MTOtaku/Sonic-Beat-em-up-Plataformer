@@ -12,9 +12,8 @@ namespace Characters.Shared {
                 return;
             }
             FacingDirection = (int)Mathf.Sign(x);
-            Vector3 scale = visual.localScale;
-            scale.x = Mathf.Abs(scale.x) * FacingDirection;
-            visual.localScale = scale;
+            float yRotation = FacingDirection == 1 ? 0f : 180f;
+            visual.localRotation = Quaternion.Euler(0f, yRotation, 0f);
         }
 
         public void FaceTarget(Vector3 targetPosition){
