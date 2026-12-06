@@ -9,7 +9,6 @@ namespace Characters.Player {
         private float timer;
         private int comboIndex;
         private bool nextHitBuffered;
-        private HitData hit;
 
         public PlayerAttackState(PlayerController player){
             this.player = player;

@@ -4,22 +4,21 @@ using Core.FSM;
 
 namespace Characters.Enemies {
     public class EnemyHurtState : IState {
-
         private readonly EnemyController enemy;
         private float timer;
         private const float HitstunDuration = 0.4f;
-        private HitData hitValue;
-        
-        
+        private HitData currentHit;
+
+
         public EnemyHurtState(EnemyController enemy){
             this.enemy = enemy;
         }
 
         public void SetHit(HitData hit){
-            hitValue = hit;
+            currentHit = hit;
         }
 
-    public void Enter(){
+        public void Enter(){
             enemy.Movement.Stop();
             timer = 0f;
             Debug.Log("Inimigo em Estado Atordoado");
@@ -27,13 +26,12 @@ namespace Characters.Enemies {
 
         public void Tick(){
             timer += Time.deltaTime;
-            if (timer >= HitstunDuration) {
+            if (timer >= currentHit.Hitstun) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
             }
         }
 
         public void Exit(){
-
         }
     }
 }
