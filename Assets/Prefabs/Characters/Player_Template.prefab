@@ -102,7 +102,6 @@ GameObject:
   - component: {fileID: 2944390214109363919}
   - component: {fileID: 8098584030102968252}
   - component: {fileID: 2700733975639659739}
-  - component: {fileID: 955504288055183797}
   m_Layer: 0
   m_Name: Hitbox
   m_TagString: Untagged
@@ -158,33 +157,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7f81f384541449e885ec808fd34b750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hitbox
---- !u!54 &955504288055183797
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7225355065338134740}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &7942181744270269605
 GameObject:
   m_ObjectHideFlags: 0

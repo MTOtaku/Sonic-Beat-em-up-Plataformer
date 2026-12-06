@@ -2,39 +2,50 @@
 using UnityEngine;
 
 namespace Combat {
-    [RequireComponent(typeof(Collider))]
+    [RequireComponent(typeof(BoxCollider))]
     public class Hitbox : MonoBehaviour {
-        
-        private Collider hitboxCollider;
+
+        private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
         private int currentDamage;
+        private bool isActive;
 
         private void Awake(){
-            hitboxCollider = GetComponent<Collider>();
-            hitboxCollider.isTrigger = true;
-            hitboxCollider.enabled = false;
+            box = GetComponent<BoxCollider>();
+            box.isTrigger = true;
         }
 
         public void Activate(int damage){
             currentDamage = damage;
             alreadyHit.Clear();
-            hitboxCollider.enabled = true;
+            isActive = true;
         }
 
         public void Deactivate(){
-            hitboxCollider.enabled = false;
+            isActive = false;
         }
 
-        private void OnTriggerEnter(Collider other){
-            if (!other.TryGetComponent(out Hurtbox hurtbox)) {
+        private void FixedUpdate(){
+            if (!isActive) {
                 return;
             }
 
-            if (!alreadyHit.Add(hurtbox)) {
-                return;
-            }
+            Vector3 center = box.transform.TransformPoint(box.center);
+            Vector3 halfExtents = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
 
-            hurtbox.TakeHit(currentDamage);
+            Collider[] hits = Physics.OverlapBox(center, halfExtents, box.transform.rotation);
+
+            foreach (Collider hit in hits) {
+                if (!hit.TryGetComponent(out Hurtbox hurtbox)) {
+                    continue;
+                }
+
+                if (!alreadyHit.Add(hurtbox)) {
+                    continue;
+                }
+
+                hurtbox.TakeHit(currentDamage);
+            }
         }
     }
 }
