@@ -14,6 +14,17 @@ namespace Characters.Player {
         }
 
         public void Tick(){
+            if (!player.Movement.IsGrounded) {
+                player.StateMachine.ChangeState(player.AirState);
+                return;
+            }
+
+            if (player.Reader.JumpPressed) {
+                player.Movement.Jump();
+                player.StateMachine.ChangeState(player.AirState);
+                return;
+            }
+
             if (player.Reader.MoveInput != Vector2.zero) {
                 player.StateMachine.ChangeState(player.WalkState);
             }
