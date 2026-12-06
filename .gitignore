@@ -112,3 +112,10 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# JetBrains Rider
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
