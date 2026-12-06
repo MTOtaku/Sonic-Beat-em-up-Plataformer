@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3510194185540014632}
   - component: {fileID: 3588411438324917155}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 388562874, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
+  m_Sprite: {fileID: -8767712288308047333, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 2944390214109363919}
   - component: {fileID: 8098584030102968252}
   - component: {fileID: 2700733975639659739}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166,7 +166,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2767482934225544664}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,10 +201,11 @@ GameObject:
   - component: {fileID: 770215222668819757}
   - component: {fileID: 5123459393519977033}
   - component: {fileID: 6595776283559351644}
+  - component: {fileID: 602970973661815630}
   - component: {fileID: 7635139375084160626}
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -245,7 +246,7 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 1
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
@@ -267,6 +268,19 @@ MonoBehaviour:
   moveSpeed: 10
   jumpHeight: 1
   gravity: 25
+--- !u!114 &602970973661815630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b60d71df27e4d44a23d1f5183003105, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Health
+  maxHealth: 100
 --- !u!114 &7635139375084160626
 MonoBehaviour:
   m_ObjectHideFlags: 0
