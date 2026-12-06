@@ -19,6 +19,10 @@ namespace Characters.Player {
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         
+        [SerializeField] private ComboAction[] groundCombo;
+        
+        public ComboAction[] GroundCombo => groundCombo;
+        
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Reader = GetComponent<PlayerInputReader>();

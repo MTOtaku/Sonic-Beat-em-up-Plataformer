@@ -1,10 +1,9 @@
-﻿using UnityEngine;
+﻿using Combat;
+using UnityEngine;
 using Core.FSM;
 
 namespace Characters.Player {
     public class PlayerAttackState : IState {
-        // temporario, depois transformar em ComboAction
-        private static readonly float[] Durations = { 0.3f, 0.3f, 0.5f };
 
         private readonly PlayerController player;
         private float timer;
@@ -14,7 +13,7 @@ namespace Characters.Player {
         public PlayerAttackState(PlayerController player){
             this.player = player;
         }
-        
+
         public void Enter(){
             player.Movement.Stop();
             StartHit(0);
@@ -27,11 +26,13 @@ namespace Characters.Player {
 
             timer += Time.deltaTime;
 
-            if (timer < Durations[comboIndex]) {
+            ComboAction currentHit = player.GroundCombo[comboIndex];
+
+            if (timer < currentHit.Duration) {
                 return;
             }
 
-            bool hasNextHit = comboIndex < Durations.Length - 1;
+            bool hasNextHit = comboIndex < player.GroundCombo.Length - 1;
 
             if (nextHitBuffered && hasNextHit) {
                 StartHit(comboIndex + 1);
@@ -54,8 +55,11 @@ namespace Characters.Player {
             comboIndex = hitIndex;
             timer = 0f;
             nextHitBuffered = false;
-            player.Hitbox.Activate();
-            Debug.Log($"Golpe {comboIndex + 1}");
+
+            ComboAction currentHit = player.GroundCombo[comboIndex];
+            player.Hitbox.Activate(currentHit.Damage);
+
+            Debug.Log($"Golpe {comboIndex + 1}: {currentHit.name}");
         }
     }
 }

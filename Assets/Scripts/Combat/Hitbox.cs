@@ -4,11 +4,10 @@ using UnityEngine;
 namespace Combat {
     [RequireComponent(typeof(Collider))]
     public class Hitbox : MonoBehaviour {
-
-        [SerializeField] private int damage = 10;
-
+        
         private Collider hitboxCollider;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
+        private int currentDamage;
 
         private void Awake(){
             hitboxCollider = GetComponent<Collider>();
@@ -16,7 +15,8 @@ namespace Combat {
             hitboxCollider.enabled = false;
         }
 
-        public void Activate(){
+        public void Activate(int damage){
+            currentDamage = damage;
             alreadyHit.Clear();
             hitboxCollider.enabled = true;
         }
@@ -34,7 +34,7 @@ namespace Combat {
                 return;
             }
 
-            hurtbox.TakeHit(damage);
+            hurtbox.TakeHit(currentDamage);
         }
     }
 }
