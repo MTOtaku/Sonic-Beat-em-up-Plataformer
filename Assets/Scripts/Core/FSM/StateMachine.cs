@@ -1,7 +1,4 @@
-using UnityEngine;
-using Core.Statemachine;
-
-namespace Core.StateMachine {
+namespace Core.FSM {
     public class StateMachine {
 
         public IState CurrentState { get; private set; }

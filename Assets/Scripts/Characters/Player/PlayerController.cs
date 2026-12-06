@@ -1,29 +1,37 @@
 ﻿using UnityEngine;
 using Characters.Shared;
+using Core.FSM;
 
 namespace Characters.Player {
     [RequireComponent(typeof(CharacterMovement))]
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(CharacterVisual))]
     public class PlayerController : MonoBehaviour {
-        private CharacterMovement movement;
-        private PlayerInputReader reader;
-        private CharacterVisual visual;
+        public CharacterMovement Movement;
+        public PlayerInputReader Reader;
+        public CharacterVisual Visual;
+        
+        public StateMachine StateMachine { get; private set; }
+        public PlayerIdleState IdleState { get; private set; }
+        public PlayerWalkState WalkState { get; private set; }
+        
         private void Awake(){
-            movement = GetComponent<CharacterMovement>();
-            reader = GetComponent<PlayerInputReader>();
-            visual = GetComponent<CharacterVisual>();
+            Movement = GetComponent<CharacterMovement>();
+            Reader = GetComponent<PlayerInputReader>();
+            Visual = GetComponent<CharacterVisual>();
+            
+            StateMachine = new StateMachine();
+            IdleState = new PlayerIdleState(this);
+            WalkState = new PlayerWalkState(this);
         }
 
+        public void Start(){
+            StateMachine.ChangeState(IdleState);
+        }
+        
         private void Update(){
-            reader.ReadInput();
-            visual.FaceDirection(reader.MoveInput.x);
-            // Temporário: depois isso vai para os estados
-            movement.Move(reader.MoveInput);
-
-            if (reader.JumpPressed) {
-                movement.Jump();
-            }
+            Reader.ReadInput();
+            StateMachine.Tick();
         }
     }
 }
