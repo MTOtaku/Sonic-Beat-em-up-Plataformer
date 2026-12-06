@@ -1,5 +1,4 @@
-﻿using Unity.Mathematics;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Characters.Shared {
     public class CharacterVisual : MonoBehaviour {
@@ -10,11 +9,11 @@ namespace Characters.Shared {
 
         public void FaceDirection(float x){
             if (Mathf.Approximately(x, 0f)) {
-                FacingDirection = (int)Mathf.Sign(x);
-                
+                return;
             }
+            FacingDirection = (int)Mathf.Sign(x);
             Vector3 scale = visual.localScale;
-            scale.x = Mathf.Abs(x) * FacingDirection;
+            scale.x = Mathf.Abs(scale.x) * FacingDirection;
             visual.localScale = scale;
         }
 

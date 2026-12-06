@@ -4,6 +4,7 @@ using Characters.Shared;
 namespace Characters.Player {
     [RequireComponent(typeof(CharacterMovement))]
     [RequireComponent(typeof(PlayerInputReader))]
+    [RequireComponent(typeof(CharacterVisual))]
     public class PlayerController : MonoBehaviour {
         private CharacterMovement movement;
         private PlayerInputReader reader;
