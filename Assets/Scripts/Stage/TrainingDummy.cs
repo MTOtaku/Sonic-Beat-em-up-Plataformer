@@ -2,11 +2,16 @@
 using Characters.Shared;
 
 namespace Stage {
+    [RequireComponent(typeof(Health))]
     public class TrainingDummy : MonoBehaviour {
         private Health health;
 
         private void Awake(){
             health = GetComponent<Health>();
+            
+            if (health == null){
+                Debug.LogWarning($"{name} tem Hurtbox mas sem Health nele ou nos pais", this);
+            }
         }
         
         private void OnEnable(){
