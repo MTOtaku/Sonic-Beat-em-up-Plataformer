@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Core.FSM;
+using Combat;
 
 namespace Characters.Player {
     public class PlayerAttackState : IState {
@@ -12,10 +13,13 @@ namespace Characters.Player {
         public PlayerAttackState(PlayerController player){
             this.player = player;
         }
-
+        
+        
+        
         public void Enter(){
             player.Movement.Stop();
             timer = 0f;
+            player.Hitbox.Activate();
         }
 
         public void Tick(){
@@ -32,6 +36,8 @@ namespace Characters.Player {
             }
         }
 
-        public void Exit(){ }
+        public void Exit(){
+            player.Hitbox.Deactivate();
+        }
     }
 }
