@@ -1,6 +1,5 @@
 using UnityEngine;
 
-public class Statemachine
-{
+public class StateMachine {
     
 }
