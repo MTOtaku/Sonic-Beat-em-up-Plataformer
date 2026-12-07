@@ -8,6 +8,7 @@ namespace Characters.Shared {
         [SerializeField] private float moveSpeed = 10.0f;
         [SerializeField] private float jumpHeight = 1.0f;
         [SerializeField] private float gravity = 30f;
+        [SerializeField] private float knockbackDeceleration = 20f;
         
         public bool IsGrounded { get; private set; }
         public float VerticalVelocity => verticalVelocity;
@@ -16,6 +17,7 @@ namespace Characters.Shared {
         
         private Vector2 moveInput;
         private float verticalVelocity;
+        private Vector3 knockbackVelocity;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -37,6 +39,10 @@ namespace Characters.Shared {
             moveInput = Vector2.zero;
         }
 
+        public void ApplyKnockback(Vector3 force){
+            knockbackVelocity = force;
+        }
+        
         void Update(){
             IsGrounded = controller.isGrounded;
 
@@ -49,9 +55,13 @@ namespace Characters.Shared {
                 horizontal.Normalize();
             }
 
+            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
+            
             verticalVelocity -= gravity * Time.deltaTime;
-            Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity);
+            Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
             controller.Move(finalMove * Time.deltaTime);
+            
+            
         }
     }
 }

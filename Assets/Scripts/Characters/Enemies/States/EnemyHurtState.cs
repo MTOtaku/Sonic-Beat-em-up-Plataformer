@@ -6,7 +6,6 @@ namespace Characters.Enemies {
     public class EnemyHurtState : IState {
         private readonly EnemyController enemy;
         private float timer;
-        private const float HitstunDuration = 0.4f;
         private HitData currentHit;
 
 
@@ -20,6 +19,7 @@ namespace Characters.Enemies {
 
         public void Enter(){
             enemy.Movement.Stop();
+            enemy.Movement.ApplyKnockback(currentHit.Knockback);
             timer = 0f;
             Debug.Log("Inimigo em Estado Atordoado");
         }
