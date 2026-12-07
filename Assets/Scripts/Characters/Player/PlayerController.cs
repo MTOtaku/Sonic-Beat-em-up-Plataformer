@@ -7,11 +7,13 @@ namespace Characters.Player {
     [RequireComponent(typeof(CharacterMovement))]
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(CharacterVisual))]
+    [RequireComponent(typeof(CharacterAnimator))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
         public CharacterVisual Visual { get; private set; }
         public Hitbox Hitbox { get; private set; }
+        public CharacterAnimator CharacterAnimator { get; private set; }
         
         public StateMachine StateMachine { get; private set; }
         public PlayerIdleState IdleState { get; private set; }
@@ -28,6 +30,7 @@ namespace Characters.Player {
             Reader = GetComponent<PlayerInputReader>();
             Visual = GetComponent<CharacterVisual>();
             Hitbox = GetComponentInChildren<Hitbox>();
+            CharacterAnimator = GetComponent<CharacterAnimator>();
             
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);

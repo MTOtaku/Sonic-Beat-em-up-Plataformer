@@ -9,7 +9,9 @@ namespace Characters.Player {
             this.player = player;
         }
 
-        public void Enter(){ }
+        public void Enter(){
+            player.CharacterAnimator.Play("Walk");
+        }
 
         public void Tick(){
             if (!player.Movement.IsGrounded) {

@@ -4,12 +4,15 @@ using Core.FSM;
 namespace Characters.Player {
     public class PlayerAirState : IState {
         private readonly PlayerController player;
-
+        private bool isFalling;
         public PlayerAirState(PlayerController player){
             this.player = player;
         }
 
-        public void Enter(){ }
+        public void Enter(){
+            isFalling = player.Movement.VerticalVelocity <= 0;
+            player.CharacterAnimator.Play(isFalling ? "Fall" : "Jump");
+        }
 
         public void Tick(){
             if (player.Movement.IsGrounded && player.Movement.VerticalVelocity <= 0) {
@@ -24,6 +27,13 @@ namespace Characters.Player {
             Vector2 input = player.Reader.MoveInput;
             player.Movement.Move(input);
             player.Visual.FaceDirection(input.x);
+            
+            bool fallingNow = player.Movement.VerticalVelocity <= 0;
+
+            if (fallingNow && !isFalling) {
+                isFalling = true;
+                player.CharacterAnimator.Play("Fall");
+            }
         }
         
         public void Exit(){}
