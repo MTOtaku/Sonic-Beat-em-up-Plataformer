@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b2f24dd069b45beafd5764d0b7d3b5e, type: 3}
   m_Name: Punch2
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
-  <Duration>k__BackingField: 0.3
   <Damage>k__BackingField: 10
   <HitstunDuration>k__BackingField: 0.4
   <KnockbackForce>k__BackingField: 1
+  <Animation>k__BackingField: {fileID: 7400000, guid: 413f14bae356c5f4793cf92f53915147, type: 2}
