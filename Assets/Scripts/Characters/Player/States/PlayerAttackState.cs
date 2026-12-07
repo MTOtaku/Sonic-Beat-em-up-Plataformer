@@ -13,7 +13,6 @@ namespace Characters.Player {
         public PlayerAttackState(PlayerController player){
             this.player = player;
         }
-
         public void Enter(){
             player.Movement.Stop();
             StartHit(0);
@@ -57,7 +56,7 @@ namespace Characters.Player {
             nextHitBuffered = false;
 
             ComboAction currentHit = player.GroundCombo[comboIndex];
-            player.Hitbox.Activate(currentHit.Damage);
+            player.Hitbox.Activate(currentHit);
 
             Debug.Log($"Golpe {comboIndex + 1}: {currentHit.name}");
         }

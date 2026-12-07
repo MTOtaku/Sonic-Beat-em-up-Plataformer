@@ -1,0 +1,9 @@
+﻿using UnityEngine;
+
+namespace Combat {
+    public struct HitData {
+        public int Damage;
+        public float Hitstun;
+        public Vector3 Knockback;
+    }
+}

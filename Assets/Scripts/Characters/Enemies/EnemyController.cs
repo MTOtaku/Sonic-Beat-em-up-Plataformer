@@ -11,6 +11,7 @@ namespace Characters.Enemies {
         public CharacterMovement Movement { get; private set; }
         public CharacterVisual Visual { get; private set; }
         public Hitbox Hitbox { get; private set; }
+        public Hurtbox Hurtbox { get; private set; }
         public Health Health { get; private set; }
         
         public StateMachine StateMachine { get; private set; }
@@ -29,6 +30,7 @@ namespace Characters.Enemies {
             Visual = GetComponent<CharacterVisual>();
             Health = GetComponent<Health>();
             Hitbox = GetComponentInChildren<Hitbox>();
+            Hurtbox = GetComponentInChildren<Hurtbox>();
             
             StateMachine = new StateMachine();
             IdleState = new EnemyIdleState(this);
@@ -47,16 +49,17 @@ namespace Characters.Enemies {
         }
         
         private void OnEnable(){
-            Health.Damaged += OnDamaged;
+            Hurtbox.Hit += OnHit;
             Health.Died += OnDied;
         }
 
         private void OnDisable(){
-            Health.Damaged -= OnDamaged;
+            Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
         }
 
-        private void OnDamaged(int amount){
+        private void OnHit(HitData hit){
+            HurtState.SetHit(hit);
             StateMachine.ChangeState(HurtState);
         }
 

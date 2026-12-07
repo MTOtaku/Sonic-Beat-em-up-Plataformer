@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Duration>k__BackingField: 0.5
   <Damage>k__BackingField: 25
+  <HitstunDuration>k__BackingField: 0.6
+  <KnockbackForce>k__BackingField: 6

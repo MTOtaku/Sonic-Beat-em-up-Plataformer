@@ -11,6 +11,7 @@ namespace Characters.Player {
 
         public void Enter(){
             player.Movement.Stop();
+            player.CharacterAnimator.Play("Idle");
         }
 
         public void Tick(){

@@ -4,19 +4,18 @@ using UnityEngine;
 namespace Combat {
     [RequireComponent(typeof(BoxCollider))]
     public class Hitbox : MonoBehaviour {
-
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
-        private int currentDamage;
         private bool isActive;
+        private ComboAction currentAction;
 
         private void Awake(){
             box = GetComponent<BoxCollider>();
             box.isTrigger = true;
         }
 
-        public void Activate(int damage){
-            currentDamage = damage;
+        public void Activate(ComboAction action){
+            currentAction = action;
             alreadyHit.Clear();
             isActive = true;
         }
@@ -35,8 +34,8 @@ namespace Combat {
 
             Collider[] hits = Physics.OverlapBox(center, halfExtents, box.transform.rotation);
 
-            foreach (Collider hit in hits) {
-                if (!hit.TryGetComponent(out Hurtbox hurtbox)) {
+            foreach (Collider other in hits) {
+                if (!other.TryGetComponent(out Hurtbox hurtbox)) {
                     continue;
                 }
 
@@ -44,7 +43,12 @@ namespace Combat {
                     continue;
                 }
 
-                hurtbox.TakeHit(currentDamage);
+                HitData hit = new HitData {
+                    Damage = currentAction.Damage,
+                    Hitstun = currentAction.HitstunDuration,
+                    Knockback = box.transform.right * currentAction.KnockbackForce
+                };
+                hurtbox.TakeHit(hit);
             }
         }
     }
