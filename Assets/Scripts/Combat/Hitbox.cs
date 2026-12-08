@@ -14,9 +14,13 @@ namespace Combat {
             box.isTrigger = true;
         }
 
-        public void Activate(ComboAction action){
+        public void Prepare(ComboAction action){
             currentAction = action;
             alreadyHit.Clear();
+            isActive = false;
+        }
+
+        public void Activate(){
             isActive = true;
         }
 

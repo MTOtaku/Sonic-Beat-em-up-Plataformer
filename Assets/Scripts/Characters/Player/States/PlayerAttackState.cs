@@ -55,7 +55,7 @@ namespace Characters.Player {
             nextHitBuffered = false;
 
             ComboAction currentHit = player.GroundCombo[comboIndex];
-            player.Hitbox.Activate(currentHit);
+            player.Hitbox.Prepare(currentHit);
             player.CharacterAnimator.Play(currentHit.Animation.name);
 
             Debug.Log($"Golpe {comboIndex + 1}: {currentHit.name}");
