@@ -592,11 +592,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 780740561526202836, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+      propertyPath: groundCombo.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 780740561526202836, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+      propertyPath: 'groundCombo.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
     - target: {fileID: 8959358100915691096, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_Name
       value: Player_Template
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1363581207159978409, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
