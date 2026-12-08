@@ -17,7 +17,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ce0d3cf12c098164db04b4fbf783d340, type: 2}
   - {fileID: 11400000, guid: 77ca8482856cbcc4f80a43b8f089b9b4, type: 2}
   - {fileID: 11400000, guid: 642eaf73d7ad56849866be009b152c67, type: 2}
-  - {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
+  - {fileID: 11400000, guid: c581ee4c55f290640bd1cf7257b5b470, type: 2}
   <UpFinisher>k__BackingField: {fileID: 11400000, guid: 4fec77feba2161949b3697b893af2cce, type: 2}
-  <SideFinisher>k__BackingField: {fileID: 11400000, guid: 57e62caa510dbc042a7af7758c1c88a0, type: 2}
+  <ForwardFinisher>k__BackingField: {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
+  <BackFinisher>k__BackingField: {fileID: 11400000, guid: a2368030d2fe1ba4590308355342a1e1, type: 2}
   <DownFinisher>k__BackingField: {fileID: 11400000, guid: 9ef3de73dce582f4792ad3ad3229c9ce, type: 2}
