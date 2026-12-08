@@ -21,9 +21,8 @@ namespace Characters.Player {
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         
-        [SerializeField] private ComboAction[] groundCombo;
-        
-        public ComboAction[] GroundCombo => groundCombo;
+        [SerializeField] private MoveSet moveSet;
+        public MoveSet MoveSet => moveSet;
         
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();

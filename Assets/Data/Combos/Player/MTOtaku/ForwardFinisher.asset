@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b2f24dd069b45beafd5764d0b7d3b5e, type: 3}
-  m_Name: Punch4
+  m_Name: ForwardFinisher
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
-  <Damage>k__BackingField: 10
-  <HitstunDuration>k__BackingField: 0.4
-  <KnockbackForce>k__BackingField: 1
-  <Animation>k__BackingField: {fileID: 7400000, guid: d30a0caa9f0b2ed46bbdcef6a9b50c74, type: 2}
+  <Damage>k__BackingField: 25
+  <HitstunDuration>k__BackingField: 0.6
+  <Knockback>k__BackingField: {x: 15, y: 0}
+  <KnockbackPower>k__BackingField: 4
+  <Animation>k__BackingField: {fileID: 7400000, guid: 1004b1a39f10a744a80febbc2a776514, type: 2}

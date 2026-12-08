@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b2f24dd069b45beafd5764d0b7d3b5e, type: 3}
-  m_Name: Punch1
+  m_Name: BackFinisher
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
-  <Damage>k__BackingField: 10
-  <HitstunDuration>k__BackingField: 0.3
-  <KnockbackForce>k__BackingField: 1
-  <Animation>k__BackingField: {fileID: 7400000, guid: dcb71c3b59bffe448b864aad4b1b7d28, type: 2}
+  <Damage>k__BackingField: 25
+  <HitstunDuration>k__BackingField: 0.6
+  <Knockback>k__BackingField: {x: -15, y: 0}
+  <KnockbackPower>k__BackingField: 4
+  <Animation>k__BackingField: {fileID: 7400000, guid: 4bc33702237f55842ace44e22a4fa66c, type: 2}
