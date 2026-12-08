@@ -5,5 +5,6 @@ namespace Combat {
         public int Damage;
         public float Hitstun;
         public Vector3 Knockback;
+        public int Power;
     }
 }

@@ -2,7 +2,8 @@
     public enum AttackDirection {
         Neutral,
         Up,
-        Side,
+        Forward,
+        Back,
         Down
     }
 }

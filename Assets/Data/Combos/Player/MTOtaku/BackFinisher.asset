@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b2f24dd069b45beafd5764d0b7d3b5e, type: 3}
-  m_Name: Finisher
+  m_Name: BackFinisher
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 25
   <HitstunDuration>k__BackingField: 0.6

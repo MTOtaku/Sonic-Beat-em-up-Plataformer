@@ -58,9 +58,6 @@ namespace Characters.Player {
 
             AttackDirection direction = ReadDirection(input);
 
-            if (direction == AttackDirection.Side) {
-                player.Visual.FaceDirection(input.x);
-            }
 
             currentAction = ChooseAction(hitIndex, direction);
 
@@ -79,7 +76,8 @@ namespace Characters.Player {
                 return input.y > 0 ? AttackDirection.Up : AttackDirection.Down;
             }
 
-            return AttackDirection.Side;
+            bool holdingForward = input.x * player.Visual.FacingDirection > 0f;
+            return holdingForward ? AttackDirection.Forward : AttackDirection.Back;
         }
 
         private ComboAction ChooseAction(int hitIndex, AttackDirection direction){
@@ -96,8 +94,11 @@ namespace Characters.Player {
                 case AttackDirection.Up:
                     finisher = moveSet.UpFinisher;
                     break;
-                case AttackDirection.Side:
-                    finisher = moveSet.SideFinisher;
+                case AttackDirection.Forward:
+                    finisher = moveSet.ForwardFinisher;
+                    break;
+                case AttackDirection.Back:
+                    finisher = moveSet.BackFinisher;
                     break;
                 case AttackDirection.Down:
                     finisher = moveSet.DownFinisher;

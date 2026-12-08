@@ -7,6 +7,8 @@ namespace Combat {
         [field: SerializeField] public int Damage { get; private set; } = 10;
         [field: SerializeField] public float HitstunDuration { get; private set; } = 0.4f;
         [field: SerializeField] public Vector2 Knockback { get; private set; } =  Vector2.zero;
+        
+        [field: SerializeField] public int KnockbackPower { get; private set; } = 1;
         [field: SerializeField] public AnimationClip Animation { get; private set; }
 
         public float Duration => Animation.length;

@@ -50,7 +50,8 @@ namespace Combat {
                 HitData hit = new HitData {
                     Damage = currentAction.Damage,
                     Hitstun = currentAction.HitstunDuration,
-                    Knockback = box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y
+                    Knockback = box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y,
+                    Power = currentAction.KnockbackPower
                 };
                 hurtbox.TakeHit(hit);
             }
