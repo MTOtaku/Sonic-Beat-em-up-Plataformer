@@ -4,36 +4,38 @@ using Core.FSM;
 
 namespace Characters.Player {
     public class PlayerAttackState : IState {
-
         private readonly PlayerController player;
         private float timer;
         private int comboIndex;
         private bool nextHitBuffered;
+        private ComboAction currentAction;
+        private Vector2 bufferedInput;
+
         public PlayerAttackState(PlayerController player){
             this.player = player;
         }
+
         public void Enter(){
             player.Movement.Stop();
-            StartHit(0);
+            StartHit(0, player.Reader.MoveInput);
         }
 
         public void Tick(){
             if (player.Reader.AttackPressed) {
                 nextHitBuffered = true;
+                bufferedInput = player.Reader.MoveInput;
             }
 
             timer += Time.deltaTime;
 
-            ComboAction currentHit = player.GroundCombo[comboIndex];
-
-            if (timer < currentHit.Duration) {
+            if (timer < currentAction.Duration) {
                 return;
             }
 
-            bool hasNextHit = comboIndex < player.GroundCombo.Length - 1;
+            bool hasNextHit = comboIndex < player.MoveSet.GroundCombo.Length - 1;
 
             if (nextHitBuffered && hasNextHit) {
-                StartHit(comboIndex + 1);
+                StartHit(comboIndex + 1, bufferedInput);
                 return;
             }
 
@@ -49,16 +51,60 @@ namespace Characters.Player {
             player.Hitbox.Deactivate();
         }
 
-        private void StartHit(int hitIndex){
+        private void StartHit(int hitIndex, Vector2 input){
             comboIndex = hitIndex;
             timer = 0f;
             nextHitBuffered = false;
 
-            ComboAction currentHit = player.GroundCombo[comboIndex];
-            player.Hitbox.Prepare(currentHit);
-            player.CharacterAnimator.Play(currentHit.Animation.name);
+            AttackDirection direction = ReadDirection(input);
 
-            Debug.Log($"Golpe {comboIndex + 1}: {currentHit.name}");
+            if (direction == AttackDirection.Side) {
+                player.Visual.FaceDirection(input.x);
+            }
+
+            currentAction = ChooseAction(hitIndex, direction);
+
+            player.Hitbox.Prepare(currentAction);
+            player.CharacterAnimator.Play(currentAction.Animation.name);
+
+            Debug.Log($"Golpe {comboIndex + 1}: {currentAction.name}");
+        }
+
+        private AttackDirection ReadDirection(Vector2 input){
+            if (input.sqrMagnitude < 0.25f) {
+                return AttackDirection.Neutral;
+            }
+
+            if (Mathf.Abs(input.y) > Mathf.Abs(input.x)) {
+                return input.y > 0 ? AttackDirection.Up : AttackDirection.Down;
+            }
+
+            return AttackDirection.Side;
+        }
+
+        private ComboAction ChooseAction(int hitIndex, AttackDirection direction){
+            MoveSet moveSet = player.MoveSet;
+            bool isLastHit = hitIndex == moveSet.GroundCombo.Length - 1;
+
+            if (!isLastHit) {
+                return moveSet.GroundCombo[hitIndex];
+            }
+
+            ComboAction finisher = null;
+
+            switch (direction) {
+                case AttackDirection.Up:
+                    finisher = moveSet.UpFinisher;
+                    break;
+                case AttackDirection.Side:
+                    finisher = moveSet.SideFinisher;
+                    break;
+                case AttackDirection.Down:
+                    finisher = moveSet.DownFinisher;
+                    break;
+            }
+
+            return finisher != null ? finisher : moveSet.GroundCombo[hitIndex];
         }
     }
 }

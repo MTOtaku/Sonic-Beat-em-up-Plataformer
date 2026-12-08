@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4065ee0366d544feb38e94f5bf7359d7, type: 3}
+  m_Name: MTOtaku_MoveSet
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.MoveSet
+  <GroundCombo>k__BackingField:
+  - {fileID: 11400000, guid: 6987be58ce8a13442ad0273814aabc91, type: 2}
+  - {fileID: 11400000, guid: ce0d3cf12c098164db04b4fbf783d340, type: 2}
+  - {fileID: 11400000, guid: 77ca8482856cbcc4f80a43b8f089b9b4, type: 2}
+  - {fileID: 11400000, guid: 642eaf73d7ad56849866be009b152c67, type: 2}
+  - {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
+  <UpFinisher>k__BackingField: {fileID: 0}
+  <SideFinisher>k__BackingField: {fileID: 11400000, guid: 57e62caa510dbc042a7af7758c1c88a0, type: 2}
+  <DownFinisher>k__BackingField: {fileID: 0}

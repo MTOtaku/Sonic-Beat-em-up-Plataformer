@@ -347,12 +347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5825e9c9f239465da442acd816f3be38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.PlayerController
-  groundCombo:
-  - {fileID: 11400000, guid: 6987be58ce8a13442ad0273814aabc91, type: 2}
-  - {fileID: 11400000, guid: ce0d3cf12c098164db04b4fbf783d340, type: 2}
-  - {fileID: 11400000, guid: 77ca8482856cbcc4f80a43b8f089b9b4, type: 2}
-  - {fileID: 11400000, guid: 642eaf73d7ad56849866be009b152c67, type: 2}
-  - {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
+  moveSet: {fileID: 11400000, guid: bef89bb8f5a217e4394684b230e0b684, type: 2}
 --- !u!114 &3820005645863742689
 MonoBehaviour:
   m_ObjectHideFlags: 0
