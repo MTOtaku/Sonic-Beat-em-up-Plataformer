@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3510194185540014632}
   - component: {fileID: 3588411438324917155}
+  - component: {fileID: 8358519431571697970}
+  - component: {fileID: 6764274890141965065}
   m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
@@ -91,6 +93,41 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &8358519431571697970
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5480199138792492612}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ad56c39a0720b0f4c8ddde8fe10a0e62, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6764274890141965065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5480199138792492612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de41085fd1004280bc3c36746046c6e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.AnimationEventReceiver
+  hitbox: {fileID: 2700733975639659739}
 --- !u!1 &7225355065338134740
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,6 +242,7 @@ GameObject:
   - component: {fileID: 7635139375084160626}
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
+  - component: {fileID: 1363581207159978409}
   m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
@@ -268,6 +306,7 @@ MonoBehaviour:
   moveSpeed: 10
   jumpHeight: 1
   gravity: 25
+  knockbackDeceleration: 20
 --- !u!114 &602970973661815630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -311,6 +350,8 @@ MonoBehaviour:
   groundCombo:
   - {fileID: 11400000, guid: 6987be58ce8a13442ad0273814aabc91, type: 2}
   - {fileID: 11400000, guid: ce0d3cf12c098164db04b4fbf783d340, type: 2}
+  - {fileID: 11400000, guid: 77ca8482856cbcc4f80a43b8f089b9b4, type: 2}
+  - {fileID: 11400000, guid: 642eaf73d7ad56849866be009b152c67, type: 2}
   - {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
 --- !u!114 &3820005645863742689
 MonoBehaviour:
@@ -325,3 +366,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterVisual
   visual: {fileID: 2767482934225544664}
+--- !u!114 &1363581207159978409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e20d5bcb3984a2a9e757d06b8dd1c84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterAnimator
+  animator: {fileID: 8358519431571697970}

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3748285290919146083}
   - component: {fileID: 1467830479688031392}
   - component: {fileID: 5508758590488913031}
+  - component: {fileID: 190519936621494441}
   m_Layer: 6
   m_Name: Enemy_Template
   m_TagString: Untagged
@@ -56,7 +57,7 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 1
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
@@ -78,6 +79,7 @@ MonoBehaviour:
   moveSpeed: 10
   jumpHeight: 1
   gravity: 30
+  knockbackDeceleration: 20
 --- !u!114 &8854508878722110315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128,6 +130,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dcb37a509c84c9da45e3ab1d9fa811d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Enemies.EnemyController
+--- !u!114 &190519936621494441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716700716706334574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0377c5f23afb45c8a8577be7c49dca32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stage.TrainingDummy
 --- !u!1 &4144896550497797183
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,7 +256,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1824684066, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.9150943, g: 0.375534, b: 0.375534, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
