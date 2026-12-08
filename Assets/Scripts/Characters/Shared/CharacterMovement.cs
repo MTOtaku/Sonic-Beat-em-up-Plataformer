@@ -40,7 +40,13 @@ namespace Characters.Shared {
         }
 
         public void ApplyKnockback(Vector3 force){
-            knockbackVelocity = force;
+            Vector3 horizontalForce = force;
+            horizontalForce.y = 0f;
+            knockbackVelocity = horizontalForce;
+
+            if (force.y != 0f) {
+                verticalVelocity = force.y;
+            }
         }
         
         void Update(){

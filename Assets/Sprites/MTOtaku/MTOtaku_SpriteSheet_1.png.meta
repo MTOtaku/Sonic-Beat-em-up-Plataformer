@@ -104,7 +104,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 850
+        y: 1400
         width: 50
         height: 50
       alignment: 0
@@ -126,7 +126,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 850
+        y: 1400
         width: 50
         height: 50
       alignment: 0
@@ -148,7 +148,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 850
+        y: 1400
         width: 50
         height: 50
       alignment: 0
@@ -170,7 +170,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 850
+        y: 1400
         width: 50
         height: 50
       alignment: 0
@@ -192,7 +192,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 850
+        y: 1400
         width: 50
         height: 50
       alignment: 0
@@ -214,7 +214,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 850
+        y: 1400
         width: 50
         height: 50
       alignment: 0
@@ -236,7 +236,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 800
+        y: 1350
         width: 50
         height: 50
       alignment: 0
@@ -258,7 +258,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 800
+        y: 1350
         width: 50
         height: 50
       alignment: 0
@@ -280,7 +280,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 800
+        y: 1350
         width: 50
         height: 50
       alignment: 0
@@ -302,7 +302,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 800
+        y: 1350
         width: 50
         height: 50
       alignment: 0
@@ -324,7 +324,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 800
+        y: 1350
         width: 50
         height: 50
       alignment: 0
@@ -346,7 +346,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 800
+        y: 1350
         width: 50
         height: 50
       alignment: 0
@@ -368,7 +368,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -390,7 +390,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -412,7 +412,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -434,7 +434,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -456,7 +456,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -478,7 +478,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -500,7 +500,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -522,7 +522,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 750
+        y: 1300
         width: 50
         height: 50
       alignment: 0
@@ -544,7 +544,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -566,7 +566,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -588,7 +588,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -610,7 +610,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -632,7 +632,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -654,7 +654,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -676,7 +676,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -698,7 +698,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 700
+        y: 1250
         width: 50
         height: 50
       alignment: 0
@@ -720,7 +720,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 650
+        y: 1200
         width: 50
         height: 50
       alignment: 0
@@ -742,7 +742,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 650
+        y: 1200
         width: 50
         height: 50
       alignment: 0
@@ -764,7 +764,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 650
+        y: 1200
         width: 50
         height: 50
       alignment: 0
@@ -786,7 +786,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 650
+        y: 1200
         width: 50
         height: 50
       alignment: 0
@@ -808,7 +808,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -830,7 +830,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -852,7 +852,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -874,7 +874,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -896,7 +896,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -918,7 +918,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -940,7 +940,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -962,7 +962,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -984,7 +984,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 600
+        y: 1150
         width: 50
         height: 50
       alignment: 0
@@ -1006,7 +1006,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 550
+        y: 1100
         width: 50
         height: 50
       alignment: 0
@@ -1028,7 +1028,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 550
+        y: 1100
         width: 50
         height: 50
       alignment: 0
@@ -1050,7 +1050,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 550
+        y: 1100
         width: 50
         height: 50
       alignment: 0
@@ -1072,7 +1072,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 550
+        y: 1100
         width: 50
         height: 50
       alignment: 0
@@ -1094,7 +1094,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 550
+        y: 1100
         width: 50
         height: 50
       alignment: 0
@@ -1116,7 +1116,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 550
+        y: 1100
         width: 50
         height: 50
       alignment: 0
@@ -1138,7 +1138,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 500
+        y: 1050
         width: 50
         height: 50
       alignment: 0
@@ -1160,7 +1160,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 500
+        y: 1050
         width: 50
         height: 50
       alignment: 0
@@ -1182,7 +1182,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 500
+        y: 1050
         width: 50
         height: 50
       alignment: 0
@@ -1204,7 +1204,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 500
+        y: 1050
         width: 50
         height: 50
       alignment: 0
@@ -1226,7 +1226,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 450
+        y: 1000
         width: 50
         height: 50
       alignment: 0
@@ -1248,7 +1248,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 450
+        y: 1000
         width: 50
         height: 50
       alignment: 0
@@ -1270,7 +1270,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 450
+        y: 1000
         width: 50
         height: 50
       alignment: 0
@@ -1292,7 +1292,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 450
+        y: 1000
         width: 50
         height: 50
       alignment: 0
@@ -1314,7 +1314,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 400
+        y: 950
         width: 50
         height: 50
       alignment: 0
@@ -1336,7 +1336,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 400
+        y: 950
         width: 50
         height: 50
       alignment: 0
@@ -1358,7 +1358,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 400
+        y: 950
         width: 50
         height: 50
       alignment: 0
@@ -1380,7 +1380,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 400
+        y: 950
         width: 50
         height: 50
       alignment: 0
@@ -1402,7 +1402,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 350
+        y: 900
         width: 50
         height: 50
       alignment: 0
@@ -1424,7 +1424,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 350
+        y: 900
         width: 50
         height: 50
       alignment: 0
@@ -1446,7 +1446,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 350
+        y: 900
         width: 50
         height: 50
       alignment: 0
@@ -1468,7 +1468,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 300
+        y: 850
         width: 50
         height: 50
       alignment: 0
@@ -1490,7 +1490,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 300
+        y: 850
         width: 50
         height: 50
       alignment: 0
@@ -1512,7 +1512,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 300
+        y: 850
         width: 50
         height: 50
       alignment: 0
@@ -1534,7 +1534,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 300
+        y: 850
         width: 50
         height: 50
       alignment: 0
@@ -1556,7 +1556,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 300
+        y: 850
         width: 50
         height: 50
       alignment: 0
@@ -1578,7 +1578,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 300
+        y: 850
         width: 50
         height: 50
       alignment: 0
@@ -1600,7 +1600,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1622,7 +1622,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1644,7 +1644,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1666,7 +1666,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1688,7 +1688,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1710,7 +1710,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1732,7 +1732,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 250
+        y: 800
         width: 50
         height: 50
       alignment: 0
@@ -1754,7 +1754,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 200
+        y: 750
         width: 50
         height: 50
       alignment: 0
@@ -1776,7 +1776,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1798,7 +1798,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1820,7 +1820,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1842,7 +1842,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1864,7 +1864,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1886,7 +1886,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1908,7 +1908,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1930,7 +1930,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1952,7 +1952,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1974,7 +1974,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 450
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -1996,7 +1996,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 500
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -2018,7 +2018,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 550
-        y: 150
+        y: 700
         width: 50
         height: 50
       alignment: 0
@@ -2040,7 +2040,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2062,7 +2062,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2084,7 +2084,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2106,7 +2106,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2128,7 +2128,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2150,7 +2150,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2172,7 +2172,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2194,7 +2194,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2216,7 +2216,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2238,7 +2238,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 450
-        y: 100
+        y: 650
         width: 50
         height: 50
       alignment: 0
@@ -2260,7 +2260,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2282,7 +2282,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2304,7 +2304,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2326,7 +2326,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2348,7 +2348,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2370,7 +2370,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2392,7 +2392,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 50
+        y: 600
         width: 50
         height: 50
       alignment: 0
@@ -2414,7 +2414,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2436,7 +2436,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 50
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2458,7 +2458,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 100
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2480,7 +2480,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 150
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2502,7 +2502,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 200
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2524,7 +2524,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 250
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2546,7 +2546,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 300
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2568,7 +2568,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 350
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2590,7 +2590,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2612,7 +2612,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 450
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2634,7 +2634,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 500
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2656,7 +2656,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 550
-        y: 0
+        y: 550
         width: 50
         height: 50
       alignment: 0
@@ -2669,6 +2669,1920 @@ TextureImporter:
       bones: []
       spriteID: cfd32eed1e5f9f840bde0b40cc3c0ad6
       internalID: 586366569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_117
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1305d651e44c1324bbad07357e373ddc
+      internalID: -529302053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_118
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 500
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02ea95ec2d39c93419df79a87c5370be
+      internalID: -2141620264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_119
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 500
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40f8a7747cd7998489e52db6a86b7d7a
+      internalID: 1117184521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_120
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 500
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 072391479deea4c4884e779f67d4a185
+      internalID: -549340593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_121
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 500
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27d887b958f7a39419540e897a6ec95e
+      internalID: 159973965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_122
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 500
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68126560aa0f09d488d62d0d8dc7b6f2
+      internalID: 859701044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_123
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c6d6df8ecf20fd4a88218d4f8686142
+      internalID: -313847430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_124
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 450
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 822ed632ea5423d4f99a20b5506ff0f5
+      internalID: 352172728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_125
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 450
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b650c16fd28742a4eac55a73cfc3fd20
+      internalID: 379385112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_126
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 450
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f376ae1e390dbc48b55711f8608a392
+      internalID: -1891741033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_127
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 450
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a90c174047b922e428f232ec52f897e9
+      internalID: -2118063655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_128
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 450
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f17b4772c33fd3840bf3f4e1f0ac0c13
+      internalID: 439585208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_129
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 461cde346f3b5794cb7dd9d8da9fb164
+      internalID: 1066216611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_130
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 400
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8badbb3a94eee5f489a93ad1995aadd8
+      internalID: 2085039896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_131
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 400
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddacb73ff418a474ca3aadbc6ac9b531
+      internalID: -777736692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_132
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 400
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50cd65c75361c5147af22a6df7d5664d
+      internalID: 755552024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_133
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 400
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aa8f4f4d581ef940a723e2f5934e8f1
+      internalID: 2059922527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_134
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2795c76bc777a5345bcded7a8635b948
+      internalID: -1426944793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_135
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc3a9dfb3f9bfa4b9d330beefc75693
+      internalID: 354887536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_136
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d4faca00f4dbde46a79c7f2391a9bd6
+      internalID: -1366374664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_137
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da75a42e0c0d2d3419e357a005b70700
+      internalID: -965351996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_138
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 426b608cc46d944449b7e21d8d83ee62
+      internalID: 679854564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_139
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84f32f01e7c80494fb60b51219f46733
+      internalID: -2093261060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_140
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c6a625699c5c0e408129be8b38ef679
+      internalID: 744292073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_141
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 350
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7de4541eb4c56c14885a97a78b0f27c8
+      internalID: 398449584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_142
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1104fbdda7e3f2d4b8646cd349b3da79
+      internalID: -1927501404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_143
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7280f4ac0722e534c9eadac90f3f27ad
+      internalID: -837823737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_144
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8cbab6d348b0744180a02623de5a4dc
+      internalID: -287426732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_145
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0e8ed5c467cab244af901fb2f8d0eec
+      internalID: 2135970302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_146
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 546850407dc857a4395d692f94698983
+      internalID: -47736288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_147
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45573ed0c4ae5ff4b94106a97e923bf4
+      internalID: 839045168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_148
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 300
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59442d3f7301066478649261800e775a
+      internalID: -1811331619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_149
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c2d807375f80e24dbc48332123cc7d1
+      internalID: -182504574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_150
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab62df8906a0ae4e8c15f5740b8bb3c
+      internalID: -376037648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_151
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a468d99db9409c499ad430b2fc957d4
+      internalID: 570841177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_152
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66542aee66cab34479f71a537944c7df
+      internalID: -1348812252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_153
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933e763d5d3c85341909d8b58ea744e2
+      internalID: 1084778629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_154
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33ce1e6091a0a6240ad8fe2f846c9c2e
+      internalID: -836009130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_155
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57b26a4ae0b013c46999652bb5721c84
+      internalID: -1422449158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_156
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83bc9c59865e39d4680945dccb0968f1
+      internalID: 352478786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_157
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a6631887bca24c4da3317fba7ac24a0
+      internalID: 1081787470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_158
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 250
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba58e5c8b2a2f884db8edcca43d2f0cc
+      internalID: -1194678463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_159
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a29a7f7ba994884f9f0f4f229bbe9bc
+      internalID: -103795858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_160
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dac96032137f2b4cac69a82ac52f93d
+      internalID: 2135670051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_161
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af3a200a97df89b4f85b450fb8ce711a
+      internalID: 735166411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_162
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e572d54758007a24bbef3d4ecf5289d2
+      internalID: 571982416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_163
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7467171ad8526ee4aba8d31b9bf90cba
+      internalID: -912786067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_164
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3e323f7a33a44e4ab2050bf69fb86d5
+      internalID: 994213372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_165
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db882828512f6346941d75e1f7922d9
+      internalID: -856797815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_166
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a943770537e544e92802a9f3193831
+      internalID: 1807995948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_167
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 200
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cca1cb693280e942a1694e72ae62246
+      internalID: 1176326426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_168
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb0b410548f88cc489c423822aeaea23
+      internalID: -2089339246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_169
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 618e69c8e4f4b39479bf4efcb880ecb8
+      internalID: 1460811728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_170
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c616ba64b2ee649a3adee2e9afadcc
+      internalID: -320170968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_171
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e554ec832881c54581c2ed24781aa6a
+      internalID: 1142356886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_172
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c492370b804b845bc4199125964f62
+      internalID: -1740382372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_173
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42391ab7ab7a754586619bbc2b8ec3e
+      internalID: -1581029819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_174
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2ea7a5a0928492428e72078afb1855e
+      internalID: 25122209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_175
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4c612010a461cc47a71d7b2e4251917
+      internalID: -1261183324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_176
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 150
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5419db81d0561f49becd32cf33338f6
+      internalID: 1686460127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_177
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d808f1c1b836db343b42e2ffe0310beb
+      internalID: -988924421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_178
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96853606ec21f19499355fa625bf5197
+      internalID: -326451748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_179
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c3f715ee91635e4e8b72692a0835772
+      internalID: 536839096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_180
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09071e8f635161f4393519fe6f0aeeb2
+      internalID: 1673710831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_181
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eceaef0be0f022a4c9a617ccab935b20
+      internalID: -1576353010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_182
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfb81364c0e9de4479bb335a817d30b9
+      internalID: -1583710312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_183
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb8cb47665d48644bc06325cdbbf465
+      internalID: -122731984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_184
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0e35b1ae05bb8242b33d28e75181507
+      internalID: 1388400328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_185
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 100
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 449af7a71f7e8b94b8584a9d28a91601
+      internalID: -895660608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_186
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 127b3e85d073efc48b0e6201de4cdabc
+      internalID: 1034401749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_187
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 631c6afff7544e94f90ae91412054254
+      internalID: 1897009547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_188
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03703d77d514aa648aca718fbe47be70
+      internalID: -1098124410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_189
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c314d082dd9eafb4e9aad5a7312f66bc
+      internalID: 1100917300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_190
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89d943088facf7d438669f482f9c6bb6
+      internalID: 389171349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_191
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d923c6ef4fc34e147959f5e542c1fb80
+      internalID: -1302399486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_192
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e90ccf2a195703045ad63283885f657b
+      internalID: 1732412094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_193
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f2b820d8f5d9d2428f4ac748c9bf0c9
+      internalID: -970285841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_194
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 50
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24ba7a640006d8e40babe84081afbf64
+      internalID: -1042433886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_195
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 439b1278bcde3c6438e8cdb7ec60b2dd
+      internalID: 1066605806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_196
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e567c1962afc9249b89ff0558d327fc
+      internalID: 1914462843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_197
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99da18ec18cf7d84ca277f469cf046e9
+      internalID: -2136137551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_198
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab51f473274183442bd53b4aaf273ad4
+      internalID: -448802064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_199
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87eeed21bdbd7c14698e8739ce6d1c55
+      internalID: 813437009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_200
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45dca2a0a5ef62c4caeaa2240b4f8f24
+      internalID: 2110581394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_201
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db671c1df7ee06c4f94572c8a40630ef
+      internalID: -706533065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_202
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 205a3b5b88bb2a54a80bf0ec9a5c3e03
+      internalID: -2013701687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MTOtaku_SpriteSheet_1_203
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dac465166aa1d74982980101b24c3f8
+      internalID: -842774490
       vertices: []
       indices: 
       edges: []
@@ -2710,16 +4624,103 @@ TextureImporter:
       MTOtaku_SpriteSheet_1_114: 1830127781
       MTOtaku_SpriteSheet_1_115: -870149336
       MTOtaku_SpriteSheet_1_116: 586366569
+      MTOtaku_SpriteSheet_1_117: -529302053
+      MTOtaku_SpriteSheet_1_118: -2141620264
+      MTOtaku_SpriteSheet_1_119: 1117184521
       MTOtaku_SpriteSheet_1_12: -2128082226
+      MTOtaku_SpriteSheet_1_120: -549340593
+      MTOtaku_SpriteSheet_1_121: 159973965
+      MTOtaku_SpriteSheet_1_122: 859701044
+      MTOtaku_SpriteSheet_1_123: -313847430
+      MTOtaku_SpriteSheet_1_124: 352172728
+      MTOtaku_SpriteSheet_1_125: 379385112
+      MTOtaku_SpriteSheet_1_126: -1891741033
+      MTOtaku_SpriteSheet_1_127: -2118063655
+      MTOtaku_SpriteSheet_1_128: 439585208
+      MTOtaku_SpriteSheet_1_129: 1066216611
       MTOtaku_SpriteSheet_1_13: 290792410
+      MTOtaku_SpriteSheet_1_130: 2085039896
+      MTOtaku_SpriteSheet_1_131: -777736692
+      MTOtaku_SpriteSheet_1_132: 755552024
+      MTOtaku_SpriteSheet_1_133: 2059922527
+      MTOtaku_SpriteSheet_1_134: -1426944793
+      MTOtaku_SpriteSheet_1_135: 354887536
+      MTOtaku_SpriteSheet_1_136: -1366374664
+      MTOtaku_SpriteSheet_1_137: -965351996
+      MTOtaku_SpriteSheet_1_138: 679854564
+      MTOtaku_SpriteSheet_1_139: -2093261060
       MTOtaku_SpriteSheet_1_14: -1088398764
+      MTOtaku_SpriteSheet_1_140: 744292073
+      MTOtaku_SpriteSheet_1_141: 398449584
+      MTOtaku_SpriteSheet_1_142: -1927501404
+      MTOtaku_SpriteSheet_1_143: -837823737
+      MTOtaku_SpriteSheet_1_144: -287426732
+      MTOtaku_SpriteSheet_1_145: 2135970302
+      MTOtaku_SpriteSheet_1_146: -47736288
+      MTOtaku_SpriteSheet_1_147: 839045168
+      MTOtaku_SpriteSheet_1_148: -1811331619
+      MTOtaku_SpriteSheet_1_149: -182504574
       MTOtaku_SpriteSheet_1_15: 28592570
+      MTOtaku_SpriteSheet_1_150: -376037648
+      MTOtaku_SpriteSheet_1_151: 570841177
+      MTOtaku_SpriteSheet_1_152: -1348812252
+      MTOtaku_SpriteSheet_1_153: 1084778629
+      MTOtaku_SpriteSheet_1_154: -836009130
+      MTOtaku_SpriteSheet_1_155: -1422449158
+      MTOtaku_SpriteSheet_1_156: 352478786
+      MTOtaku_SpriteSheet_1_157: 1081787470
+      MTOtaku_SpriteSheet_1_158: -1194678463
+      MTOtaku_SpriteSheet_1_159: -103795858
       MTOtaku_SpriteSheet_1_16: 538069636
+      MTOtaku_SpriteSheet_1_160: 2135670051
+      MTOtaku_SpriteSheet_1_161: 735166411
+      MTOtaku_SpriteSheet_1_162: 571982416
+      MTOtaku_SpriteSheet_1_163: -912786067
+      MTOtaku_SpriteSheet_1_164: 994213372
+      MTOtaku_SpriteSheet_1_165: -856797815
+      MTOtaku_SpriteSheet_1_166: 1807995948
+      MTOtaku_SpriteSheet_1_167: 1176326426
+      MTOtaku_SpriteSheet_1_168: -2089339246
+      MTOtaku_SpriteSheet_1_169: 1460811728
       MTOtaku_SpriteSheet_1_17: 1232678715
+      MTOtaku_SpriteSheet_1_170: -320170968
+      MTOtaku_SpriteSheet_1_171: 1142356886
+      MTOtaku_SpriteSheet_1_172: -1740382372
+      MTOtaku_SpriteSheet_1_173: -1581029819
+      MTOtaku_SpriteSheet_1_174: 25122209
+      MTOtaku_SpriteSheet_1_175: -1261183324
+      MTOtaku_SpriteSheet_1_176: 1686460127
+      MTOtaku_SpriteSheet_1_177: -988924421
+      MTOtaku_SpriteSheet_1_178: -326451748
+      MTOtaku_SpriteSheet_1_179: 536839096
       MTOtaku_SpriteSheet_1_18: -185497163
+      MTOtaku_SpriteSheet_1_180: 1673710831
+      MTOtaku_SpriteSheet_1_181: -1576353010
+      MTOtaku_SpriteSheet_1_182: -1583710312
+      MTOtaku_SpriteSheet_1_183: -122731984
+      MTOtaku_SpriteSheet_1_184: 1388400328
+      MTOtaku_SpriteSheet_1_185: -895660608
+      MTOtaku_SpriteSheet_1_186: 1034401749
+      MTOtaku_SpriteSheet_1_187: 1897009547
+      MTOtaku_SpriteSheet_1_188: -1098124410
+      MTOtaku_SpriteSheet_1_189: 1100917300
       MTOtaku_SpriteSheet_1_19: 577284864
+      MTOtaku_SpriteSheet_1_190: 389171349
+      MTOtaku_SpriteSheet_1_191: -1302399486
+      MTOtaku_SpriteSheet_1_192: 1732412094
+      MTOtaku_SpriteSheet_1_193: -970285841
+      MTOtaku_SpriteSheet_1_194: -1042433886
+      MTOtaku_SpriteSheet_1_195: 1066605806
+      MTOtaku_SpriteSheet_1_196: 1914462843
+      MTOtaku_SpriteSheet_1_197: -2136137551
+      MTOtaku_SpriteSheet_1_198: -448802064
+      MTOtaku_SpriteSheet_1_199: 813437009
       MTOtaku_SpriteSheet_1_2: 628787133
       MTOtaku_SpriteSheet_1_20: -1166016329
+      MTOtaku_SpriteSheet_1_200: 2110581394
+      MTOtaku_SpriteSheet_1_201: -706533065
+      MTOtaku_SpriteSheet_1_202: -2013701687
+      MTOtaku_SpriteSheet_1_203: -842774490
       MTOtaku_SpriteSheet_1_21: -542507010
       MTOtaku_SpriteSheet_1_22: -1121856645
       MTOtaku_SpriteSheet_1_23: -1306885601
