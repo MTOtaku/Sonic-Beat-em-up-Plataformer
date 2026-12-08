@@ -15,4 +15,4 @@ MonoBehaviour:
   <Damage>k__BackingField: 10
   <HitstunDuration>k__BackingField: 0.4
   <KnockbackForce>k__BackingField: 1
-  <Animation>k__BackingField: {fileID: 7400000, guid: 71f18ebaffba9b74289e37dce9b1ba67, type: 2}
+  <Animation>k__BackingField: {fileID: 7400000, guid: d30a0caa9f0b2ed46bbdcef6a9b50c74, type: 2}
