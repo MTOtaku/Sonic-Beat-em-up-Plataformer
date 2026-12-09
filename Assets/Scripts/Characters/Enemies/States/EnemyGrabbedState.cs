@@ -1,0 +1,36 @@
+﻿using Combat;
+using Core.FSM;
+
+namespace Characters.Enemies {
+    public class EnemyGrabbedState : IState {
+        private readonly EnemyController enemy;
+        private HitData currentHit;
+
+        public EnemyGrabbedState(EnemyController enemy){
+            this.enemy = enemy;
+        }
+
+        public void SetHit(HitData hit){
+            currentHit = hit;
+        }
+
+        public void Enter(){
+            enemy.Movement.Stop();
+            enemy.Movement.AttachTo(currentHit.GrabPoint.transform);
+            currentHit.GrabPoint.Released += OnReleased;
+            enemy.CharacterAnimator.Play("Hurt"); // temporário: animação de agarrado
+        }
+
+        public void Tick(){ }
+
+        public void Exit(){
+            currentHit.GrabPoint.Released -= OnReleased;
+            enemy.Movement.Detach();
+        }
+
+        private void OnReleased(){
+            enemy.ThrownState.SetHit(currentHit);
+            enemy.StateMachine.ChangeState(enemy.ThrownState);
+        }
+    }
+}

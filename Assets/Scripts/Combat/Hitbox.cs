@@ -57,6 +57,10 @@ namespace Combat {
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
                 };
                 hurtbox.TakeHit(hit);
+                if (hit.GrabPoint) {
+                    Deactivate();
+                    return;
+                }
             }
         }
     }

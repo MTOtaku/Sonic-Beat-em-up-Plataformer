@@ -28,6 +28,7 @@ namespace Characters.Enemies {
         //public EnemyAttackState AttackState { get; private set; }
         public EnemyHurtState  HurtState { get; private set; }
         public EnemyThrownState ThrownState { get; private set; }
+        public EnemyGrabbedState  GrabbedState { get; private set; }
 
         //[SerializeField] private ComboAction[] groundCombo; //mesma coisa, provavelmente devo usar mais a frente
                 
@@ -47,6 +48,7 @@ namespace Characters.Enemies {
             HurtState = new EnemyHurtState(this);
             StunnedState = new EnemyStunnedState(this);
             ThrownState = new EnemyThrownState(this);
+            GrabbedState = new EnemyGrabbedState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
             //AttackState = new EnemyAttackState(this);
@@ -71,6 +73,11 @@ namespace Characters.Enemies {
         }
 
         private void OnHit(HitData hit){
+            if (hit.GrabPoint != null) {
+                GrabbedState.SetHit(hit);
+                StateMachine.ChangeState(GrabbedState);
+                return;
+            }
             switch (Toughness.Evaluate(hit)) {
                 case HitReaction.Armored:
                     return;
