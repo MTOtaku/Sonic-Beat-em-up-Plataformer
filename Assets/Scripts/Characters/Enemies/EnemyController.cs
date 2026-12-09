@@ -7,23 +7,31 @@ namespace Characters.Enemies {
     [RequireComponent(typeof(CharacterMovement))]
     [RequireComponent(typeof(CharacterVisual))]
     [RequireComponent(typeof(Health))]
+    [RequireComponent(typeof(CharacterAnimator))]
+    [RequireComponent(typeof(Toughness))]
     public class EnemyController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public CharacterVisual Visual { get; private set; }
         public Hitbox Hitbox { get; private set; }
         public Hurtbox Hurtbox { get; private set; }
         public Health Health { get; private set; }
+        public CharacterAnimator CharacterAnimator { get; private set; }
+        public Toughness Toughness { get; private set; }
         
         public StateMachine StateMachine { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
+
+        public EnemyStunnedState StunnedState { get; private set;}
+
         //public EnemyWalkState WalkState { get; private set; } // deixarei comentado para poder compilar na unity e deixar pronto pra quando fazer
         //public EnemyAirState AirState { get; private set; }
         //public EnemyAttackState AttackState { get; private set; }
         public EnemyHurtState  HurtState { get; private set; }
+        public EnemyWallSplatState  WallSplatState { get; private set; }
         
         //[SerializeField] private ComboAction[] groundCombo; //mesma coisa, provavelmente devo usar mais a frente
-        
-        //public ComboAction[] GroundCombo => groundCombo;
+                
+        //public ComboAction[] GroundCombo => groundCombo; // lembrar de trocar os nomes quando fazer o inimigo bater
         
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -31,10 +39,14 @@ namespace Characters.Enemies {
             Health = GetComponent<Health>();
             Hitbox = GetComponentInChildren<Hitbox>();
             Hurtbox = GetComponentInChildren<Hurtbox>();
+            CharacterAnimator = GetComponent<CharacterAnimator>();
+            Toughness = GetComponent<Toughness>();
             
             StateMachine = new StateMachine();
             IdleState = new EnemyIdleState(this);
             HurtState = new EnemyHurtState(this);
+            StunnedState = new EnemyStunnedState(this);
+            WallSplatState = new EnemyWallSplatState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
             //AttackState = new EnemyAttackState(this);
@@ -59,8 +71,19 @@ namespace Characters.Enemies {
         }
 
         private void OnHit(HitData hit){
-            HurtState.SetHit(hit);
-            StateMachine.ChangeState(HurtState);
+            switch (Toughness.Evaluate(hit)) {
+                case HitReaction.Armored:
+                    return;
+
+                case HitReaction.Hurt:
+                    HurtState.SetHit(hit);
+                    StateMachine.ChangeState(HurtState);
+                    break;
+
+                case HitReaction.Thrown:
+                    StateMachine.ChangeState(StunnedState);
+                    break;
+            }
         }
 
         private void OnDied(){
