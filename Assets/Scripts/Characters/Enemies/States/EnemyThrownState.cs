@@ -1,0 +1,35 @@
+﻿using Combat;
+using Core.FSM;
+
+namespace Characters.Enemies {
+    public class EnemyThrownState : IState {
+        private readonly EnemyController enemy;
+        private HitData currentHit;
+
+        public EnemyThrownState(EnemyController enemy){
+            this.enemy = enemy;
+        }
+
+        public void SetHit(HitData hit){
+            currentHit = hit;
+        }
+
+        public void Enter(){
+            enemy.Movement.Stop();
+            enemy.Movement.ApplyKnockback(currentHit.Knockback);
+            enemy.CharacterAnimator.Play("Hurt_HighKnockback");
+        }
+
+        public void Tick(){
+            bool landed = enemy.Movement.IsGrounded
+                          && enemy.Movement.VerticalVelocity <= 0f
+                          && !enemy.Movement.HasKnockback;
+
+            if (landed) {
+                enemy.StateMachine.ChangeState(enemy.IdleState);
+            }
+        }
+
+        public void Exit(){ }
+    }
+}

@@ -21,6 +21,7 @@ namespace Characters.Enemies {
             enemy.Movement.Stop();
             enemy.Movement.ApplyKnockback(currentHit.Knockback);
             timer = 0f;
+            enemy.CharacterAnimator.Play("Hurt");
             Debug.Log("Inimigo em Estado Atordoado");
         }
 

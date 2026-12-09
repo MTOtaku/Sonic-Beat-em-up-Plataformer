@@ -18,6 +18,7 @@ namespace Characters.Shared {
         private Vector2 moveInput;
         private float verticalVelocity;
         private Vector3 knockbackVelocity;
+        public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
