@@ -26,6 +26,7 @@ namespace Characters.Enemies {
                           && !enemy.Movement.HasKnockback;
             if (enemy.Movement.HitWall && enemy.Movement.HasKnockback) {
                 enemy.StateMachine.ChangeState(enemy.StunnedState);
+                return;
             }
             if (landed) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
