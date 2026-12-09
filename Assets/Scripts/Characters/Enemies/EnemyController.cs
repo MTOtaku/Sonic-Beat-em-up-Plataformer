@@ -21,7 +21,7 @@ namespace Characters.Enemies {
         public StateMachine StateMachine { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
 
-        public EnemyThrownState ThrownState { get; private set;}
+        public EnemyStunnedState StunnedState { get; private set;}
 
         //public EnemyWalkState WalkState { get; private set; } // deixarei comentado para poder compilar na unity e deixar pronto pra quando fazer
         //public EnemyAirState AirState { get; private set; }
@@ -45,7 +45,7 @@ namespace Characters.Enemies {
             StateMachine = new StateMachine();
             IdleState = new EnemyIdleState(this);
             HurtState = new EnemyHurtState(this);
-            ThrownState = new EnemyThrownState(this);
+            StunnedState = new EnemyStunnedState(this);
             WallSplatState = new EnemyWallSplatState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
@@ -81,8 +81,7 @@ namespace Characters.Enemies {
                     break;
 
                 case HitReaction.Thrown:
-                    ThrownState.SetHit(hit);
-                    StateMachine.ChangeState(ThrownState);
+                    StateMachine.ChangeState(StunnedState);
                     break;
             }
         }

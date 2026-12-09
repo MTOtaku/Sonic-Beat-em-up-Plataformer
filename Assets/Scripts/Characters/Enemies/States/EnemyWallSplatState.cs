@@ -1,5 +1,4 @@
-﻿using Characters.Shared;
-using Core.FSM;
+﻿using Core.FSM;
 using UnityEngine;
 
 namespace Characters.Enemies {
