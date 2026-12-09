@@ -27,8 +27,8 @@ namespace Characters.Enemies {
         //public EnemyAirState AirState { get; private set; }
         //public EnemyAttackState AttackState { get; private set; }
         public EnemyHurtState  HurtState { get; private set; }
-        public EnemyWallSplatState  WallSplatState { get; private set; }
-        
+        public EnemyThrownState ThrownState { get; private set; }
+
         //[SerializeField] private ComboAction[] groundCombo; //mesma coisa, provavelmente devo usar mais a frente
                 
         //public ComboAction[] GroundCombo => groundCombo; // lembrar de trocar os nomes quando fazer o inimigo bater
@@ -46,7 +46,7 @@ namespace Characters.Enemies {
             IdleState = new EnemyIdleState(this);
             HurtState = new EnemyHurtState(this);
             StunnedState = new EnemyStunnedState(this);
-            WallSplatState = new EnemyWallSplatState(this);
+            ThrownState = new EnemyThrownState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
             //AttackState = new EnemyAttackState(this);
@@ -81,7 +81,8 @@ namespace Characters.Enemies {
                     break;
 
                 case HitReaction.Thrown:
-                    StateMachine.ChangeState(StunnedState);
+                    ThrownState.SetHit(hit);
+                    StateMachine.ChangeState(ThrownState);
                     break;
             }
         }
