@@ -17,3 +17,4 @@ MonoBehaviour:
   <Knockback>k__BackingField: {x: -15, y: 0}
   <KnockbackPower>k__BackingField: 4
   <Animation>k__BackingField: {fileID: 7400000, guid: 5e56c2b035e350b4284a499b3807d4e7, type: 2}
+  <IsGrab>k__BackingField: 1

@@ -18,6 +18,7 @@ namespace Characters.Enemies {
             enemy.Movement.Stop();
             enemy.Movement.AttachTo(currentHit.GrabPoint.transform);
             currentHit.GrabPoint.Released += OnReleased;
+            currentHit.GrabPoint.Dropped += OnDropped;
             enemy.CharacterAnimator.Play("Hurt"); // temporário: animação de agarrado
         }
 
@@ -25,12 +26,17 @@ namespace Characters.Enemies {
 
         public void Exit(){
             currentHit.GrabPoint.Released -= OnReleased;
+            currentHit.GrabPoint.Dropped -= OnDropped;
             enemy.Movement.Detach();
         }
 
         private void OnReleased(){
             enemy.ThrownState.SetHit(currentHit);
             enemy.StateMachine.ChangeState(enemy.ThrownState);
+            enemy.Health.TakeDamage(currentHit.Damage);
+        }
+        private void OnDropped(){
+            enemy.StateMachine.ChangeState(enemy.IdleState);
         }
     }
 }
