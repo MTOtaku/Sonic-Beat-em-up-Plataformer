@@ -4,6 +4,8 @@ using UnityEngine;
 namespace Combat {
     [RequireComponent(typeof(BoxCollider))]
     public class Hitbox : MonoBehaviour {
+        [SerializeField] private GrabPoint grabPoint;
+        
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
         private bool isActive;
@@ -51,9 +53,14 @@ namespace Combat {
                     Damage = currentAction.Damage,
                     Hitstun = currentAction.HitstunDuration,
                     Knockback = box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y,
-                    Power = currentAction.KnockbackPower
+                    Power = currentAction.KnockbackPower,
+                    GrabPoint = currentAction.IsGrab ? grabPoint : null,
                 };
                 hurtbox.TakeHit(hit);
+                if (currentAction.IsGrab) {
+                    Deactivate();
+                    return;
+                }
             }
         }
     }

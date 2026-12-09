@@ -17,6 +17,11 @@ namespace Combat {
 
         public void TakeHit(HitData hit){
             Hit?.Invoke(hit);
+
+            if (hit.GrabPoint != null) {
+                return;
+            }
+
             health?.TakeDamage(hit.Damage);
         }
     }

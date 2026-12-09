@@ -6,5 +6,6 @@ namespace Combat {
         public float Hitstun;
         public Vector3 Knockback;
         public int Power;
+        public GrabPoint GrabPoint;
     }
 }

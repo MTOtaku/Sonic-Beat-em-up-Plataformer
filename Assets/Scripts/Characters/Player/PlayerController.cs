@@ -14,6 +14,7 @@ namespace Characters.Player {
         public CharacterVisual Visual { get; private set; }
         public Hitbox Hitbox { get; private set; }
         public CharacterAnimator CharacterAnimator { get; private set; }
+        public GrabPoint GrabPoint { get; private set; }
         
         public StateMachine StateMachine { get; private set; }
         public PlayerIdleState IdleState { get; private set; }
@@ -30,6 +31,7 @@ namespace Characters.Player {
             Visual = GetComponent<CharacterVisual>();
             Hitbox = GetComponentInChildren<Hitbox>();
             CharacterAnimator = GetComponent<CharacterAnimator>();
+            GrabPoint = GetComponentInChildren<GrabPoint>();
             
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
