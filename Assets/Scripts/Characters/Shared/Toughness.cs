@@ -5,7 +5,8 @@ namespace Characters.Shared {
     public class Toughness : MonoBehaviour {
         [SerializeField] private int armor = 0;
         [SerializeField] private int throwThreshold = 4;
-
+        [SerializeField] private float wallStunDuration = 1.5f;
+        public float WallStunDuration => wallStunDuration;
         public HitReaction Evaluate(HitData hit){
             if (hit.Power < armor) {
                 return HitReaction.Armored;

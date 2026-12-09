@@ -24,7 +24,9 @@ namespace Characters.Enemies {
             bool landed = enemy.Movement.IsGrounded
                           && enemy.Movement.VerticalVelocity <= 0f
                           && !enemy.Movement.HasKnockback;
-
+            if (enemy.Movement.HitWall && enemy.Movement.HasKnockback) {
+                enemy.StateMachine.ChangeState(enemy.WallSplatState);
+            }
             if (landed) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
             }
