@@ -20,6 +20,9 @@ namespace Characters.Shared {
         private float verticalVelocity;
         private Vector3 knockbackVelocity;
         private CollisionFlags collisionFlags;
+        private Transform attachedTo;
+        public bool IsAttached => attachedTo != null;
+
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -51,8 +54,32 @@ namespace Characters.Shared {
             }
         }
 
+        public void AttachTo(Transform target){
+            attachedTo = target;
+            controller.enabled = false;
+        }
+
+        public void Detach(){
+            attachedTo = null;
+            controller.enabled = true;
+            verticalVelocity = 0f;
+            knockbackVelocity = Vector3.zero;
+        }
+
+        private void LateUpdate(){
+            if (!IsAttached) {
+                return;
+            }
+
+            transform.position = attachedTo.position;
+        }
+
         void Update(){
             IsGrounded = controller.isGrounded;
+
+            if (IsAttached) {
+                return;
+            }
 
             if (IsGrounded && verticalVelocity < 0f) {
                 verticalVelocity = -2f;

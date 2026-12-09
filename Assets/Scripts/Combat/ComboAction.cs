@@ -10,7 +10,8 @@ namespace Combat {
         
         [field: SerializeField] public int KnockbackPower { get; private set; } = 1;
         [field: SerializeField] public AnimationClip Animation { get; private set; }
-
+        
+        [field: SerializeField] public bool IsGrab { get; private set; }
         public float Duration => Animation.length;
     }
 }

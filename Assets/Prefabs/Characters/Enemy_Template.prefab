@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1280007046864195465}
+  - component: {fileID: 5262204430450720964}
   m_Layer: 3
   m_Name: GrabPoint
   m_TagString: Untagged
@@ -31,6 +32,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 464035436782983737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5262204430450720964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994546728482572550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e776cd96f0494be2be558b54e28034ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.GrabPoint
 --- !u!1 &1716700716706334574
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,7 +377,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de41085fd1004280bc3c36746046c6e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.AnimationEventReceiver
-  hitbox: {fileID: 0}
+  hitbox: {fileID: 4401461762674135382}
+  grabPoint: {fileID: 5262204430450720964}
 --- !u!1 &7565360214143716546
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,3 +445,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7f81f384541449e885ec808fd34b750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hitbox
+  grabPoint: {fileID: 0}

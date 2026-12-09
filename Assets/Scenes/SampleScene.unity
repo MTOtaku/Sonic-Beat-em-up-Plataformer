@@ -495,11 +495,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
---- !u!95 &667255154 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 4891427213676439605, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
-  m_PrefabInstance: {fileID: 7770792010190800178}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,17 +656,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1935065793 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2700733975639659739, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
-  m_PrefabInstance: {fileID: 2249891961414670995}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7f81f384541449e885ec808fd34b750, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Combat.Hitbox
 --- !u!1001 &2249891961414670995
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -720,9 +704,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6595776283559351644, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
-      propertyPath: moveSpeed
-      value: 5
+    - target: {fileID: 2944390214109363919, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: 8959358100915691096, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_Name
@@ -781,25 +765,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1041596702337168729, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
-      propertyPath: hitbox
-      value: 
-      objectReference: {fileID: 1935065793}
     - target: {fileID: 1716700716706334574, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: m_Name
       value: Enemy_Template
       objectReference: {fileID: 0}
-    - target: {fileID: 3404914695970073827, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
-      propertyPath: animator
-      value: 
-      objectReference: {fileID: 667255154}
     - target: {fileID: 3748285290919146083, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: maxHealth
       value: 1000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 7605761837534032170, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
