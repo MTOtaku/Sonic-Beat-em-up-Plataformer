@@ -95,7 +95,6 @@ namespace Characters.Shared {
 
             verticalVelocity -= gravity * Time.deltaTime;
             Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
-            controller.Move(finalMove * Time.deltaTime);
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
         }
     }
