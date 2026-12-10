@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 994546728482572550}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.195, y: 0.282, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -178,6 +178,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dcb37a509c84c9da45e3ab1d9fa811d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Enemies.EnemyController
+  detectionRange: 8
+  attackRangeX: 1.2
+  laneTolerance: 0.3
+  repositionMargin: 0.5
+  moveSet: {fileID: 0}
+  attackCooldown: 1.5
 --- !u!114 &190519936621494441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,7 +415,7 @@ Transform:
   m_GameObject: {fileID: 7565360214143716546}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.212, y: -0.1, z: 0}
+  m_LocalPosition: {x: 0.212, y: 0.302, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -450,3 +456,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hitbox
   grabPoint: {fileID: 5262204430450720964}
   logHits: 0
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 0

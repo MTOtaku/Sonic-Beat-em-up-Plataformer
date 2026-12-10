@@ -6,6 +6,7 @@ namespace Combat {
     public class Hitbox : MonoBehaviour {
         [SerializeField] private GrabPoint grabPoint;
         [SerializeField] private bool logHits;
+        [SerializeField] private LayerMask targetLayers;
         
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
@@ -44,7 +45,7 @@ namespace Combat {
             Vector3 center = box.transform.TransformPoint(box.center);
             Vector3 halfExtents = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
 
-            Collider[] hits = Physics.OverlapBox(center, halfExtents, box.transform.rotation);
+            Collider[] hits = Physics.OverlapBox(center, halfExtents, box.transform.rotation, targetLayers);
 
             foreach (Collider other in hits) {
                 if (!other.TryGetComponent(out Hurtbox hurtbox)) {

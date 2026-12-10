@@ -14,7 +14,11 @@ namespace Characters.Enemies {
         [SerializeField] private float attackRangeX = 1.2f;
         [SerializeField] private float laneTolerance = 0.3f;
         [SerializeField] private float repositionMargin = 0.5f;
-        
+        [SerializeField] private MoveSet moveSet;
+        [SerializeField] private float attackCooldown = 1.5f;
+
+        private float nextAttackTime;
+
         public Transform Target { get; private set; }
         public CharacterMovement Movement { get; private set; }
         public CharacterVisual Visual { get; private set; }
@@ -31,24 +35,26 @@ namespace Characters.Enemies {
 
         //public EnemyWalkState WalkState { get; private set; } // deixarei comentado para poder compilar na unity e deixar pronto pra quando fazer
         //public EnemyAirState AirState { get; private set; }
-        //public EnemyAttackState AttackState { get; private set; }
+        public EnemyAttackState AttackState { get; private set; }
         public EnemyHurtState HurtState { get; private set; }
         public EnemyThrownState ThrownState { get; private set; }
         public EnemyGrabbedState GrabbedState { get; private set; }
         public EnemyJuggleState JuggleState { get; private set; }
-        public EnemyChaseState  ChaseState { get; private set; }
-
-        //[SerializeField] private ComboAction[] groundCombo; //mesma coisa, provavelmente devo usar mais a frente
-
-        //public ComboAction[] GroundCombo => groundCombo; // lembrar de trocar os nomes quando fazer o inimigo bater
+        public EnemyChaseState ChaseState { get; private set; }
 
         public Vector3 ToTarget => Target.position - transform.position;
         public bool CanSeeTarget => Target != null && ToTarget.sqrMagnitude <= detectionRange * detectionRange;
 
-        public bool IsInAttackPosition => Mathf.Abs(ToTarget.x) <= attackRangeX && Mathf.Abs(ToTarget.z) <= laneTolerance;
+        public bool IsInAttackPosition =>
+            Mathf.Abs(ToTarget.x) <= attackRangeX && Mathf.Abs(ToTarget.z) <= laneTolerance;
 
         public float AttackRangeX => attackRangeX;
-        public bool IsFarFromAttackPosition => Mathf.Abs(ToTarget.x) > attackRangeX + repositionMargin || Mathf.Abs(ToTarget.z) > laneTolerance + repositionMargin;
+
+        public bool IsFarFromAttackPosition => Mathf.Abs(ToTarget.x) > attackRangeX + repositionMargin ||
+                                               Mathf.Abs(ToTarget.z) > laneTolerance + repositionMargin;
+
+        public MoveSet MoveSet => moveSet;
+        public bool CanAttack => Time.time >= nextAttackTime;
 
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -69,7 +75,7 @@ namespace Characters.Enemies {
             ChaseState = new EnemyChaseState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
-            //AttackState = new EnemyAttackState(this);
+            AttackState = new EnemyAttackState(this);
         }
 
         private void Start(){
@@ -84,6 +90,10 @@ namespace Characters.Enemies {
 
         private void Update(){
             StateMachine.Tick();
+        }
+
+        public void StartAttackCooldown(){
+            nextAttackTime = Time.time + attackCooldown;
         }
 
         private void OnEnable(){

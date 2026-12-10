@@ -22,6 +22,10 @@ namespace Characters.Enemies {
             if (enemy.CanSeeTarget && Mathf.Abs(enemy.ToTarget.x) > 0.1f) {
                 enemy.Visual.FaceTarget(enemy.Target.position);
             }
+
+            if (enemy.IsInAttackPosition && enemy.CanAttack) {
+                enemy.StateMachine.ChangeState(enemy.AttackState);
+            }
         }
 
         public void Exit(){
