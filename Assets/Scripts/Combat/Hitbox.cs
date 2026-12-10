@@ -5,6 +5,7 @@ namespace Combat {
     [RequireComponent(typeof(BoxCollider))]
     public class Hitbox : MonoBehaviour {
         [SerializeField] private GrabPoint grabPoint;
+        [SerializeField] private bool logHits;
         
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
@@ -64,7 +65,11 @@ namespace Combat {
                 };
                 hurtbox.TakeHit(hit);
                 hitAnyone = true;
-                Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)", this);
+
+                if (logHits) {
+                    Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)", this);
+                }
+                
                 if (currentAction.IsGrab) {
                     Deactivate();
                     return;
