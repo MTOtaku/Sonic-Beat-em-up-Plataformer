@@ -12,13 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4065ee0366d544feb38e94f5bf7359d7, type: 3}
   m_Name: MTOtaku_MoveSet
   m_EditorClassIdentifier: Assembly-CSharp::Combat.MoveSet
-  <GroundCombo>k__BackingField:
-  - {fileID: 11400000, guid: 6987be58ce8a13442ad0273814aabc91, type: 2}
-  - {fileID: 11400000, guid: ce0d3cf12c098164db04b4fbf783d340, type: 2}
-  - {fileID: 11400000, guid: 77ca8482856cbcc4f80a43b8f089b9b4, type: 2}
-  - {fileID: 11400000, guid: 642eaf73d7ad56849866be009b152c67, type: 2}
-  - {fileID: 11400000, guid: c581ee4c55f290640bd1cf7257b5b470, type: 2}
-  <UpFinisher>k__BackingField: {fileID: 11400000, guid: 4fec77feba2161949b3697b893af2cce, type: 2}
-  <ForwardFinisher>k__BackingField: {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
-  <BackFinisher>k__BackingField: {fileID: 11400000, guid: a2368030d2fe1ba4590308355342a1e1, type: 2}
-  <DownFinisher>k__BackingField: {fileID: 11400000, guid: 9ef3de73dce582f4792ad3ad3229c9ce, type: 2}
+  <Ground>k__BackingField:
+    <Combo>k__BackingField:
+    - {fileID: 11400000, guid: 6987be58ce8a13442ad0273814aabc91, type: 2}
+    - {fileID: 11400000, guid: ce0d3cf12c098164db04b4fbf783d340, type: 2}
+    - {fileID: 11400000, guid: 77ca8482856cbcc4f80a43b8f089b9b4, type: 2}
+    - {fileID: 11400000, guid: 642eaf73d7ad56849866be009b152c67, type: 2}
+    - {fileID: 11400000, guid: c581ee4c55f290640bd1cf7257b5b470, type: 2}
+    <UpFinisher>k__BackingField: {fileID: 11400000, guid: 4fec77feba2161949b3697b893af2cce, type: 2}
+    <ForwardFinisher>k__BackingField: {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
+    <BackFinisher>k__BackingField: {fileID: 11400000, guid: a2368030d2fe1ba4590308355342a1e1, type: 2}
+    <DownFinisher>k__BackingField: {fileID: 11400000, guid: 9ef3de73dce582f4792ad3ad3229c9ce, type: 2}
+  <Air>k__BackingField:
+    <Combo>k__BackingField:
+    - {fileID: 11400000, guid: e05b14a4924b9704496e3362d18cdcde, type: 2}
+    - {fileID: 11400000, guid: bf055ccefc78a3b4186801bb862ac2cb, type: 2}
+    - {fileID: 11400000, guid: 0d43983048f6fe247a14ac7d67cc5a17, type: 2}
+    - {fileID: 11400000, guid: 0b56345448d9c4c43adeb44872e985e6, type: 2}
+    <UpFinisher>k__BackingField: {fileID: 11400000, guid: cf3a86ade644e6a43bdccf93c218f7fb, type: 2}
+    <ForwardFinisher>k__BackingField: {fileID: 0}
+    <BackFinisher>k__BackingField: {fileID: 0}
+    <DownFinisher>k__BackingField: {fileID: 11400000, guid: b09bde89ff5786c4891c6a1f584ae752, type: 2}

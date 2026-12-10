@@ -19,7 +19,7 @@ namespace Characters.Enemies {
 
         public void Enter(){
             enemy.Movement.Stop();
-            enemy.Movement.ApplyKnockback(currentHit.Knockback);
+            enemy.Movement.ApplyImpulse(currentHit.Knockback);
             timer = 0f;
             enemy.CharacterAnimator.Play("Hurt");
         }

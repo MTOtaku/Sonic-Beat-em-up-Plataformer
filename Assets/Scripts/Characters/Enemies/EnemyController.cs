@@ -20,20 +20,19 @@ namespace Characters.Enemies {
         
         public StateMachine StateMachine { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
-
-        public EnemyStunnedState StunnedState { get; private set;}
-
+        public EnemyStunnedState StunnedState { get; private set; }
         //public EnemyWalkState WalkState { get; private set; } // deixarei comentado para poder compilar na unity e deixar pronto pra quando fazer
         //public EnemyAirState AirState { get; private set; }
         //public EnemyAttackState AttackState { get; private set; }
-        public EnemyHurtState  HurtState { get; private set; }
+        public EnemyHurtState HurtState { get; private set; }
         public EnemyThrownState ThrownState { get; private set; }
-        public EnemyGrabbedState  GrabbedState { get; private set; }
+        public EnemyGrabbedState GrabbedState { get; private set; }
+        public EnemyJuggleState JuggleState { get; private set; }
 
         //[SerializeField] private ComboAction[] groundCombo; //mesma coisa, provavelmente devo usar mais a frente
-                
+
         //public ComboAction[] GroundCombo => groundCombo; // lembrar de trocar os nomes quando fazer o inimigo bater
-        
+
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Visual = GetComponent<CharacterVisual>();
@@ -42,13 +41,14 @@ namespace Characters.Enemies {
             Hurtbox = GetComponentInChildren<Hurtbox>();
             CharacterAnimator = GetComponent<CharacterAnimator>();
             Toughness = GetComponent<Toughness>();
-            
+
             StateMachine = new StateMachine();
             IdleState = new EnemyIdleState(this);
             HurtState = new EnemyHurtState(this);
             StunnedState = new EnemyStunnedState(this);
             ThrownState = new EnemyThrownState(this);
             GrabbedState = new EnemyGrabbedState(this);
+            JuggleState = new EnemyJuggleState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
             //AttackState = new EnemyAttackState(this);
@@ -57,11 +57,11 @@ namespace Characters.Enemies {
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
-        
+
         private void Update(){
             StateMachine.Tick();
         }
-        
+
         private void OnEnable(){
             Hurtbox.Hit += OnHit;
             Health.Died += OnDied;
@@ -78,13 +78,24 @@ namespace Characters.Enemies {
                 StateMachine.ChangeState(GrabbedState);
                 return;
             }
+
             switch (Toughness.Evaluate(hit)) {
                 case HitReaction.Armored:
                     return;
 
                 case HitReaction.Hurt:
-                    HurtState.SetHit(hit);
-                    StateMachine.ChangeState(HurtState);
+                    bool alreadyAirborne = !Movement.IsGrounded;
+                    bool launched = hit.IsLauncher && hit.Knockback.y > 0f;
+
+                    if (alreadyAirborne || launched) {
+                        JuggleState.SetHit(hit);
+                        StateMachine.ChangeState(JuggleState);
+                    }
+                    else {
+                        hit.Knockback.y = 0f;
+                        HurtState.SetHit(hit);
+                        StateMachine.ChangeState(HurtState);
+                    }
                     break;
 
                 case HitReaction.Thrown:

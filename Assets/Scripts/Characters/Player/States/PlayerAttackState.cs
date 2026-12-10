@@ -32,7 +32,7 @@ namespace Characters.Player {
                 return;
             }
 
-            bool hasNextHit = comboIndex < player.MoveSet.GroundCombo.Length - 1;
+            bool hasNextHit = player.MoveSet.Ground.HasNextHit(comboIndex);
 
             if (nextHitBuffered && hasNextHit) {
                 StartHit(comboIndex + 1, bufferedInput);
@@ -57,56 +57,15 @@ namespace Characters.Player {
             timer = 0f;
             nextHitBuffered = false;
 
-            AttackDirection direction = ReadDirection(input);
+            AttackDirection direction = AttackInput.ReadDirection(input, player.Visual.FacingDirection);
 
 
-            currentAction = ChooseAction(hitIndex, direction);
+            currentAction = player.MoveSet.Ground.Choose(hitIndex, direction);
 
             player.Hitbox.Prepare(currentAction);
             player.CharacterAnimator.Play(currentAction.Animation.name);
 
             Debug.Log($"Golpe {comboIndex + 1}: {currentAction.name}");
-        }
-
-        private AttackDirection ReadDirection(Vector2 input){
-            if (input.sqrMagnitude < 0.25f) {
-                return AttackDirection.Neutral;
-            }
-
-            if (Mathf.Abs(input.y) > Mathf.Abs(input.x)) {
-                return input.y > 0 ? AttackDirection.Up : AttackDirection.Down;
-            }
-
-            bool holdingForward = input.x * player.Visual.FacingDirection > 0f;
-            return holdingForward ? AttackDirection.Forward : AttackDirection.Back;
-        }
-
-        private ComboAction ChooseAction(int hitIndex, AttackDirection direction){
-            MoveSet moveSet = player.MoveSet;
-            bool isLastHit = hitIndex == moveSet.GroundCombo.Length - 1;
-
-            if (!isLastHit) {
-                return moveSet.GroundCombo[hitIndex];
-            }
-
-            ComboAction finisher = null;
-
-            switch (direction) {
-                case AttackDirection.Up:
-                    finisher = moveSet.UpFinisher;
-                    break;
-                case AttackDirection.Forward:
-                    finisher = moveSet.ForwardFinisher;
-                    break;
-                case AttackDirection.Back:
-                    finisher = moveSet.BackFinisher;
-                    break;
-                case AttackDirection.Down:
-                    finisher = moveSet.DownFinisher;
-                    break;
-            }
-
-            return finisher != null ? finisher : moveSet.GroundCombo[hitIndex];
         }
     }
 }

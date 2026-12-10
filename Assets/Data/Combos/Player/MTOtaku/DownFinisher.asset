@@ -17,3 +17,9 @@ MonoBehaviour:
   <Knockback>k__BackingField: {x: 2, y: -10}
   <KnockbackPower>k__BackingField: 5
   <Animation>k__BackingField: {fileID: 7400000, guid: e2c121c6015f5dc44acb6fd37494ab59, type: 2}
+  <IsGrab>k__BackingField: 0
+  <IsLauncher>k__BackingField: 1
+  <SelfImpulse>k__BackingField: {x: 0, y: 0}
+  <GravityScale>k__BackingField: 0.2
+  <LastsUntilLanding>k__BackingField: 0
+  <LandingFollowUp>k__BackingField: {fileID: 0}

@@ -779,7 +779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3748285290919146083, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: maxHealth
-      value: 1000
+      value: 10000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2f24dd069b45beafd5764d0b7d3b5e, type: 3}
+  m_Name: AirUpFinisher
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
+  <Damage>k__BackingField: 10
+  <HitstunDuration>k__BackingField: 0.4
+  <Knockback>k__BackingField: {x: 0, y: 10}
+  <KnockbackPower>k__BackingField: 5
+  <Animation>k__BackingField: {fileID: 7400000, guid: b09b1ca2d9a71834facbc59c38378e9d, type: 2}
+  <IsGrab>k__BackingField: 0
+  <IsLauncher>k__BackingField: 1
+  <SelfImpulse>k__BackingField: {x: 0, y: 0}
+  <GravityScale>k__BackingField: 1
+  <LastsUntilLanding>k__BackingField: 0
+  <LandingFollowUp>k__BackingField: {fileID: 0}

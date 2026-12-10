@@ -1,4 +1,5 @@
-﻿using Core.FSM;
+﻿using UnityEngine;
+using Core.FSM;
 
 namespace Characters.Player {
     public class PlayerWallSlideState : IState {
@@ -23,13 +24,14 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.WallJumpState);
                 return;
             }
-            
+
             if (!player.Movement.HitWall || !player.IsPushingWall) {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
 
-            player.Movement.Move(player.Reader.MoveInput);
+            Vector3 intoWall = -player.Movement.WallNormal;
+            player.Movement.Move(new Vector2(intoWall.x, intoWall.z));
         }
 
         public void Exit(){

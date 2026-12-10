@@ -5,12 +5,16 @@ namespace Combat {
     [RequireComponent(typeof(BoxCollider))]
     public class Hitbox : MonoBehaviour {
         [SerializeField] private GrabPoint grabPoint;
+        [SerializeField] private bool logHits;
         
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
         private bool isActive;
         private ComboAction currentAction;
 
+        private bool hitAnyone;
+        public bool HasHit => hitAnyone;
+        
         private void Awake(){
             box = GetComponent<BoxCollider>();
             box.isTrigger = true;
@@ -20,9 +24,11 @@ namespace Combat {
             currentAction = action;
             alreadyHit.Clear();
             isActive = false;
+            hitAnyone = false;
         }
 
         public void Activate(){
+            alreadyHit.Clear();
             isActive = true;
         }
 
@@ -55,13 +61,30 @@ namespace Combat {
                     Knockback = box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y,
                     Power = currentAction.KnockbackPower,
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
+                    IsLauncher = currentAction.IsLauncher,
                 };
                 hurtbox.TakeHit(hit);
+                hitAnyone = true;
+
+                if (logHits) {
+                    Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)", this);
+                }
+                
                 if (currentAction.IsGrab) {
                     Deactivate();
                     return;
                 }
             }
+        }
+        
+        private void OnDrawGizmos(){
+            if (!isActive || box == null) {
+                return;
+            }
+
+            Gizmos.color = new Color(1f, 0f, 0f, 0.4f);
+            Gizmos.matrix = box.transform.localToWorldMatrix;
+            Gizmos.DrawCube(box.center, box.size);
         }
     }
 }
