@@ -3,15 +3,13 @@
 namespace Combat {
     [CreateAssetMenu(fileName = "NewComboAction", menuName = "Combat/Combo Action")]
     public class ComboAction : ScriptableObject {
-        
         [field: SerializeField] public int Damage { get; private set; } = 10;
         [field: SerializeField] public float HitstunDuration { get; private set; } = 0.4f;
-        [field: SerializeField] public Vector2 Knockback { get; private set; } =  Vector2.zero;
-        
+        [field: SerializeField] public Vector2 Knockback { get; private set; } = Vector2.zero;
         [field: SerializeField] public int KnockbackPower { get; private set; } = 1;
         [field: SerializeField] public AnimationClip Animation { get; private set; }
-        
         [field: SerializeField] public bool IsGrab { get; private set; }
+        [field: SerializeField] public Vector2 SelfImpulse { get; private set; } = Vector2.zero;
         public float Duration => Animation.length;
     }
 }
