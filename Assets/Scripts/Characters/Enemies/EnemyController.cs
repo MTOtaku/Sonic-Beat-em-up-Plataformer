@@ -13,7 +13,8 @@ namespace Characters.Enemies {
         [Header("AI")] [SerializeField] private float detectionRange = 8f;
         [SerializeField] private float attackRangeX = 1.2f;
         [SerializeField] private float laneTolerance = 0.3f;
-
+        [SerializeField] private float repositionMargin = 0.5f;
+        
         public Transform Target { get; private set; }
         public CharacterMovement Movement { get; private set; }
         public CharacterVisual Visual { get; private set; }
@@ -47,6 +48,7 @@ namespace Characters.Enemies {
         public bool IsInAttackPosition => Mathf.Abs(ToTarget.x) <= attackRangeX && Mathf.Abs(ToTarget.z) <= laneTolerance;
 
         public float AttackRangeX => attackRangeX;
+        public bool IsFarFromAttackPosition => Mathf.Abs(ToTarget.x) > attackRangeX + repositionMargin || Mathf.Abs(ToTarget.z) > laneTolerance + repositionMargin;
 
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();

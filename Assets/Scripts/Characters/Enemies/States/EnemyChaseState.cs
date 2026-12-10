@@ -22,10 +22,13 @@ namespace Characters.Enemies {
             Vector3 toTarget = enemy.ToTarget;
 
             float moveX = Mathf.Abs(toTarget.x) > enemy.AttackRangeX ? Mathf.Sign(toTarget.x) : 0f;
-            float moveZ = Mathf.Abs(toTarget.z) > 0.05f ? Mathf.Sign(toTarget.z) : 0f;
+            float moveZ = Mathf.Clamp(toTarget.z * 4f, -1f, 1f);
 
             enemy.Movement.Move(new Vector2(moveX, moveZ));
-            enemy.Visual.FaceTarget(enemy.Target.position);
+
+            if (Mathf.Abs(toTarget.x) > 0.1f) {
+                enemy.Visual.FaceTarget(enemy.Target.position);
+            }
         }
 
         public void Exit(){
