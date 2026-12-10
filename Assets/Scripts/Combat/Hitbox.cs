@@ -70,5 +70,15 @@ namespace Combat {
                 }
             }
         }
+        
+        private void OnDrawGizmos(){
+            if (!isActive || box == null) {
+                return;
+            }
+
+            Gizmos.color = new Color(1f, 0f, 0f, 0.4f);
+            Gizmos.matrix = box.transform.localToWorldMatrix;
+            Gizmos.DrawCube(box.center, box.size);
+        }
     }
 }
