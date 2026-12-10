@@ -21,9 +21,12 @@ namespace Characters.Player {
         public PlayerWalkState WalkState { get; private set; }
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
+        public PlayerWallSlideState WallSlideState { get; private set; }
         
         [SerializeField] private MoveSet moveSet;
         public MoveSet MoveSet => moveSet;
+
+        public bool IsPushingWall;
         
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -38,6 +41,7 @@ namespace Characters.Player {
             WalkState = new PlayerWalkState(this);
             AirState = new PlayerAirState(this);
             AttackState = new PlayerAttackState(this);
+            WallSlideState = new PlayerWallSlideState(this);
         }
 
         private void Start(){

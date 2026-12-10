@@ -9,11 +9,14 @@ namespace Characters.Shared {
         [SerializeField] private float jumpHeight = 1.0f;
         [SerializeField] private float gravity = 30f;
         [SerializeField] private float knockbackDeceleration = 20f;
+        [SerializeField] private float wallSlideSpeed = 2f;
 
         public bool IsGrounded { get; private set; }
+        public Vector3 WallNormal { get; private set; }
         public float VerticalVelocity => verticalVelocity;
         public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
         public bool HitWall => (collisionFlags & CollisionFlags.Sides) != 0;
+        public bool IsAttached => attachedTo != null;
 
         private CharacterController controller;
         private Vector2 moveInput;
@@ -21,13 +24,21 @@ namespace Characters.Shared {
         private Vector3 knockbackVelocity;
         private CollisionFlags collisionFlags;
         private Transform attachedTo;
-        public bool IsAttached => attachedTo != null;
-
+        private bool isWallSliding;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
         }
 
+        private void OnControllerColliderHit(ControllerColliderHit hit){
+            if (Mathf.Abs(hit.normal.y) < 0.1f) {
+                WallNormal = hit.normal;
+            }
+        }
+
+        public void SetWallSliding(bool active){
+            isWallSliding = active;
+        }
 
         public void Move(Vector2 input){
             moveInput = input;
@@ -94,6 +105,11 @@ namespace Characters.Shared {
                 Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
 
             verticalVelocity -= gravity * Time.deltaTime;
+            
+            if (isWallSliding && verticalVelocity < -wallSlideSpeed) {
+                verticalVelocity = -wallSlideSpeed;
+            }
+            
             Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
         }
