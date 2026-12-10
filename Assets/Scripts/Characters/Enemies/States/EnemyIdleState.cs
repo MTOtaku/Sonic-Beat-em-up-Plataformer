@@ -14,6 +14,24 @@ namespace Characters.Enemies {
         }
 
         public void Tick(){
+            if (!enemy.CanSeeTarget) {
+                return;
+            }
+
+            if (enemy.IsInAttackPosition) {
+                if (enemy.CanAttack) {
+                    enemy.StateMachine.ChangeState(enemy.AttackState);
+                    return;
+                }
+            }
+            else if (enemy.IsFarFromAttackPosition || enemy.CanAttack) {
+                enemy.StateMachine.ChangeState(enemy.ChaseState);
+                return;
+            }
+
+            if (Mathf.Abs(enemy.ToTarget.x) > 0.1f) {
+                enemy.Visual.FaceTarget(enemy.Target.position);
+            }
         }
 
         public void Exit(){

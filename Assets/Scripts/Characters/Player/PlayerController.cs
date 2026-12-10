@@ -15,7 +15,12 @@ namespace Characters.Player {
         public Hitbox Hitbox { get; private set; }
         public CharacterAnimator CharacterAnimator { get; private set; }
         public GrabPoint GrabPoint { get; private set; }
+        public Hurtbox Hurtbox { get; private set; }
+        public Health Health { get; private set; }
+        public Toughness Toughness { get; private set; }
+        public PlayerHurtState HurtState { get; private set; }
 
+        
         public StateMachine StateMachine { get; private set; }
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
@@ -45,7 +50,11 @@ namespace Characters.Player {
             Hitbox = GetComponentInChildren<Hitbox>();
             CharacterAnimator = GetComponent<CharacterAnimator>();
             GrabPoint = GetComponentInChildren<GrabPoint>();
-
+            Hurtbox = GetComponentInChildren<Hurtbox>();
+            Health = GetComponent<Health>();
+            Toughness = GetComponent<Toughness>();
+            HurtState = new PlayerHurtState(this);
+            
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
             WalkState = new PlayerWalkState(this);
@@ -76,5 +85,30 @@ namespace Characters.Player {
             }
             StateMachine.Tick();
         }
+        
+        private void OnEnable(){
+            Hurtbox.Hit += OnHit;
+            Health.Died += OnDied;
+        }
+
+        private void OnDisable(){
+            Hurtbox.Hit -= OnHit;
+            Health.Died -= OnDied;
+        }
+
+        private void OnHit(HitData hit){
+            if (Toughness.Evaluate(hit) == HitReaction.Armored) {
+                return;
+            }
+
+            HurtState.SetHit(hit);
+            StateMachine.ChangeState(HurtState);
+        }
+
+        private void OnDied(){
+            Debug.Log("Game Over");
+            gameObject.SetActive(false); // temporário: depois vira um estado de derrota
+        }
+        
     }
 }

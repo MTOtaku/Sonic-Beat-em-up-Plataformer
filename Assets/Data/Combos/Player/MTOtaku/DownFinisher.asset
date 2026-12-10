@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: DownFinisher
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 10
-  <HitstunDuration>k__BackingField: 0.4
+  <HitstunDuration>k__BackingField: 0.6
   <Knockback>k__BackingField: {x: 2, y: -10}
-  <KnockbackPower>k__BackingField: 5
+  <KnockbackPower>k__BackingField: 3
   <Animation>k__BackingField: {fileID: 7400000, guid: e2c121c6015f5dc44acb6fd37494ab59, type: 2}
   <IsGrab>k__BackingField: 0
   <IsLauncher>k__BackingField: 1

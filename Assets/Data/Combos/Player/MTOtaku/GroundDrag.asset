@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GroundDrag
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 10
-  <HitstunDuration>k__BackingField: 0.4
+  <HitstunDuration>k__BackingField: 2
   <Knockback>k__BackingField: {x: 0, y: 0}
   <KnockbackPower>k__BackingField: 1
   <Animation>k__BackingField: {fileID: 7400000, guid: 09f2ed31f7296bb4a8bad438a8355ac2, type: 2}

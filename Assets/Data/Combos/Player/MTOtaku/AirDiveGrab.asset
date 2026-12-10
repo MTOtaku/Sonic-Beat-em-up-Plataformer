@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: AirDiveGrab
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 10
-  <HitstunDuration>k__BackingField: 0.4
-  <Knockback>k__BackingField: {x: 10, y: 3}
-  <KnockbackPower>k__BackingField: 5
+  <HitstunDuration>k__BackingField: 2
+  <Knockback>k__BackingField: {x: 18, y: 3}
+  <KnockbackPower>k__BackingField: 4
   <Animation>k__BackingField: {fileID: 7400000, guid: 8735828c16c60e54ab35dc40ef8885b6, type: 2}
   <IsGrab>k__BackingField: 1
   <IsLauncher>k__BackingField: 0
