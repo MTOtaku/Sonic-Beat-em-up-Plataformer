@@ -9,6 +9,7 @@ namespace Combat {
         [field: SerializeField] public int KnockbackPower { get; private set; } = 1;
         [field: SerializeField] public AnimationClip Animation { get; private set; }
         [field: SerializeField] public bool IsGrab { get; private set; }
+        [field: SerializeField] public bool IsLauncher { get; private set; }
         [field: SerializeField] public Vector2 SelfImpulse { get; private set; } = Vector2.zero;
         [field: SerializeField] public float GravityScale { get; private set; } = 1f;
         [field: SerializeField] public bool LastsUntilLanding { get; private set; }

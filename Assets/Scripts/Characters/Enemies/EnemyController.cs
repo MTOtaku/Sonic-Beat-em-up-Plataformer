@@ -84,13 +84,15 @@ namespace Characters.Enemies {
                     return;
 
                 case HitReaction.Hurt:
-                    bool airborne = !Movement.IsGrounded || hit.Knockback.y > 0f;
+                    bool alreadyAirborne = !Movement.IsGrounded;
+                    bool launched = hit.IsLauncher && hit.Knockback.y > 0f;
 
-                    if (airborne) {
+                    if (alreadyAirborne || launched) {
                         JuggleState.SetHit(hit);
                         StateMachine.ChangeState(JuggleState);
                     }
                     else {
+                        hit.Knockback.y = 0f;
                         HurtState.SetHit(hit);
                         StateMachine.ChangeState(HurtState);
                     }

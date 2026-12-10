@@ -7,5 +7,6 @@ namespace Combat {
         public Vector3 Knockback;
         public int Power;
         public GrabPoint GrabPoint;
+        public bool IsLauncher;
     }
 }
