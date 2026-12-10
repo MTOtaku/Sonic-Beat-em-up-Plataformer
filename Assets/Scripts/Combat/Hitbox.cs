@@ -60,6 +60,7 @@ namespace Combat {
                     Knockback = box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y,
                     Power = currentAction.KnockbackPower,
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
+                    IsLauncher = currentAction.IsLauncher,
                 };
                 hurtbox.TakeHit(hit);
                 hitAnyone = true;
