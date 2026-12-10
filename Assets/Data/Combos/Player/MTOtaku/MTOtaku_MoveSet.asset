@@ -28,6 +28,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e05b14a4924b9704496e3362d18cdcde, type: 2}
     - {fileID: 11400000, guid: bf055ccefc78a3b4186801bb862ac2cb, type: 2}
     - {fileID: 11400000, guid: 0d43983048f6fe247a14ac7d67cc5a17, type: 2}
+    - {fileID: 11400000, guid: 0b56345448d9c4c43adeb44872e985e6, type: 2}
     <UpFinisher>k__BackingField: {fileID: 11400000, guid: cf3a86ade644e6a43bdccf93c218f7fb, type: 2}
     <ForwardFinisher>k__BackingField: {fileID: 0}
     <BackFinisher>k__BackingField: {fileID: 0}
