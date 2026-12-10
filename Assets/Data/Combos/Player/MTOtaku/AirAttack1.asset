@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AirAttack1
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 10
-  <HitstunDuration>k__BackingField: 0.4
-  <Knockback>k__BackingField: {x: 0, y: 2}
+  <HitstunDuration>k__BackingField: 0.2
+  <Knockback>k__BackingField: {x: 0, y: 0.5}
   <KnockbackPower>k__BackingField: 1
   <Animation>k__BackingField: {fileID: 7400000, guid: 8a92a004ed42ba94e94b9b781f2b339b, type: 2}
   <IsGrab>k__BackingField: 0

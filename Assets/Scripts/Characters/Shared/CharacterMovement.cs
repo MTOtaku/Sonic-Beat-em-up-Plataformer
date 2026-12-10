@@ -62,7 +62,13 @@ namespace Characters.Shared {
                     Mathf.Sqrt(2f * gravity * jumpHeight);
             }
         }
-
+        
+        public void StopFalling(){
+            if (verticalVelocity < 0f) {
+                verticalVelocity = 0f;
+            }
+        }
+        
         public void Stop(){
             moveInput = Vector2.zero;
         }

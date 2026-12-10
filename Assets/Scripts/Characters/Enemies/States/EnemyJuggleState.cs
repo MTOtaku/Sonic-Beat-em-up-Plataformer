@@ -1,12 +1,15 @@
 ﻿using Combat;
 using Core.FSM;
+using UnityEngine;
 
 namespace Characters.Enemies {
     public class EnemyJuggleState : IState {
         private readonly EnemyController enemy;
         private HitData currentHit;
         private bool isFalling;
-
+        private float timer;
+        private bool isSuspended;
+        
         public EnemyJuggleState(EnemyController enemy){
             this.enemy = enemy;
         }
@@ -17,8 +20,12 @@ namespace Characters.Enemies {
 
         public void Enter(){
             enemy.Movement.Stop();
+            enemy.Movement.StopFalling();
             enemy.Movement.ApplyImpulse(currentHit.Knockback);
-            enemy.Movement.SetGravityScale(enemy.Toughness.JuggleGravityScale);
+            enemy.Movement.SetGravityScale(0f);
+
+            timer = 0f;
+            isSuspended = true;
 
             isFalling = enemy.Movement.VerticalVelocity <= 0f;
             enemy.CharacterAnimator.Play(isFalling ? "Hurt_AirFall_Transition" : "Hurt_AirRise");
@@ -30,6 +37,13 @@ namespace Characters.Enemies {
             if (landed) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
                 return;
+            }
+            
+            timer += Time.deltaTime;
+
+            if (isSuspended && timer >= currentHit.Hitstun) {
+                isSuspended = false;
+                enemy.Movement.SetGravityScale(enemy.Toughness.JuggleGravityScale);
             }
 
             bool fallingNow = enemy.Movement.VerticalVelocity <= 0f;
