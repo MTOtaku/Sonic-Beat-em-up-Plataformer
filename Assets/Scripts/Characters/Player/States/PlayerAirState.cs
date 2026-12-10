@@ -25,8 +25,9 @@ namespace Characters.Player {
                 return;
             }
 
-            if (player.Movement.VerticalVelocity < 0 && player.IsPushingWall) {
+            if (player.Movement.VerticalVelocity < 0 && player.Movement.HitWall && player.IsPushingWall) {
                 player.StateMachine.ChangeState(player.WallSlideState);
+                return;
             }
             
             Vector2 input = player.Reader.MoveInput;
