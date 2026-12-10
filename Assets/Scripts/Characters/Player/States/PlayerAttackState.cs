@@ -32,7 +32,7 @@ namespace Characters.Player {
                 return;
             }
 
-            bool hasNextHit = comboIndex < player.MoveSet.Ground.Length - 1;
+            bool hasNextHit = player.MoveSet.Ground.HasNextHit(comboIndex);
 
             if (nextHitBuffered && hasNextHit) {
                 StartHit(comboIndex + 1, bufferedInput);
