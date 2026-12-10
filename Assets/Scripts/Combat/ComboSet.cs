@@ -14,6 +14,7 @@ namespace Combat {
         [field: SerializeField] public ComboAction DownFinisher { get; private set; }
 
         public int Length => Combo.Length;
+        public bool HasNextHit(int hitIndex) => hitIndex < Combo.Length - 1;
 
         public ComboAction Choose(int hitIndex, AttackDirection direction){
             bool isLastHit = hitIndex == Combo.Length - 1;

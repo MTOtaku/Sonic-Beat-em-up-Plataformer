@@ -32,7 +32,7 @@ namespace Characters.Player {
                 return;
             }
 
-            bool hasNextHit = comboIndex < player.MoveSet.Ground.Length;
+            bool hasNextHit = comboIndex < player.MoveSet.Ground.Length - 1;
 
             if (nextHitBuffered && hasNextHit) {
                 StartHit(comboIndex + 1, bufferedInput);
@@ -57,7 +57,7 @@ namespace Characters.Player {
             timer = 0f;
             nextHitBuffered = false;
 
-            AttackDirection direction = AttackInput.ReadDirection(input,player.Visual.FacingDirection);
+            AttackDirection direction = AttackInput.ReadDirection(input, player.Visual.FacingDirection);
 
 
             currentAction = player.MoveSet.Ground.Choose(hitIndex, direction);
