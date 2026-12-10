@@ -11,7 +11,7 @@ namespace Combat {
         private bool isActive;
         private ComboAction currentAction;
 
-        public bool hitAnyone;
+        private bool hitAnyone;
         public bool HasHit => hitAnyone;
         
         private void Awake(){
