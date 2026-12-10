@@ -11,6 +11,9 @@ namespace Combat {
         private bool isActive;
         private ComboAction currentAction;
 
+        public bool hitAnyone;
+        public bool HasHit => hitAnyone;
+        
         private void Awake(){
             box = GetComponent<BoxCollider>();
             box.isTrigger = true;
@@ -20,9 +23,11 @@ namespace Combat {
             currentAction = action;
             alreadyHit.Clear();
             isActive = false;
+            hitAnyone = false;
         }
 
         public void Activate(){
+            alreadyHit.Clear();
             isActive = true;
         }
 
@@ -57,6 +62,7 @@ namespace Combat {
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
                 };
                 hurtbox.TakeHit(hit);
+                hitAnyone = true;
                 if (currentAction.IsGrab) {
                     Deactivate();
                     return;

@@ -40,7 +40,7 @@ namespace Characters.Player {
                 return;
             }
 
-            if (nextHitBuffered && player.MoveSet.Air.HasNextHit(comboIndex)) {
+            if (nextHitBuffered && player.Hitbox.HasHit && player.MoveSet.Air.HasNextHit(comboIndex)) {
                 StartHit(comboIndex + 1, bufferedInput);
                 return;
             }

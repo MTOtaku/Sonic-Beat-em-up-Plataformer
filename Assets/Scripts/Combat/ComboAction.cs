@@ -11,6 +11,8 @@ namespace Combat {
         [field: SerializeField] public bool IsGrab { get; private set; }
         [field: SerializeField] public Vector2 SelfImpulse { get; private set; } = Vector2.zero;
         [field: SerializeField] public float GravityScale { get; private set; } = 1f;
+        [field: SerializeField] public bool LastsUntilLanding { get; private set; }
+        [field: SerializeField] public ComboAction LandingFollowUp { get; private set; }
         public float Duration => Animation.length;
     }
 }
