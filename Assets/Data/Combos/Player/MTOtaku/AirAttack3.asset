@@ -20,6 +20,6 @@ MonoBehaviour:
   <IsGrab>k__BackingField: 0
   <IsLauncher>k__BackingField: 0
   <SelfImpulse>k__BackingField: {x: 0, y: 3}
-  <GravityScale>k__BackingField: 0.5
+  <GravityScale>k__BackingField: 0.2
   <LastsUntilLanding>k__BackingField: 0
   <LandingFollowUp>k__BackingField: {fileID: 0}
