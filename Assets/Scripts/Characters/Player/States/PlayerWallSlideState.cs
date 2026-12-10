@@ -19,6 +19,11 @@ namespace Characters.Player {
                 return;
             }
 
+            if (player.Reader.JumpPressed) {
+                player.StateMachine.ChangeState(player.WallJumpState);
+                return;
+            }
+            
             if (!player.Movement.HitWall || !player.IsPushingWall) {
                 player.StateMachine.ChangeState(player.AirState);
                 return;

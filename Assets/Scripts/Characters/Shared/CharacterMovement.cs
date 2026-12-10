@@ -10,7 +10,9 @@ namespace Characters.Shared {
         [SerializeField] private float gravity = 30f;
         [SerializeField] private float knockbackDeceleration = 20f;
         [SerializeField] private float wallSlideSpeed = 2f;
-
+        [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
+        
+        
         public bool IsGrounded { get; private set; }
         public Vector3 WallNormal { get; private set; }
         public float VerticalVelocity => verticalVelocity;
@@ -40,6 +42,11 @@ namespace Characters.Shared {
             isWallSliding = active;
         }
 
+        public void WallJump(Vector3 wallNormal){
+            knockbackVelocity = wallNormal * wallJumpForce.x;
+            verticalVelocity = wallJumpForce.y;
+        }
+        
         public void Move(Vector2 input){
             moveInput = input;
         }

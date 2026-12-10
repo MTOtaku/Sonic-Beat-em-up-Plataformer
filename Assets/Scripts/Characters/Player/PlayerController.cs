@@ -22,6 +22,7 @@ namespace Characters.Player {
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         public PlayerWallSlideState WallSlideState { get; private set; }
+        public PlayerWallJumpState WallJumpState { get; private set; }
 
         [SerializeField] private MoveSet moveSet;
         public MoveSet MoveSet => moveSet;
@@ -48,7 +49,8 @@ namespace Characters.Player {
             AirState = new PlayerAirState(this);
             AttackState = new PlayerAttackState(this);
             WallSlideState = new PlayerWallSlideState(this);
-        }
+            WallJumpState = new PlayerWallJumpState(this);
+    }
 
         private void Start(){
             StateMachine.ChangeState(IdleState);

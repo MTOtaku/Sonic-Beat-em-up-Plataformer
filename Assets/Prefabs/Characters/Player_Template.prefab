@@ -354,6 +354,7 @@ MonoBehaviour:
   jumpHeight: 1
   gravity: 25
   knockbackDeceleration: 20
+  wallSlideSpeed: 0.5
 --- !u!114 &602970973661815630
 MonoBehaviour:
   m_ObjectHideFlags: 0
