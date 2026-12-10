@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 11593026234383451}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.254, y: -0.155, z: 0}
+  m_LocalPosition: {x: 0.254, y: 0.301, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -202,7 +202,7 @@ Transform:
   m_GameObject: {fileID: 7225355065338134740}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.212, y: -0.100000024, z: 0}
+  m_LocalPosition: {x: 0.212, y: 0.362, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -242,6 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hitbox
   grabPoint: {fileID: 6177412105109576886}
+  logHits: 0
 --- !u!1 &7942181744270269605
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,13 +332,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1
-  m_Radius: 0.5
+  m_Height: 0.8
+  m_Radius: 0.25
   m_SlopeLimit: 45
   m_StepOffset: 0.3
-  m_SkinWidth: 0.08
+  m_SkinWidth: 0.025
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.4, z: 0}
 --- !u!114 &6595776283559351644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +356,7 @@ MonoBehaviour:
   gravity: 25
   knockbackDeceleration: 20
   wallSlideSpeed: 0.5
+  wallJumpForce: {x: 10, y: 10}
 --- !u!114 &602970973661815630
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -103,13 +103,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1
-  m_Radius: 0.5
+  m_Height: 0.8
+  m_Radius: 0.25
   m_SlopeLimit: 45
   m_StepOffset: 0.3
-  m_SkinWidth: 0.08
+  m_SkinWidth: 0.025
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.4, z: 0}
 --- !u!114 &7076781643028299026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,6 +126,8 @@ MonoBehaviour:
   jumpHeight: 1
   gravity: 30
   knockbackDeceleration: 20
+  wallSlideSpeed: 2
+  wallJumpForce: {x: 8, y: 12}
 --- !u!114 &8854508878722110315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b60d71df27e4d44a23d1f5183003105, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Health
-  maxHealth: 100
+  maxHealth: 10000
 --- !u!114 &1467830479688031392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,6 +218,7 @@ MonoBehaviour:
   armor: 0
   throwThreshold: 4
   wallStunDuration: 1.5
+  juggleGravityScale: 0.5
 --- !u!1 &4144896550497797183
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,3 +449,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hitbox
   grabPoint: {fileID: 5262204430450720964}
+  logHits: 0
