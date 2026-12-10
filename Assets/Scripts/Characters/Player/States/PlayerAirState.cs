@@ -25,6 +25,11 @@ namespace Characters.Player {
                 return;
             }
 
+            if (player.Reader.AttackPressed && player.CanAirAttack && player.MoveSet.Air.Length > 0) {
+                player.StateMachine.ChangeState(player.AirAttackState);
+                return;
+            }
+            
             if (player.Movement.VerticalVelocity < 0 && player.Movement.HitWall && player.IsPushingWall) {
                 player.StateMachine.ChangeState(player.WallSlideState);
                 return;

@@ -17,7 +17,7 @@ namespace Characters.Enemies {
         }
 
         public void Enter(){
-            enemy.Movement.ApplyKnockback(Vector3.zero);
+            enemy.Movement.ApplyImpulse(Vector3.zero);
             timer = 0f;
 
             isOnGround = enemy.Movement.IsGrounded;

@@ -21,6 +21,7 @@ namespace Characters.Player {
         public PlayerWalkState WalkState { get; private set; }
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
+        public PlayerAirAttackState AirAttackState { get; private set; }
         public PlayerWallSlideState WallSlideState { get; private set; }
         public PlayerWallJumpState WallJumpState { get; private set; }
 
@@ -35,29 +36,44 @@ namespace Characters.Player {
             }
         }
 
-    private void Awake(){
+        public bool CanAirAttack { get; private set; } = true;
+
+        private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Reader = GetComponent<PlayerInputReader>();
             Visual = GetComponent<CharacterVisual>();
             Hitbox = GetComponentInChildren<Hitbox>();
             CharacterAnimator = GetComponent<CharacterAnimator>();
             GrabPoint = GetComponentInChildren<GrabPoint>();
-            
+
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
             WalkState = new PlayerWalkState(this);
             AirState = new PlayerAirState(this);
             AttackState = new PlayerAttackState(this);
+            AirAttackState = new PlayerAirAttackState(this);
             WallSlideState = new PlayerWallSlideState(this);
             WallJumpState = new PlayerWallJumpState(this);
-    }
+        }
+
+        public void ConsumeAirAttack(){
+            CanAirAttack = false;
+        }
+
+        public void RestoreAirAttack(){
+            CanAirAttack = true;
+        }
 
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
-        
+
         private void Update(){
             Reader.ReadInput();
+            
+            if (Movement.IsGrounded) {
+                RestoreAirAttack();
+            }
             StateMachine.Tick();
         }
     }

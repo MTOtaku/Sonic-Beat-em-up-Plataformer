@@ -62,7 +62,7 @@ namespace Characters.Shared {
             moveInput = Vector2.zero;
         }
 
-        public void ApplyKnockback(Vector3 force){
+        public void ApplyImpulse(Vector3 force){
             Vector3 horizontalForce = force;
             horizontalForce.y = 0f;
             knockbackVelocity = horizontalForce;

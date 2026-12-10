@@ -18,6 +18,7 @@ namespace Characters.Player {
             player.Visual.FaceDirection(player.Movement.WallNormal.x);
             player.CharacterAnimator.Play("WallJump");
             timer = 0f;
+            player.RestoreAirAttack();
         }
 
         public void Tick(){
