@@ -63,6 +63,7 @@ namespace Combat {
                 };
                 hurtbox.TakeHit(hit);
                 hitAnyone = true;
+                Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)", this);
                 if (currentAction.IsGrab) {
                     Deactivate();
                     return;
