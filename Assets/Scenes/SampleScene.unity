@@ -928,6 +928,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2700733975639659739, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+      propertyPath: targetLayers.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 8959358100915691096, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_Name
       value: Player_Template
@@ -992,6 +996,18 @@ PrefabInstance:
     - target: {fileID: 1716700716706334574, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: m_Name
       value: Enemy_Template
+      objectReference: {fileID: 0}
+    - target: {fileID: 4401461762674135382, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
+      propertyPath: targetLayers.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5508758590488913031, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
+      propertyPath: moveSet
+      value: 
+      objectReference: {fileID: 11400000, guid: 708feeb60e9e4cc4ea3d925e7d92b968, type: 2}
+    - target: {fileID: 5508758590488913031, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
+      propertyPath: attackRangeX
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 6808170272944663677, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: m_Color.b

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Dummy_MoveSet
   m_EditorClassIdentifier: Assembly-CSharp::Combat.MoveSet
   <Ground>k__BackingField:
-    <Combo>k__BackingField: []
+    <Combo>k__BackingField:
+    - {fileID: 11400000, guid: 5a623c5b488276e4c8fbcb884db08963, type: 2}
     <UpFinisher>k__BackingField: {fileID: 0}
     <ForwardFinisher>k__BackingField: {fileID: 0}
     <BackFinisher>k__BackingField: {fileID: 0}
