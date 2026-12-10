@@ -24,6 +24,12 @@ namespace Characters.Player {
                 }
                 return;
             }
+
+            if (player.Movement.VerticalVelocity < 0 && player.Movement.HitWall && player.IsPushingWall) {
+                player.StateMachine.ChangeState(player.WallSlideState);
+                return;
+            }
+            
             Vector2 input = player.Reader.MoveInput;
             player.Movement.Move(input);
             player.Visual.FaceDirection(input.x);

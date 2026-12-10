@@ -15,17 +15,27 @@ namespace Characters.Player {
         public Hitbox Hitbox { get; private set; }
         public CharacterAnimator CharacterAnimator { get; private set; }
         public GrabPoint GrabPoint { get; private set; }
-        
+
         public StateMachine StateMachine { get; private set; }
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
-        
+        public PlayerWallSlideState WallSlideState { get; private set; }
+        public PlayerWallJumpState WallJumpState { get; private set; }
+
         [SerializeField] private MoveSet moveSet;
         public MoveSet MoveSet => moveSet;
-        
-        private void Awake(){
+
+        public bool IsPushingWall {
+            get {
+                Vector2 input = Reader.MoveInput;
+                Vector3 inputDirection = new Vector3(input.x, 0f, input.y);
+                return Vector3.Dot(inputDirection, Movement.WallNormal) < -0.5f;
+            }
+        }
+
+    private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Reader = GetComponent<PlayerInputReader>();
             Visual = GetComponent<CharacterVisual>();
@@ -38,7 +48,9 @@ namespace Characters.Player {
             WalkState = new PlayerWalkState(this);
             AirState = new PlayerAirState(this);
             AttackState = new PlayerAttackState(this);
-        }
+            WallSlideState = new PlayerWallSlideState(this);
+            WallJumpState = new PlayerWallJumpState(this);
+    }
 
         private void Start(){
             StateMachine.ChangeState(IdleState);
