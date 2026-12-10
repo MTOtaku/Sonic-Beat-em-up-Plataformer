@@ -290,10 +290,12 @@ GameObject:
   - component: {fileID: 5123459393519977033}
   - component: {fileID: 6595776283559351644}
   - component: {fileID: 602970973661815630}
+  - component: {fileID: 1125334815367555103}
   - component: {fileID: 7635139375084160626}
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
   - component: {fileID: 1363581207159978409}
+  - component: {fileID: 2582736801555277945}
   m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
@@ -373,6 +375,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Health
   maxHealth: 100
+--- !u!114 &1125334815367555103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48f2c9c9eeed434cad72a3bae837a701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Toughness
+  armor: 0
+  throwThreshold: 10
+  wallStunDuration: 1.5
+  juggleGravityScale: 0.5
 --- !u!114 &7635139375084160626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -427,3 +445,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterAnimator
   animator: {fileID: 8358519431571697970}
+--- !u!114 &2582736801555277945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7195bac0598b42cc93a60a2379a92c25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.Hurtbox
