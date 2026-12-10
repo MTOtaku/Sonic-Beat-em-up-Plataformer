@@ -27,6 +27,7 @@ namespace Characters.Shared {
         private CollisionFlags collisionFlags;
         private Transform attachedTo;
         private bool isWallSliding;
+        private float gravityScale = 1f;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -38,6 +39,10 @@ namespace Characters.Shared {
             }
         }
 
+        public void SetGravityScale(float scale){
+            gravityScale = scale;
+        }
+        
         public void SetWallSliding(bool active){
             isWallSliding = active;
         }
@@ -111,7 +116,7 @@ namespace Characters.Shared {
             knockbackVelocity =
                 Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
 
-            verticalVelocity -= gravity * Time.deltaTime;
+            verticalVelocity -= gravity * gravityScale * Time.deltaTime;
             
             if (isWallSliding && verticalVelocity < -wallSlideSpeed) {
                 verticalVelocity = -wallSlideSpeed;

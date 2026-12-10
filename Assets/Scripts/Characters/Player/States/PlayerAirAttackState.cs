@@ -51,6 +51,7 @@ namespace Characters.Player {
         public void Exit(){
             player.Hitbox.Deactivate();
             player.GrabPoint.Drop();
+            player.Movement.SetGravityScale(1f);
         }
 
         private void StartHit(int hitIndex, Vector2 input){
@@ -64,7 +65,9 @@ namespace Characters.Player {
             Vector3 impulse = Vector3.right * (player.Visual.FacingDirection * currentAction.SelfImpulse.x)
                               + Vector3.up * currentAction.SelfImpulse.y;
             player.Movement.ApplyImpulse(impulse);
-
+            
+            player.Movement.SetGravityScale(currentAction.GravityScale);
+            
             player.Hitbox.Prepare(currentAction);
             player.CharacterAnimator.Play(currentAction.Animation.name);
         }
