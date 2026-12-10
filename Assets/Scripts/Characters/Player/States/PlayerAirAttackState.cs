@@ -8,6 +8,7 @@ namespace Characters.Player {
         private float timer;
         private int comboIndex;
         private bool nextHitBuffered;
+        private bool isFollowUp;
         private ComboAction currentAction;
         private Vector2 bufferedInput;
 
@@ -18,15 +19,26 @@ namespace Characters.Player {
         public void Enter(){
             player.ConsumeAirAttack();
             player.Movement.Stop();
+            isFollowUp = false;
             StartHit(0, player.Reader.MoveInput);
         }
 
         public void Tick(){
-            bool landed = player.Movement.IsGrounded && player.Movement.VerticalVelocity <= 0f;
+            if (!isFollowUp) {
+                bool landed = player.Movement.IsGrounded && player.Movement.VerticalVelocity <= 0f;
 
-            if (landed) {
-                ReturnToGround();
-                return;
+                if (landed) {
+                    ComboAction followUp = currentAction.LandingFollowUp;
+
+                    if (followUp != null && player.Hitbox.HasHit) {
+                        isFollowUp = true;
+                        StartAction(followUp);
+                        return;
+                    }
+
+                    ReturnToGround();
+                    return;
+                }
             }
 
             if (player.Reader.AttackPressed) {
@@ -36,7 +48,12 @@ namespace Characters.Player {
 
             timer += Time.deltaTime;
 
-            if (timer < currentAction.Duration) {
+            if (currentAction.LastsUntilLanding || timer < currentAction.Duration) {
+                return;
+            }
+
+            if (isFollowUp) {
+                ReturnToGround();
                 return;
             }
 
@@ -56,20 +73,23 @@ namespace Characters.Player {
 
         private void StartHit(int hitIndex, Vector2 input){
             comboIndex = hitIndex;
-            timer = 0f;
             nextHitBuffered = false;
 
             AttackDirection direction = AttackInput.ReadDirection(input, player.Visual.FacingDirection);
-            currentAction = player.MoveSet.Air.Choose(hitIndex, direction);
+            StartAction(player.MoveSet.Air.Choose(hitIndex, direction));
+        }
 
-            Vector3 impulse = Vector3.right * (player.Visual.FacingDirection * currentAction.SelfImpulse.x)
-                              + Vector3.up * currentAction.SelfImpulse.y;
+        private void StartAction(ComboAction action){
+            currentAction = action;
+            timer = 0f;
+
+            Vector3 impulse = Vector3.right * (player.Visual.FacingDirection * action.SelfImpulse.x)
+                              + Vector3.up * action.SelfImpulse.y;
             player.Movement.ApplyImpulse(impulse);
-            
-            player.Movement.SetGravityScale(currentAction.GravityScale);
-            
-            player.Hitbox.Prepare(currentAction);
-            player.CharacterAnimator.Play(currentAction.Animation.name);
+            player.Movement.SetGravityScale(action.GravityScale);
+
+            player.Hitbox.Prepare(action);
+            player.CharacterAnimator.Play(action.Animation.name);
         }
 
         private void ReturnToGround(){

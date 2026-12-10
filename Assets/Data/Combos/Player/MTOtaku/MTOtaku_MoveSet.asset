@@ -30,6 +30,6 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0d43983048f6fe247a14ac7d67cc5a17, type: 2}
     - {fileID: 11400000, guid: 0b56345448d9c4c43adeb44872e985e6, type: 2}
     <UpFinisher>k__BackingField: {fileID: 11400000, guid: cf3a86ade644e6a43bdccf93c218f7fb, type: 2}
-    <ForwardFinisher>k__BackingField: {fileID: 0}
+    <ForwardFinisher>k__BackingField: {fileID: 11400000, guid: 5ec9c0e1d3d6b1c42a34b69bd7538da5, type: 2}
     <BackFinisher>k__BackingField: {fileID: 0}
     <DownFinisher>k__BackingField: {fileID: 11400000, guid: b09bde89ff5786c4891c6a1f584ae752, type: 2}
