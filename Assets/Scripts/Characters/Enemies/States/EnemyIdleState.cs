@@ -16,6 +16,11 @@ namespace Characters.Enemies {
         public void Tick(){
             if (enemy.CanSeeTarget && enemy.IsFarFromAttackPosition) {
                 enemy.StateMachine.ChangeState(enemy.ChaseState);
+                return;
+            }
+
+            if (enemy.CanSeeTarget && Mathf.Abs(enemy.ToTarget.x) > 0.1f) {
+                enemy.Visual.FaceTarget(enemy.Target.position);
             }
         }
 
