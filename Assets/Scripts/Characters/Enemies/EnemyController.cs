@@ -99,11 +99,22 @@ namespace Characters.Enemies {
         private void OnEnable(){
             Hurtbox.Hit += OnHit;
             Health.Died += OnDied;
+            if (Hitbox != null) {
+                Hitbox.Parried += OnParried;
+            }
         }
 
         private void OnDisable(){
             Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
+            if (Hitbox != null) {
+                Hitbox.Parried -= OnParried;
+            }
+        }
+
+        private void OnParried(){
+            StunnedState.SetDuration(Toughness.ParryStunDuration);
+            StateMachine.ChangeState(StunnedState);
         }
 
         private void OnHit(HitData hit){

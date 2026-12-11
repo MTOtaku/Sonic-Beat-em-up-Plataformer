@@ -32,6 +32,7 @@ namespace Characters.Player {
         public PlayerWallSlideState WallSlideState { get; private set; }
         public PlayerWallJumpState WallJumpState { get; private set; }
         public PlayerBlockState  BlockState { get; private set; }
+        public PlayerParryState ParryState { get; private set; }
 
         [SerializeField] private MoveSet moveSet;
         public MoveSet MoveSet => moveSet;
@@ -68,6 +69,7 @@ namespace Characters.Player {
             WallJumpState = new PlayerWallJumpState(this);
             HurtState = new PlayerHurtState(this);
             BlockState = new PlayerBlockState(this);
+            ParryState = new PlayerParryState(this);
         }
 
         public void ConsumeAirAttack(){
@@ -108,7 +110,7 @@ namespace Characters.Player {
             }
 
             if (hit.Guard == GuardResult.Parried) {
-                Debug.Log("PARRY!"); // temporário
+                StateMachine.ChangeState(ParryState);
                 return;
             }
             

@@ -11,6 +11,7 @@ namespace Characters.Enemies {
         private readonly EnemyController enemy;
         private float timer;
         private bool isOnGround;
+        private float duration;
 
         public EnemyStunnedState(EnemyController enemy){
             this.enemy = enemy;
@@ -23,11 +24,14 @@ namespace Characters.Enemies {
             isOnGround = enemy.Movement.IsGrounded;
             enemy.CharacterAnimator.Play(isOnGround ? GroundStunAnimation : AirStunAnimation);
         }
-
+        
+        public void SetDuration(float stunDuration){
+            duration = stunDuration;
+        }
         public void Tick(){
             timer += Time.deltaTime;
 
-            if (timer >= enemy.Toughness.WallStunDuration) {
+            if (timer >= duration) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
                 return;
             }

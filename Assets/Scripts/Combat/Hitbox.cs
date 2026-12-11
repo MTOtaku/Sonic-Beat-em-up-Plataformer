@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Combat {
@@ -15,6 +16,7 @@ namespace Combat {
 
         private bool hitAnyone;
         public bool HasHit => hitAnyone;
+        public event Action Parried;
         
         private void Awake(){
             box = GetComponent<BoxCollider>();
@@ -66,7 +68,19 @@ namespace Combat {
                 };
                 hurtbox.TakeHit(hit);
                 hitAnyone = true;
+                
+                GuardResult result = hurtbox.TakeHit(hit);
 
+                if (result == GuardResult.Parried) {
+                    Deactivate();
+                    Parried?.Invoke();
+                    return;
+                }
+
+                if (result == GuardResult.None) {
+                    hitAnyone = true;
+                }
+                
                 if (logHits) {
                     Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)", this);
                 }

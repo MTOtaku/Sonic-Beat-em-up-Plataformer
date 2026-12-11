@@ -25,6 +25,7 @@ namespace Characters.Enemies {
                           && enemy.Movement.VerticalVelocity <= 0f
                           && !enemy.Movement.HasKnockback;
             if (enemy.Movement.HitWall && enemy.Movement.HasKnockback) {
+                enemy.StunnedState.SetDuration(enemy.Toughness.WallStunDuration);
                 enemy.StateMachine.ChangeState(enemy.StunnedState);
                 return;
             }
