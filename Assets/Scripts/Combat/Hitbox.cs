@@ -66,8 +66,6 @@ namespace Combat {
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
                     IsLauncher = currentAction.IsLauncher,
                 };
-                hurtbox.TakeHit(hit);
-                hitAnyone = true;
                 
                 GuardResult result = hurtbox.TakeHit(hit);
 
