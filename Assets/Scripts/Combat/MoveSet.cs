@@ -9,5 +9,7 @@ namespace Combat {
         [field: Header("Defesa")]
         [field: SerializeField] public ComboAction CounterAttack { get; private set; }
         [field: SerializeField] public bool CanAirDodge { get; private set; }
+        [field: SerializeField] public float AirDodgeForce { get; private set; } = 10f;
+        [field: SerializeField] public float AirDodgeDuration { get; private set; } = 0.3f;
     }
 }

@@ -5,7 +5,8 @@ using UnityEngine;
 namespace Characters.Player {
     public class PlayerBlockState : IState {
         private readonly PlayerController player;
-
+        private bool isOnGround;
+        
         public PlayerBlockState(PlayerController player){
             this.player = player;
         }
@@ -13,12 +14,20 @@ namespace Characters.Player {
         public void Enter(){
             player.Movement.Stop();
             player.Guard.StartGuard();
-            player.CharacterAnimator.Play("GroundBlockHold");
+
+            isOnGround = player.Movement.IsGrounded;
+            player.CharacterAnimator.Play(isOnGround ? "GroundBlockHold" : "AirBlockHold");
         }
 
         public void Tick(){
             if (!player.Reader.BlockHeld) {
                 player.StateMachine.ChangeState(player.Reader.MoveInput != Vector2.zero ? player.WalkState : player.IdleState);
+                return;
+            }
+
+            if (player.Movement.IsGrounded && !isOnGround) {
+                isOnGround = true;
+                player.CharacterAnimator.Play("GroundBlockHold");
             }
         }
 
@@ -31,7 +40,7 @@ namespace Characters.Player {
             push.y = 0f;
 
             player.Movement.ApplyImpulse(push * player.Guard.BlockPushMultiplier);
-            player.CharacterAnimator.Play("GroundBlockHit");
+            player.CharacterAnimator.Play(isOnGround ? "GroundBlockHit" : "AirBlockHit");
         }
     }
 }

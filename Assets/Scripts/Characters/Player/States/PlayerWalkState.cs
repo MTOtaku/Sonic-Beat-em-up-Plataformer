@@ -19,6 +19,11 @@ namespace Characters.Player {
                 return;
             }
             
+            if (player.Reader.BlockPressed) {
+                player.StateMachine.ChangeState(player.BlockState);
+                return;
+            }
+            
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;
@@ -28,11 +33,6 @@ namespace Characters.Player {
                 player.Movement.Jump();
                 player.StateMachine.ChangeState(player.AirState);
                 return;
-            }
-            
-            
-            if (player.Reader.BlockPressed) {
-                player.StateMachine.ChangeState(player.BlockState);
             }
             
             Vector2 input = player.Reader.MoveInput;

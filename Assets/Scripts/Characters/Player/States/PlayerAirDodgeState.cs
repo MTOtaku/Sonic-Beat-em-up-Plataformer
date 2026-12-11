@@ -3,9 +3,6 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerAirDodgeState : IState {
-        private const float Duration = 0.3f;
-        private const float DodgeForce = 10f;
-
         private readonly PlayerController player;
         private float timer;
 
@@ -23,9 +20,9 @@ namespace Characters.Player {
                 : Vector3.right * -player.Visual.FacingDirection;
 
             player.Movement.Stop();
-            player.Movement.StopFalling();
+            player.Movement.StopVertical();
             player.Movement.SetGravityScale(0f);
-            player.Movement.ApplyImpulse(direction * DodgeForce);
+            player.Movement.ApplyImpulse(direction * player.MoveSet.AirDodgeForce);
 
             player.CharacterAnimator.Play("AirDodge");
             timer = 0f;
@@ -34,7 +31,7 @@ namespace Characters.Player {
         public void Tick(){
             timer += Time.deltaTime;
 
-            if (timer >= Duration) {
+            if (timer >= player.MoveSet.AirDodgeDuration) {
                 player.StateMachine.ChangeState(player.AirState);
             }
         }

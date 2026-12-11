@@ -36,14 +36,15 @@ namespace Characters.Player {
             }
 
             if (player.Reader.BlockPressed) {
-                if (player.MoveSet.CanAirDodge && player.HasAirDodge) {
-                    player.StateMachine.ChangeState(player.AirDodgeState);
+                if (player.MoveSet.CanAirDodge) {
+                    if (player.HasAirDodge) {
+                        player.StateMachine.ChangeState(player.AirDodgeState);
+                    }
                     return;
                 }
-                else {
-                    player.StateMachine.ChangeState(player.BlockState);
-                    return;
-                }
+
+                player.StateMachine.ChangeState(player.BlockState);
+                return;
             }
             
             Vector2 input = player.Reader.MoveInput;
