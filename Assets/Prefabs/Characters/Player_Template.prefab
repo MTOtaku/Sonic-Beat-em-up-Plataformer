@@ -291,6 +291,7 @@ GameObject:
   - component: {fileID: 6595776283559351644}
   - component: {fileID: 602970973661815630}
   - component: {fileID: 1125334815367555103}
+  - component: {fileID: 8854185187197074846}
   - component: {fileID: 7635139375084160626}
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
@@ -391,6 +392,20 @@ MonoBehaviour:
   throwThreshold: 10
   wallStunDuration: 1.5
   juggleGravityScale: 0.5
+--- !u!114 &8854185187197074846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e74c33713c4a2f95d064e8aafc2def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Guard
+  parryWindow: 0.15
+  blockPushMultiplier: 0.3
 --- !u!114 &7635139375084160626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,6 +421,10 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  specialAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  ultimateAction: {fileID: -3234196541107192716, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  blockAction: {fileID: 8425020265697688255, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  grabAction: {fileID: 2262863750925380588, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &780740561526202836
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -31,6 +31,10 @@ namespace Characters.Player {
                 return;
             }
 
+            if (player.Reader.BlockPressed) {
+                player.StateMachine.ChangeState(player.BlockState);
+            }
+            
             if (player.Reader.MoveInput != Vector2.zero) {
                 player.StateMachine.ChangeState(player.WalkState);
             }
