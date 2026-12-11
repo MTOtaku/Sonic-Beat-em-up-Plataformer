@@ -8,5 +8,6 @@ namespace Combat {
         public int Power;
         public GrabPoint GrabPoint;
         public bool IsLauncher;
+        public GuardResult Guard;
     }
 }

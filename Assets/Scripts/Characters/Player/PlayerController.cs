@@ -8,6 +8,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(CharacterVisual))]
     [RequireComponent(typeof(CharacterAnimator))]
+    [RequireComponent(typeof(Guard))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
@@ -19,6 +20,7 @@ namespace Characters.Player {
         public Health Health { get; private set; }
         public Toughness Toughness { get; private set; }
         public PlayerHurtState HurtState { get; private set; }
+        public Guard Guard { get; private set; }
 
         
         public StateMachine StateMachine { get; private set; }
@@ -29,6 +31,7 @@ namespace Characters.Player {
         public PlayerAirAttackState AirAttackState { get; private set; }
         public PlayerWallSlideState WallSlideState { get; private set; }
         public PlayerWallJumpState WallJumpState { get; private set; }
+        public PlayerBlockState  BlockState { get; private set; }
 
         [SerializeField] private MoveSet moveSet;
         public MoveSet MoveSet => moveSet;
@@ -53,7 +56,7 @@ namespace Characters.Player {
             Hurtbox = GetComponentInChildren<Hurtbox>();
             Health = GetComponent<Health>();
             Toughness = GetComponent<Toughness>();
-            HurtState = new PlayerHurtState(this);
+            Guard = GetComponent<Guard>();
             
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -63,6 +66,8 @@ namespace Characters.Player {
             AirAttackState = new PlayerAirAttackState(this);
             WallSlideState = new PlayerWallSlideState(this);
             WallJumpState = new PlayerWallJumpState(this);
+            HurtState = new PlayerHurtState(this);
+            BlockState = new PlayerBlockState(this);
         }
 
         public void ConsumeAirAttack(){
@@ -97,6 +102,16 @@ namespace Characters.Player {
         }
 
         private void OnHit(HitData hit){
+            if (hit.Guard == GuardResult.Blocked) {
+                BlockState.OnBlocked(hit);
+                return;
+            }
+
+            if (hit.Guard == GuardResult.Parried) {
+                Debug.Log("PARRY!"); // temporário
+                return;
+            }
+            
             if (Toughness.Evaluate(hit) == HitReaction.Armored) {
                 return;
             }
