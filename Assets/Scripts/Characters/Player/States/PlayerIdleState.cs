@@ -20,6 +20,11 @@ namespace Characters.Player {
                 return;
             }
             
+            if (player.Reader.BlockPressed) {
+                player.StateMachine.ChangeState(player.BlockState);
+                return;
+            }
+            
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;
@@ -30,7 +35,7 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-
+            
             if (player.Reader.MoveInput != Vector2.zero) {
                 player.StateMachine.ChangeState(player.WalkState);
             }

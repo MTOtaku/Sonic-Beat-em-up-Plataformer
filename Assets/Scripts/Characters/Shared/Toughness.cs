@@ -7,6 +7,8 @@ namespace Characters.Shared {
         [SerializeField] private int throwThreshold = 4;
         [SerializeField] private float wallStunDuration = 1.5f;
         [SerializeField] private float juggleGravityScale = 0.5f;
+        [SerializeField] private float parryStunDuration = 1f;
+        public float ParryStunDuration => parryStunDuration;
         public float WallStunDuration => wallStunDuration;
         public float JuggleGravityScale => juggleGravityScale;
 

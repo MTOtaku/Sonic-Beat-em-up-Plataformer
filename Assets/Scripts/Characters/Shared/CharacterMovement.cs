@@ -69,6 +69,10 @@ namespace Characters.Shared {
             }
         }
         
+        public void StopVertical(){
+            verticalVelocity = 0f;
+        }
+        
         public void Stop(){
             moveInput = Vector2.zero;
         }

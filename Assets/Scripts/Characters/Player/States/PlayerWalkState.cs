@@ -19,6 +19,11 @@ namespace Characters.Player {
                 return;
             }
             
+            if (player.Reader.BlockPressed) {
+                player.StateMachine.ChangeState(player.BlockState);
+                return;
+            }
+            
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;

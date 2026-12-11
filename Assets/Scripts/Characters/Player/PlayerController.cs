@@ -8,6 +8,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(CharacterVisual))]
     [RequireComponent(typeof(CharacterAnimator))]
+    [RequireComponent(typeof(Guard))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
@@ -19,6 +20,7 @@ namespace Characters.Player {
         public Health Health { get; private set; }
         public Toughness Toughness { get; private set; }
         public PlayerHurtState HurtState { get; private set; }
+        public Guard Guard { get; private set; }
 
         
         public StateMachine StateMachine { get; private set; }
@@ -27,8 +29,11 @@ namespace Characters.Player {
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         public PlayerAirAttackState AirAttackState { get; private set; }
+        public PlayerAirDodgeState AirDodgeState { get; private set; }
         public PlayerWallSlideState WallSlideState { get; private set; }
         public PlayerWallJumpState WallJumpState { get; private set; }
+        public PlayerBlockState  BlockState { get; private set; }
+        public PlayerParryState ParryState { get; private set; }
 
         [SerializeField] private MoveSet moveSet;
         public MoveSet MoveSet => moveSet;
@@ -42,6 +47,7 @@ namespace Characters.Player {
         }
 
         public bool CanAirAttack { get; private set; } = true;
+        public bool HasAirDodge { get; private set; } = true;
 
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -53,7 +59,7 @@ namespace Characters.Player {
             Hurtbox = GetComponentInChildren<Hurtbox>();
             Health = GetComponent<Health>();
             Toughness = GetComponent<Toughness>();
-            HurtState = new PlayerHurtState(this);
+            Guard = GetComponent<Guard>();
             
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -61,16 +67,23 @@ namespace Characters.Player {
             AirState = new PlayerAirState(this);
             AttackState = new PlayerAttackState(this);
             AirAttackState = new PlayerAirAttackState(this);
+            AirDodgeState = new PlayerAirDodgeState(this);
             WallSlideState = new PlayerWallSlideState(this);
             WallJumpState = new PlayerWallJumpState(this);
+            HurtState = new PlayerHurtState(this);
+            BlockState = new PlayerBlockState(this);
+            ParryState = new PlayerParryState(this);
         }
 
         public void ConsumeAirAttack(){
             CanAirAttack = false;
         }
-
-        public void RestoreAirAttack(){
+        public void ConsumeAirDodge(){
+            HasAirDodge = false;
+        }
+        public void RestoreAirActions(){
             CanAirAttack = true;
+            HasAirDodge = true;
         }
 
         private void Start(){
@@ -81,7 +94,7 @@ namespace Characters.Player {
             Reader.ReadInput();
             
             if (Movement.IsGrounded) {
-                RestoreAirAttack();
+                RestoreAirActions();
             }
             StateMachine.Tick();
         }
@@ -97,6 +110,16 @@ namespace Characters.Player {
         }
 
         private void OnHit(HitData hit){
+            if (hit.Guard == GuardResult.Blocked) {
+                BlockState.OnBlocked(hit);
+                return;
+            }
+
+            if (hit.Guard == GuardResult.Parried) {
+                StateMachine.ChangeState(ParryState);
+                return;
+            }
+            
             if (Toughness.Evaluate(hit) == HitReaction.Armored) {
                 return;
             }
