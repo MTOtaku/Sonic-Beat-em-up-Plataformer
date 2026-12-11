@@ -7,6 +7,7 @@ namespace Combat {
         private Health health;
         private Guard guard;
         public event Action<HitData> Hit;
+        public bool IsInvulnerable { get; private set; }
 
         private void Awake(){
             health = GetComponentInParent<Health>();
@@ -28,6 +29,10 @@ namespace Combat {
 
             health?.TakeDamage(hit.Damage);
             return hit.Guard;
+        }
+        
+        public void SetInvulnerable(bool value){
+            IsInvulnerable = value;
         }
 
     }

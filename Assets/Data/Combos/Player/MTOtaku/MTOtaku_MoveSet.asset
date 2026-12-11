@@ -33,4 +33,5 @@ MonoBehaviour:
     <ForwardFinisher>k__BackingField: {fileID: 11400000, guid: 5ec9c0e1d3d6b1c42a34b69bd7538da5, type: 2}
     <BackFinisher>k__BackingField: {fileID: 0}
     <DownFinisher>k__BackingField: {fileID: 11400000, guid: b09bde89ff5786c4891c6a1f584ae752, type: 2}
-  <CounterAttack>k__BackingField: {fileID: 11400000, guid: 479845023f73080419f0992b77ede931, type: 2}
+  <CounterAttack>k__BackingField: {fileID: 11400000, guid: c581ee4c55f290640bd1cf7257b5b470, type: 2}
+  <CanAirDodge>k__BackingField: 1

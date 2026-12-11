@@ -8,5 +8,6 @@ namespace Combat {
         [field: SerializeField] public ComboSet Air { get; private set; }
         [field: Header("Defesa")]
         [field: SerializeField] public ComboAction CounterAttack { get; private set; }
+        [field: SerializeField] public bool CanAirDodge { get; private set; }
     }
 }

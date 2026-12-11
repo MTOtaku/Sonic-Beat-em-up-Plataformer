@@ -53,7 +53,11 @@ namespace Combat {
                 if (!other.TryGetComponent(out Hurtbox hurtbox)) {
                     continue;
                 }
-
+                
+                if (hurtbox.IsInvulnerable) {
+                    continue;
+                }
+                
                 if (!alreadyHit.Add(hurtbox)) {
                     continue;
                 }

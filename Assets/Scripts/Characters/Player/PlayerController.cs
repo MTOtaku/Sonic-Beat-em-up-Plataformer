@@ -29,6 +29,7 @@ namespace Characters.Player {
         public PlayerAirState AirState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         public PlayerAirAttackState AirAttackState { get; private set; }
+        public PlayerAirDodgeState AirDodgeState { get; private set; }
         public PlayerWallSlideState WallSlideState { get; private set; }
         public PlayerWallJumpState WallJumpState { get; private set; }
         public PlayerBlockState  BlockState { get; private set; }
@@ -46,6 +47,7 @@ namespace Characters.Player {
         }
 
         public bool CanAirAttack { get; private set; } = true;
+        public bool HasAirDodge { get; private set; } = true;
 
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -65,6 +67,7 @@ namespace Characters.Player {
             AirState = new PlayerAirState(this);
             AttackState = new PlayerAttackState(this);
             AirAttackState = new PlayerAirAttackState(this);
+            AirDodgeState = new PlayerAirDodgeState(this);
             WallSlideState = new PlayerWallSlideState(this);
             WallJumpState = new PlayerWallJumpState(this);
             HurtState = new PlayerHurtState(this);
@@ -75,9 +78,12 @@ namespace Characters.Player {
         public void ConsumeAirAttack(){
             CanAirAttack = false;
         }
-
-        public void RestoreAirAttack(){
+        public void ConsumeAirDodge(){
+            HasAirDodge = false;
+        }
+        public void RestoreAirActions(){
             CanAirAttack = true;
+            HasAirDodge = true;
         }
 
         private void Start(){
@@ -88,7 +94,7 @@ namespace Characters.Player {
             Reader.ReadInput();
             
             if (Movement.IsGrounded) {
-                RestoreAirAttack();
+                RestoreAirActions();
             }
             StateMachine.Tick();
         }

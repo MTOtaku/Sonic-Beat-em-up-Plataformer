@@ -34,6 +34,17 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.WallSlideState);
                 return;
             }
+
+            if (player.Reader.BlockPressed) {
+                if (player.MoveSet.CanAirDodge && player.HasAirDodge) {
+                    player.StateMachine.ChangeState(player.AirDodgeState);
+                    return;
+                }
+                else {
+                    player.StateMachine.ChangeState(player.BlockState);
+                    return;
+                }
+            }
             
             Vector2 input = player.Reader.MoveInput;
             player.Movement.Move(input);
