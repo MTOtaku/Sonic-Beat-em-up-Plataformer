@@ -49,7 +49,7 @@ namespace Characters.Player {
             
             Vector2 input = player.Reader.MoveInput;
             player.Movement.Move(input);
-            player.Visual.FaceDirection(input.x);
+            player.UpdateFacing(input);
             
             bool fallingNow = player.Movement.VerticalVelocity <= 0;
 

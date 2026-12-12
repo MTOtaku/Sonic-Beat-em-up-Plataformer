@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Characters.Player {
@@ -11,12 +12,16 @@ namespace Characters.Player {
         [SerializeField] private InputActionReference ultimateAction;
         [SerializeField] private InputActionReference blockAction;
         [SerializeField] private InputActionReference grabAction;
+        [SerializeField] private InputActionReference lockOnAction;
+        [SerializeField] private InputActionReference nextTargetAction;
 
         public Vector2 MoveInput { get; private set; }
         public bool JumpPressed { get; private set; }
         public bool AttackPressed  { get; private set; }
         public bool BlockPressed { get; private set; }
         public bool BlockHeld { get; private set; }
+        public bool lockOnPressed { get; private set; }
+        public bool nextTargetPressed { get; private set; }
 
         private void OnEnable(){
             moveAction.action.Enable();
@@ -38,6 +43,8 @@ namespace Characters.Player {
             AttackPressed = attackAction.action.WasPressedThisFrame();
             BlockPressed = blockAction.action.WasPressedThisFrame();
             BlockHeld = blockAction.action.IsPressed();
+            lockOnPressed = lockOnAction.action.WasPressedThisFrame();
+            nextTargetPressed = nextTargetAction.action.WasPressedThisFrame();
         }
     }
 }

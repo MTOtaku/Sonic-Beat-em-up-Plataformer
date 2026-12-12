@@ -4,14 +4,14 @@ using Core.FSM;
 namespace Characters.Player {
     public class PlayerIdleState : IState {
         private readonly PlayerController player;
-
+        private bool IsLocked => player.LockOn.IsLocked;
         public PlayerIdleState(PlayerController player){
             this.player = player;
         }
 
         public void Enter(){
             player.Movement.Stop();
-            player.CharacterAnimator.Play("Idle");
+            player.CharacterAnimator.Play(IsLocked ? "Idle_lockon" : "Idle");
         }
 
         public void Tick(){
