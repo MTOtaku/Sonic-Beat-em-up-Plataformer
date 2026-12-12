@@ -297,6 +297,7 @@ GameObject:
   - component: {fileID: 3820005645863742689}
   - component: {fileID: 1363581207159978409}
   - component: {fileID: 2582736801555277945}
+  - component: {fileID: 5907062943031106855}
   m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
@@ -392,6 +393,7 @@ MonoBehaviour:
   throwThreshold: 10
   wallStunDuration: 1.5
   juggleGravityScale: 0.5
+  parryStunDuration: 1
 --- !u!114 &8854185187197074846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,6 +408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Guard
   parryWindow: 0.15
   blockPushMultiplier: 0.3
+  guardCooldown: 0.25
 --- !u!114 &7635139375084160626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,6 +428,8 @@ MonoBehaviour:
   ultimateAction: {fileID: -3234196541107192716, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   blockAction: {fileID: 8425020265697688255, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   grabAction: {fileID: 2262863750925380588, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  lockOnAction: {fileID: -375833370041126842, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  nextTargetAction: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &780740561526202836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,3 +481,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7195bac0598b42cc93a60a2379a92c25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hurtbox
+--- !u!114 &5907062943031106855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f61a0d5ee69b4c6a9959499d4ee907ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.LockOn
+  range: 10

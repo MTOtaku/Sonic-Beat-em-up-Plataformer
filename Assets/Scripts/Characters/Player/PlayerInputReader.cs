@@ -1,5 +1,4 @@
-﻿using Unity.VisualScripting;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Characters.Player {
@@ -20,14 +19,16 @@ namespace Characters.Player {
         public bool AttackPressed  { get; private set; }
         public bool BlockPressed { get; private set; }
         public bool BlockHeld { get; private set; }
-        public bool lockOnPressed { get; private set; }
-        public bool nextTargetPressed { get; private set; }
+        public bool LockOnPressed { get; private set; }
+        public bool NextTargetPressed { get; private set; }
 
         private void OnEnable(){
             moveAction.action.Enable();
             jumpAction.action.Enable();
             attackAction.action.Enable();
             blockAction.action.Enable();
+            lockOnAction.action.Enable();
+            nextTargetAction.action.Enable();
         }
 
         private void OnDisable(){
@@ -35,6 +36,8 @@ namespace Characters.Player {
             jumpAction.action.Disable();
             attackAction.action.Disable();
             blockAction.action.Disable();
+            lockOnAction.action.Disable();
+            nextTargetAction.action.Disable();
         }
 
         public void ReadInput(){
@@ -43,8 +46,8 @@ namespace Characters.Player {
             AttackPressed = attackAction.action.WasPressedThisFrame();
             BlockPressed = blockAction.action.WasPressedThisFrame();
             BlockHeld = blockAction.action.IsPressed();
-            lockOnPressed = lockOnAction.action.WasPressedThisFrame();
-            nextTargetPressed = nextTargetAction.action.WasPressedThisFrame();
+            LockOnPressed = lockOnAction.action.WasPressedThisFrame();
+            NextTargetPressed = nextTargetAction.action.WasPressedThisFrame();
         }
     }
 }

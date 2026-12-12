@@ -96,11 +96,11 @@ namespace Characters.Player {
         private void Update(){
             Reader.ReadInput();
 
-            if (Reader.lockOnPressed) {
+            if (Reader.LockOnPressed) {
                 LockOn.Toggle();
             }
 
-            if (Reader.nextTargetPressed) {
+            if (Reader.NextTargetPressed) {
                 LockOn.CycleNext();
             }
             
