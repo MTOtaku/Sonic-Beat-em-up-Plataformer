@@ -90,6 +90,7 @@ namespace Characters.Shared {
         public void AttachTo(Transform target){
             attachedTo = target;
             controller.enabled = false;
+            IsGrounded = false;
         }
 
         public void Detach(){
@@ -108,8 +109,6 @@ namespace Characters.Shared {
         }
 
         void Update(){
-            IsGrounded = controller.isGrounded;
-
             if (IsAttached) {
                 return;
             }
@@ -134,6 +133,7 @@ namespace Characters.Shared {
             
             Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
+            IsGrounded = controller.isGrounded;
         }
     }
 }

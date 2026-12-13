@@ -22,4 +22,5 @@ MonoBehaviour:
   <SelfImpulse>k__BackingField: {x: 5, y: -1}
   <GravityScale>k__BackingField: 1
   <LastsUntilLanding>k__BackingField: 1
+  <LandingTimeout>k__BackingField: 1.5
   <LandingFollowUp>k__BackingField: {fileID: 11400000, guid: ecf0bc32b07820949b2cf68e2dc06a56, type: 2}

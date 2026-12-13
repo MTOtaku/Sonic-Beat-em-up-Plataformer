@@ -4,8 +4,9 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class LockOn : MonoBehaviour {
-
-        [SerializeField] private float range = 10f;
+        
+        [SerializeField] private float acquireRange = 10f;
+        [SerializeField] private float keepRange = 13f;
 
         public Targetable CurrentTarget { get; private set; }
         public bool IsLocked => CurrentTarget != null;
@@ -13,7 +14,7 @@ namespace Characters.Player {
         private readonly List<Targetable> candidates = new List<Targetable>();
 
         private void Update(){
-            if (IsLocked && (!CurrentTarget.isActiveAndEnabled || !InRange(CurrentTarget))) {
+            if (IsLocked && !IsValid(CurrentTarget)) {
                 Release();
             }
         }
@@ -45,8 +46,16 @@ namespace Characters.Player {
             int index = candidates.IndexOf(CurrentTarget);
             CurrentTarget = candidates[(index + 1) % candidates.Count];
         }
-
+        
+        private bool IsValid(Targetable target){
+            return target != null && target.isActiveAndEnabled && InRange(target, keepRange);
+        }
+        
         public Targetable GetBestTarget(){
+            if (IsLocked && !IsValid(CurrentTarget)) {
+                Release();
+            }
+
             return IsLocked ? CurrentTarget : FindNearest();
         }
 
@@ -59,7 +68,7 @@ namespace Characters.Player {
             candidates.Clear();
 
             foreach (Targetable target in Targetable.All) {
-                if (InRange(target)) {
+                if (InRange(target, acquireRange)) {
                     candidates.Add(target);
                 }
             }
@@ -67,7 +76,7 @@ namespace Characters.Player {
             candidates.Sort((a, b) => DistanceSqr(a).CompareTo(DistanceSqr(b)));
         }
 
-        private bool InRange(Targetable target){
+        private bool InRange(Targetable target, float range){
             return DistanceSqr(target) <= range * range;
         }
 

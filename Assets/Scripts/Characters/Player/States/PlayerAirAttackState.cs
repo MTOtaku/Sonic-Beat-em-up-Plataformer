@@ -47,8 +47,10 @@ namespace Characters.Player {
             }
 
             timer += Time.deltaTime;
+            
+            float limit = currentAction.LastsUntilLanding ? currentAction.LandingTimeout : currentAction.Duration;
 
-            if (currentAction.LastsUntilLanding || timer < currentAction.Duration) {
+            if (timer < limit) {
                 return;
             }
 
