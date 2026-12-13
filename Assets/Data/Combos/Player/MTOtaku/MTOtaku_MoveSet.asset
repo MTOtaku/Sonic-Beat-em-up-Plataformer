@@ -43,7 +43,7 @@ MonoBehaviour:
     <Side>k__BackingField: {fileID: 0}
     <Down>k__BackingField: {fileID: 0}
   <AirSpecials>k__BackingField:
-    <Neutral>k__BackingField: {fileID: 0}
+    <Neutral>k__BackingField: {fileID: 11400000, guid: e3decaf199cc1ed45b716e31c1ac6a70, type: 2}
     <Up>k__BackingField: {fileID: 0}
     <Side>k__BackingField: {fileID: 0}
     <Down>k__BackingField: {fileID: 0}
