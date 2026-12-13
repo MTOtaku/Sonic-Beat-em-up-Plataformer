@@ -108,8 +108,6 @@ namespace Characters.Shared {
         }
 
         void Update(){
-            IsGrounded = controller.isGrounded;
-
             if (IsAttached) {
                 return;
             }
@@ -134,6 +132,7 @@ namespace Characters.Shared {
             
             Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
+            IsGrounded = controller.isGrounded;
         }
     }
 }
