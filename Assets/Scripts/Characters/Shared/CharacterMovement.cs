@@ -90,6 +90,7 @@ namespace Characters.Shared {
         public void AttachTo(Transform target){
             attachedTo = target;
             controller.enabled = false;
+            IsGrounded = false;
         }
 
         public void Detach(){
