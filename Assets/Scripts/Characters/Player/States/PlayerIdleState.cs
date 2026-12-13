@@ -27,7 +27,11 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.BlockState);
                 return;
             }
-
+            
+            if (player.Reader.SpecialPressed && player.TryStartSpecial()) {
+                return;
+            }
+            
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;

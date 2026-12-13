@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using Characters.Shared;
 using Combat;
 using Core.FSM;
@@ -24,7 +25,7 @@ namespace Characters.Player {
         public Guard Guard { get; private set; }
         public LockOn LockOn { get; private set; }
 
-        
+
         public StateMachine StateMachine { get; private set; }
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
@@ -34,7 +35,7 @@ namespace Characters.Player {
         public PlayerAirDodgeState AirDodgeState { get; private set; }
         public PlayerWallSlideState WallSlideState { get; private set; }
         public PlayerWallJumpState WallJumpState { get; private set; }
-        public PlayerBlockState  BlockState { get; private set; }
+        public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
 
         [SerializeField] private MoveSet moveSet;
@@ -51,6 +52,9 @@ namespace Characters.Player {
         public bool CanAirAttack { get; private set; } = true;
         public bool HasAirDodge { get; private set; } = true;
 
+        private readonly Dictionary<SpecialAction, int> airSpecialsUsed = new Dictionary<SpecialAction, int>();
+
+
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Reader = GetComponent<PlayerInputReader>();
@@ -62,8 +66,8 @@ namespace Characters.Player {
             Health = GetComponent<Health>();
             Toughness = GetComponent<Toughness>();
             Guard = GetComponent<Guard>();
-            LockOn =  GetComponent<LockOn>();
-            
+            LockOn = GetComponent<LockOn>();
+
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
             WalkState = new PlayerWalkState(this);
@@ -81,12 +85,45 @@ namespace Characters.Player {
         public void ConsumeAirAttack(){
             CanAirAttack = false;
         }
+
         public void ConsumeAirDodge(){
             HasAirDodge = false;
         }
+
         public void RestoreAirActions(){
             CanAirAttack = true;
             HasAirDodge = true;
+            airSpecialsUsed.Clear();
+        }
+
+        public bool TryStartSpecial(){
+            bool airborne = !Movement.IsGrounded;
+            SpecialSet set = airborne ? MoveSet.AirSpecials : MoveSet.GroundSpecials;
+
+            Vector2 input = Reader.MoveInput;
+            AttackDirection direction = AttackInput.ReadDirection(input, Visual.FacingDirection);
+            SpecialAction special = set.Choose(direction);
+
+            if (special == null) {
+                return false;
+            }
+
+            if (airborne) {
+                airSpecialsUsed.TryGetValue(special, out int used);
+
+                if (used >= special.MaxAirUses) {
+                    return false;
+                }
+
+                airSpecialsUsed[special] = used + 1;
+            }
+
+            if (direction == AttackDirection.Forward || direction == AttackDirection.Back) {
+                Visual.FaceDirection(input.x);
+            }
+
+            StateMachine.ChangeState(special.CreateState(this));
+            return true;
         }
 
         private void Start(){
@@ -103,13 +140,14 @@ namespace Characters.Player {
             if (Reader.NextTargetPressed) {
                 LockOn.CycleNext();
             }
-            
+
             if (Movement.IsGrounded) {
                 RestoreAirActions();
             }
+
             StateMachine.Tick();
         }
-        
+
         private void OnEnable(){
             Hurtbox.Hit += OnHit;
             Health.Died += OnDied;
@@ -119,7 +157,7 @@ namespace Characters.Player {
             Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
         }
-        
+
         public void UpdateFacing(Vector2 input){
             if (LockOn.IsLocked) {
                 Visual.FaceTarget(LockOn.CurrentTarget.transform.position);
@@ -128,7 +166,7 @@ namespace Characters.Player {
 
             Visual.FaceDirection(input.x);
         }
-        
+
         private void OnHit(HitData hit){
             if (hit.Guard == GuardResult.Blocked) {
                 BlockState.OnBlocked(hit);
@@ -139,7 +177,7 @@ namespace Characters.Player {
                 StateMachine.ChangeState(ParryState);
                 return;
             }
-            
+
             if (Toughness.Evaluate(hit) == HitReaction.Armored) {
                 return;
             }
@@ -152,6 +190,5 @@ namespace Characters.Player {
             Debug.Log("Game Over");
             gameObject.SetActive(false); // temporário: depois vira um estado de derrota
         }
-        
     }
 }
