@@ -24,6 +24,10 @@ namespace Characters.Player {
                 return;
             }
             
+            if (player.Reader.SpecialPressed && player.TryStartSpecial()) {
+                return;
+            }
+            
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;

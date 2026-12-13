@@ -24,7 +24,11 @@ namespace Characters.Player {
                 }
                 return;
             }
-
+            
+            if (player.Reader.SpecialPressed && player.TryStartSpecial()) {
+                return;
+            }
+            
             if (player.Reader.AttackPressed && player.CanAirAttack && player.MoveSet.Air.Length > 0) {
                 player.StateMachine.ChangeState(player.AirAttackState);
                 return;

@@ -84,10 +84,8 @@ namespace Characters.Player {
         private void StartAction(ComboAction action){
             currentAction = action;
             timer = 0f;
-
-            Vector3 impulse = Vector3.right * (player.Visual.FacingDirection * action.SelfImpulse.x)
-                              + Vector3.up * action.SelfImpulse.y;
-            player.Movement.ApplyImpulse(impulse);
+            
+            player.ApplySelfImpulse(action.SelfImpulse);
             player.Movement.SetGravityScale(action.GravityScale);
 
             player.Hitbox.Prepare(action);

@@ -21,7 +21,9 @@ namespace Characters.Player {
         public bool BlockHeld { get; private set; }
         public bool LockOnPressed { get; private set; }
         public bool NextTargetPressed { get; private set; }
-
+        public bool SpecialPressed { get; private set; }
+        
+        
         private void OnEnable(){
             moveAction.action.Enable();
             jumpAction.action.Enable();
@@ -29,6 +31,7 @@ namespace Characters.Player {
             blockAction.action.Enable();
             lockOnAction.action.Enable();
             nextTargetAction.action.Enable();
+            specialAction.action.Enable();
         }
 
         private void OnDisable(){
@@ -38,6 +41,7 @@ namespace Characters.Player {
             blockAction.action.Disable();
             lockOnAction.action.Disable();
             nextTargetAction.action.Disable();
+            specialAction.action.Disable();
         }
 
         public void ReadInput(){
@@ -48,6 +52,7 @@ namespace Characters.Player {
             BlockHeld = blockAction.action.IsPressed();
             LockOnPressed = lockOnAction.action.WasPressedThisFrame();
             NextTargetPressed = nextTargetAction.action.WasPressedThisFrame();
+            SpecialPressed = specialAction.action.WasPressedThisFrame();
         }
     }
 }

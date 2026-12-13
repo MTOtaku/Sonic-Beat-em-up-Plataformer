@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Characters.Player;
+using UnityEngine;
 
 namespace Combat {
     [CreateAssetMenu(fileName = "NewMoveSet", menuName = "Combat/Move Set")]
@@ -11,5 +12,9 @@ namespace Combat {
         [field: SerializeField] public bool CanAirDodge { get; private set; }
         [field: SerializeField] public float AirDodgeForce { get; private set; } = 10f;
         [field: SerializeField] public float AirDodgeDuration { get; private set; } = 0.3f;
+        
+        [field: Header("Especiais")]
+        [field: SerializeField] public SpecialSet GroundSpecials { get; private set; }
+        [field: SerializeField] public SpecialSet AirSpecials { get; private set; }
     }
 }
