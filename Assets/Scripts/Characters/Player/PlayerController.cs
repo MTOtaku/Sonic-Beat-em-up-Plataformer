@@ -9,6 +9,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(CharacterVisual))]
     [RequireComponent(typeof(CharacterAnimator))]
     [RequireComponent(typeof(Guard))]
+    [RequireComponent(typeof(LockOn))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
@@ -21,6 +22,7 @@ namespace Characters.Player {
         public Toughness Toughness { get; private set; }
         public PlayerHurtState HurtState { get; private set; }
         public Guard Guard { get; private set; }
+        public LockOn LockOn { get; private set; }
 
         
         public StateMachine StateMachine { get; private set; }
@@ -60,6 +62,7 @@ namespace Characters.Player {
             Health = GetComponent<Health>();
             Toughness = GetComponent<Toughness>();
             Guard = GetComponent<Guard>();
+            LockOn =  GetComponent<LockOn>();
             
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -92,6 +95,14 @@ namespace Characters.Player {
 
         private void Update(){
             Reader.ReadInput();
+
+            if (Reader.LockOnPressed) {
+                LockOn.Toggle();
+            }
+
+            if (Reader.NextTargetPressed) {
+                LockOn.CycleNext();
+            }
             
             if (Movement.IsGrounded) {
                 RestoreAirActions();
@@ -108,7 +119,16 @@ namespace Characters.Player {
             Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
         }
+        
+        public void UpdateFacing(Vector2 input){
+            if (LockOn.IsLocked) {
+                Visual.FaceTarget(LockOn.CurrentTarget.transform.position);
+                return;
+            }
 
+            Visual.FaceDirection(input.x);
+        }
+        
         private void OnHit(HitData hit){
             if (hit.Guard == GuardResult.Blocked) {
                 BlockState.OnBlocked(hit);

@@ -62,6 +62,7 @@ GameObject:
   - component: {fileID: 190519936621494441}
   - component: {fileID: 3404914695970073827}
   - component: {fileID: 1829930659496218039}
+  - component: {fileID: 7540187697944893168}
   m_Layer: 6
   m_Name: Enemy_Template
   m_TagString: Untagged
@@ -225,6 +226,19 @@ MonoBehaviour:
   throwThreshold: 4
   wallStunDuration: 1.5
   juggleGravityScale: 0.5
+  parryStunDuration: 1
+--- !u!114 &7540187697944893168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716700716706334574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e12ec399bf594e55b9daf517cb6ed97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.Targetable
 --- !u!1 &4144896550497797183
 GameObject:
   m_ObjectHideFlags: 0

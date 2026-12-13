@@ -1,9 +1,10 @@
-﻿using UnityEngine;
-using Core.FSM;
+﻿using Core.FSM;
+using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerIdleState : IState {
         private readonly PlayerController player;
+        private bool wasLocked;
 
         public PlayerIdleState(PlayerController player){
             this.player = player;
@@ -11,7 +12,9 @@ namespace Characters.Player {
 
         public void Enter(){
             player.Movement.Stop();
-            player.CharacterAnimator.Play("Idle");
+
+            wasLocked = player.LockOn.IsLocked;
+            player.CharacterAnimator.Play(wasLocked ? "Idle_lockon" : "Idle");
         }
 
         public void Tick(){
@@ -19,28 +22,38 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-            
+
             if (player.Reader.BlockPressed) {
                 player.StateMachine.ChangeState(player.BlockState);
                 return;
             }
-            
+
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;
             }
-            
+
             if (player.Reader.JumpPressed) {
                 player.Movement.Jump();
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-            
+
             if (player.Reader.MoveInput != Vector2.zero) {
                 player.StateMachine.ChangeState(player.WalkState);
+                return;
             }
+
+            bool isLocked = player.LockOn.IsLocked;
+
+            if (isLocked != wasLocked) {
+                wasLocked = isLocked;
+                player.CharacterAnimator.Play(isLocked ? "Idle_lockon" : "Idle");
+            }
+
+            player.UpdateFacing(Vector2.zero);
         }
-        
-        public void Exit(){}
+
+        public void Exit(){ }
     }
 }

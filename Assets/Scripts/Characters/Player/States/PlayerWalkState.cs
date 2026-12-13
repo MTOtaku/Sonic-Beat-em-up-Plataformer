@@ -42,7 +42,7 @@ namespace Characters.Player {
                 return;
             }
             player.Movement.Move(input);
-            player.Visual.FaceDirection(input.x);
+            player.UpdateFacing(input);
         }
         
         public void Exit(){}
