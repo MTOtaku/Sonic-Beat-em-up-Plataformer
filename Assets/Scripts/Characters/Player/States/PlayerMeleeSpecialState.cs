@@ -15,10 +15,7 @@ namespace Characters.Player {
 
         public void Enter(){
             player.Movement.Stop();
-
-            Vector3 impulse = Vector3.right * (player.Visual.FacingDirection * currentAction.SelfImpulse.x)
-                              + Vector3.up * currentAction.SelfImpulse.y;
-            player.Movement.ApplyImpulse(impulse);
+            player.ApplySelfImpulse(currentAction.SelfImpulse);
             player.Movement.SetGravityScale(currentAction.GravityScale);
 
             player.Hitbox.Prepare(currentAction);

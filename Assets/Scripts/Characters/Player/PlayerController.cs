@@ -186,6 +186,12 @@ namespace Characters.Player {
             StateMachine.ChangeState(HurtState);
         }
 
+        public void ApplySelfImpulse(Vector2 impulse){
+            Vector3 worldImpulse = Vector3.right * (Visual.FacingDirection * impulse.x)
+                                   + Vector3.up * impulse.y;
+            Movement.ApplyImpulse(worldImpulse);
+        }
+
         private void OnDied(){
             Debug.Log("Game Over");
             gameObject.SetActive(false); // temporário: depois vira um estado de derrota
