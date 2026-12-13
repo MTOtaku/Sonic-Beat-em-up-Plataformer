@@ -8,7 +8,8 @@ namespace Characters.Player {
         private readonly HomingSpecial data;
         private Targetable target;
         private float timer;
-
+        private bool isBouncing;
+        
         public PlayerHomingState(PlayerController player, HomingSpecial data){
             this.player = player;
             this.data = data;
@@ -17,6 +18,7 @@ namespace Characters.Player {
         public void Enter(){
             target = player.LockOn.GetBestTarget();
             timer = 0f;
+            isBouncing = false;
 
             player.Movement.Stop();
             player.Movement.StopVertical();
@@ -28,6 +30,15 @@ namespace Characters.Player {
         }
 
         public void Tick(){
+            if (isBouncing) {
+                timer += Time.deltaTime;
+
+                if (timer >= data.BounceRecovery)
+                    player.StateMachine.ChangeState(player.AirState);
+
+                return;
+            }
+            
             if (player.Hitbox.HasHit) {
                 Bounce();
                 return;
@@ -67,10 +78,17 @@ namespace Characters.Player {
         }
 
         private void Bounce(){
+            isBouncing = true;
+            timer = 0f;
+
+            player.Hitbox.Deactivate();
+            player.Movement.Stop();
             player.Movement.SetGravityScale(1f);
             player.Movement.StopVertical();
             player.ApplySelfImpulse(data.BounceImpulse);
-            player.StateMachine.ChangeState(player.AirState);
+
+            if (data.BounceAnimation != null)
+                player.CharacterAnimator.Play(data.BounceAnimation.name);
         }
     }
 }
