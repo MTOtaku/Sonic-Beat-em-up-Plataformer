@@ -1,6 +1,6 @@
 ﻿using Combat;
-using UnityEngine;
 using Core.FSM;
+using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerMeleeSpecialState : IState {
@@ -12,33 +12,39 @@ namespace Characters.Player {
             this.player = player;
             this.currentAction = currentAction;
         }
-        
+
         public void Enter(){
             player.Movement.Stop();
-            player.Movement.ApplyImpulse(currentAction.Knockback); 
+
+            Vector3 impulse = Vector3.right * (player.Visual.FacingDirection * currentAction.SelfImpulse.x)
+                              + Vector3.up * currentAction.SelfImpulse.y;
+            player.Movement.ApplyImpulse(impulse);
             player.Movement.SetGravityScale(currentAction.GravityScale);
-            player.Hitbox.Activate();
-            player.CharacterAnimator.Play(""); // aqui eu teria que colocar um nome especifico ou pode ser linkada pelo editor?
+
+            player.Hitbox.Prepare(currentAction);
+            player.CharacterAnimator.Play(currentAction.Animation.name);
             timer = 0f;
         }
 
         public void Tick(){
-           timer += Time.deltaTime;
+            timer += Time.deltaTime;
 
-           if (timer > currentAction.Duration) {
-               if (player.Movement.IsGrounded) {
-                   player.StateMachine.ChangeState(player.Reader.MoveInput != Vector2.zero ? player.WalkState : player.IdleState);
-                   return;
-               }
-               player.StateMachine.ChangeState(player.AirState);
-           }
+            if (timer < currentAction.Duration) {
+                return;
+            }
+
+            if (!player.Movement.IsGrounded) {
+                player.StateMachine.ChangeState(player.AirState);
+                return;
+            }
+
+            player.StateMachine.ChangeState(player.Reader.MoveInput != Vector2.zero ? player.WalkState : player.IdleState);
         }
 
         public void Exit(){
-           player.Hitbox.Deactivate();
-           player.GrabPoint.Drop();
-           player.Movement.SetGravityScale(1);
+            player.Hitbox.Deactivate();
+            player.GrabPoint.Drop();
+            player.Movement.SetGravityScale(1f);
         }
-        
     }
 }
