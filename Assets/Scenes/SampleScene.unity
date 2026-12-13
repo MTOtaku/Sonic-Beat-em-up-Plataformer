@@ -1197,25 +1197,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
---- !u!1 &1995373591 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8959358100915691096, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
-  m_PrefabInstance: {fileID: 2249891961414670995}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1995373604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1995373591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b97e48c22be43b78b29b9ad7c990637, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.LockOnMarker
-  markerPrefab: {fileID: 8469699112401247447, guid: bc8a3bfef038f964fb1e9a2a59888627, type: 3}
-  offset: {x: 0, y: 0.5, z: 0}
 --- !u!1 &2082613112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,10 +1380,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8959358100915691096, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
-      insertIndex: 7
-      addedObject: {fileID: 1995373604}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
 --- !u!1001 &7770792010190800178
 PrefabInstance:

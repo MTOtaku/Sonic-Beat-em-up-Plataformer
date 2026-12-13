@@ -293,6 +293,7 @@ GameObject:
   - component: {fileID: 1125334815367555103}
   - component: {fileID: 8854185187197074846}
   - component: {fileID: 5907062943031106855}
+  - component: {fileID: 1253376845663770165}
   - component: {fileID: 7635139375084160626}
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
@@ -422,6 +423,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.LockOn
   range: 10
+--- !u!114 &1253376845663770165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b97e48c22be43b78b29b9ad7c990637, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.LockOnMarker
+  markerPrefab: {fileID: 8469699112401247447, guid: bc8a3bfef038f964fb1e9a2a59888627, type: 3}
+  offset: {x: 0, y: 0.5, z: 0}
 --- !u!114 &7635139375084160626
 MonoBehaviour:
   m_ObjectHideFlags: 0
