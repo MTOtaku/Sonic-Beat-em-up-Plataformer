@@ -16,5 +16,8 @@ namespace Combat {
         [field: Header("Especiais")]
         [field: SerializeField] public SpecialSet GroundSpecials { get; private set; }
         [field: SerializeField] public SpecialSet AirSpecials { get; private set; }
+        
+        [field: Header("Ultimate")]
+        [field: SerializeField] public UltimateAction Ultimate { get; private set; }
     }
 }

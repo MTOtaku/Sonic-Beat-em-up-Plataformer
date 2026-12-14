@@ -6,7 +6,13 @@ namespace Combat {
 
         public event Action Released;
         public event Action Dropped;
+        
+        public event Action<GrabPoint> HandedOff;
 
+        public void HandOff(GrabPoint newPoint){
+            HandedOff?.Invoke(newPoint);
+        }
+        
         public void Release(){
             Released?.Invoke();
         }

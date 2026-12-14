@@ -5,6 +5,7 @@ namespace Characters.Enemies {
     public class EnemyGrabbedState : IState {
         private readonly EnemyController enemy;
         private HitData currentHit;
+        private GrabPoint grabPoint;
 
         public EnemyGrabbedState(EnemyController enemy){
             this.enemy = enemy;
@@ -16,18 +17,34 @@ namespace Characters.Enemies {
 
         public void Enter(){
             enemy.Movement.Stop();
-            enemy.Movement.AttachTo(currentHit.GrabPoint.transform);
-            currentHit.GrabPoint.Released += OnReleased;
-            currentHit.GrabPoint.Dropped += OnDropped;
+            AttachTo(currentHit.GrabPoint);
             enemy.CharacterAnimator.Play("Hurt"); // temporário: animação de agarrado
         }
 
         public void Tick(){ }
 
         public void Exit(){
-            currentHit.GrabPoint.Released -= OnReleased;
-            currentHit.GrabPoint.Dropped -= OnDropped;
+            DetachFromGrabPoint();
             enemy.Movement.Detach();
+        }
+
+        private void AttachTo(GrabPoint point){
+            grabPoint = point;
+            grabPoint.Released += OnReleased;
+            grabPoint.Dropped += OnDropped;
+            grabPoint.HandedOff += OnHandedOff;
+            enemy.Movement.AttachTo(grabPoint.transform);
+        }
+
+        private void DetachFromGrabPoint(){
+            grabPoint.Released -= OnReleased;
+            grabPoint.Dropped -= OnDropped;
+            grabPoint.HandedOff -= OnHandedOff;
+        }
+
+        private void OnHandedOff(GrabPoint newPoint){
+            DetachFromGrabPoint();
+            AttachTo(newPoint);
         }
 
         private void OnReleased(){
@@ -35,6 +52,7 @@ namespace Characters.Enemies {
             enemy.StateMachine.ChangeState(enemy.ThrownState);
             enemy.Health.TakeDamage(currentHit.Damage);
         }
+
         private void OnDropped(){
             enemy.StateMachine.ChangeState(enemy.IdleState);
         }
