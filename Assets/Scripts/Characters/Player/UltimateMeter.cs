@@ -39,7 +39,6 @@ namespace Characters.Player {
 
             Current = clamped;
             Changed?.Invoke(Normalized);
-            Debug.Log($"Ultimate: {Current}/{maxMeter}"); // Temporario pois não tenho HUD ainda
         }
     }
 }
