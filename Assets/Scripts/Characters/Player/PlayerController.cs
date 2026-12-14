@@ -128,7 +128,21 @@ namespace Characters.Player {
             StateMachine.ChangeState(special.CreateState(this));
             return true;
         }
+        
+        public bool TryStartUltimate(){
+            if (!Reader.UltimatePressed) {
+                return false;
+            }
 
+            if (!UltimateMeter.TrySpendUltimate()) {
+                return false;
+            }
+
+            // Temporario para quando eu fizer animação ou ataque ou transformação etc, também para quando for adicionar o stateMachine disso
+            Debug.Log("ULTIMATE!", this);
+            return true;
+        }
+        
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
