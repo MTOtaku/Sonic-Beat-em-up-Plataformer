@@ -11,6 +11,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(CharacterAnimator))]
     [RequireComponent(typeof(Guard))]
     [RequireComponent(typeof(LockOn))]
+    [RequireComponent(typeof(UltimateMeter))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
@@ -24,6 +25,7 @@ namespace Characters.Player {
         public PlayerHurtState HurtState { get; private set; }
         public Guard Guard { get; private set; }
         public LockOn LockOn { get; private set; }
+        public UltimateMeter  UltimateMeter { get; private set; }
 
 
         public StateMachine StateMachine { get; private set; }
@@ -67,6 +69,7 @@ namespace Characters.Player {
             Toughness = GetComponent<Toughness>();
             Guard = GetComponent<Guard>();
             LockOn = GetComponent<LockOn>();
+            UltimateMeter = GetComponent<UltimateMeter>();
 
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -125,7 +128,21 @@ namespace Characters.Player {
             StateMachine.ChangeState(special.CreateState(this));
             return true;
         }
+        
+        public bool TryStartUltimate(){
+            if (!Reader.UltimatePressed) {
+                return false;
+            }
 
+            if (!UltimateMeter.TrySpendUltimate()) {
+                return false;
+            }
+
+            // Temporario para quando eu fizer animação ou ataque ou transformação etc, também para quando for adicionar o stateMachine disso
+            Debug.Log("ULTIMATE!", this);
+            return true;
+        }
+        
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
@@ -151,11 +168,13 @@ namespace Characters.Player {
         private void OnEnable(){
             Hurtbox.Hit += OnHit;
             Health.Died += OnDied;
+            Hitbox.Landed += OnHitLanded;
         }
 
         private void OnDisable(){
             Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
+            Hitbox.Landed -= OnHitLanded;
         }
 
         public void UpdateFacing(Vector2 input){
@@ -191,7 +210,11 @@ namespace Characters.Player {
                                    + Vector3.up * impulse.y;
             Movement.ApplyImpulse(worldImpulse);
         }
-
+        
+        private void OnHitLanded(ComboAction action){
+            UltimateMeter.Add(action.MeterGain);
+        }
+        
         private void OnDied(){
             Debug.Log("Game Over");
             gameObject.SetActive(false); // temporário: depois vira um estado de derrota

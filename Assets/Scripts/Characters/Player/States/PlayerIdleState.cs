@@ -28,6 +28,10 @@ namespace Characters.Player {
                 return;
             }
             
+            if (player.TryStartUltimate()) {
+                return;
+            }
+            
             if (player.Reader.SpecialPressed && player.TryStartSpecial()) {
                 return;
             }

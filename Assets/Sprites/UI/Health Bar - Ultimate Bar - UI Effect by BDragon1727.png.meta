@@ -1,0 +1,674 @@
+fileFormatVersion: 2
+guid: 436accb081849774288078d084467b21
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2802718430910472800
+    second: Health Bar - Ultimate Bar - UI Effect by BDragon1727_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 465
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062ebdf309145e620800000000000000
+      internalID: 2802718430910472800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_1
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 465
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04ff8daae73153e4bb199b4a2d774d12
+      internalID: -765930325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 439
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c9938ec29c87fa42a9abeddc6e71608
+      internalID: 569547908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 439
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f07d06e5fc3f3e348ac0a9f7fb38e5b6
+      internalID: 887876251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_4
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 439
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0c46c849c68fcc4dbdc9ddbf33e5715
+      internalID: -1254475386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_5
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 439
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dc79a822b483d24aa55c4e298fc0630
+      internalID: -779782451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_6
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 449
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70195280b6515db4e8f02edabf4b7757
+      internalID: -1199759203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_7
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 449
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff92e7d8384c9644da77f65736f777dc
+      internalID: 2037684506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 433
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59a68754c00d14d49a69fccae6fcb226
+      internalID: -1353746306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_9
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 433
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a0d2b4fa38e8574a9a8667d7d148db5
+      internalID: -885261892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_10
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 417
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd09760156ecdf44b9da5cc72f6c8646
+      internalID: 1403179283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_11
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 417
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadf42b08950a834b9985cd244787a47
+      internalID: -1456767343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_12
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 401
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14aef4b7b3b3dcf459407e10f9178a40
+      internalID: -2120095760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_13
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 401
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391517fda51984843b855f46c7226ffe
+      internalID: -1092705586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_14
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 385
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b613a0092211ae94b8894859bd4975ae
+      internalID: -128194783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_15
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 385
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459c2309798a578478cfa25c724e42b6
+      internalID: 1881610967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_16
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 364
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5e234b1c931fed408c83ff10d482203
+      internalID: -409966915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_17
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 364
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32867c5876b04e44f9c020407acd7a8f
+      internalID: 836168468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_18
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 348
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a8d2f334e67ad84597b363aef923d71
+      internalID: 161359664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_19
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 348
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f23391915cdea1246bb7926b6a6deb76
+      internalID: -1781010978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_20
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 332
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c866e0151884d77469e4ade319bb7922
+      internalID: 1422586162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_21
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 332
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5afbe0e9660b88a4db33ab6994dacf46
+      internalID: 170947047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_22
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 316
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29ab442e13ee91f4cb88aea1796e7a15
+      internalID: -1842323120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health Bar - Ultimate Bar - UI Effect by BDragon1727_23
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 316
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b4cec1f0ad1714fae85d8a5bcdc65f
+      internalID: 1788836605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f69181e784ff2954b9f2149bfa689a48
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_0: 2802718430910472800
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_1: -765930325
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_10: 1403179283
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_11: -1456767343
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_12: -2120095760
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_13: -1092705586
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_14: -128194783
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_15: 1881610967
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_16: -409966915
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_17: 836168468
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_18: 161359664
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_19: -1781010978
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_2: 569547908
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_20: 1422586162
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_21: 170947047
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_22: -1842323120
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_23: 1788836605
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_3: 887876251
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_4: -1254475386
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_5: -779782451
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_6: -1199759203
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_7: 2037684506
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_8: -1353746306
+      Health Bar - Ultimate Bar - UI Effect by BDragon1727_9: -885261892
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

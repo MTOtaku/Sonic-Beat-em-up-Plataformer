@@ -17,6 +17,7 @@ namespace Combat {
         private bool hitAnyone;
         public bool HasHit => hitAnyone;
         public event Action Parried;
+        public event Action<ComboAction> Landed;
         
         private void Awake(){
             box = GetComponent<BoxCollider>();
@@ -81,6 +82,7 @@ namespace Combat {
 
                 if (result == GuardResult.None) {
                     hitAnyone = true;
+                    Landed?.Invoke(currentAction);
                 }
                 
                 if (logHits) {

@@ -290,6 +290,7 @@ GameObject:
   - component: {fileID: 5123459393519977033}
   - component: {fileID: 6595776283559351644}
   - component: {fileID: 602970973661815630}
+  - component: {fileID: 4963118286161681970}
   - component: {fileID: 1125334815367555103}
   - component: {fileID: 8854185187197074846}
   - component: {fileID: 5907062943031106855}
@@ -378,6 +379,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.Health
   maxHealth: 100
+--- !u!114 &4963118286161681970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f31bde886f141938ea846d9e50009ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.UltimateMeter
+  maxMeter: 1000
+  ultimateCost: 1000
 --- !u!114 &1125334815367555103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422,7 +437,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f61a0d5ee69b4c6a9959499d4ee907ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.LockOn
-  range: 10
+  acquireRange: 10
+  keepRange: 13
 --- !u!114 &1253376845663770165
 MonoBehaviour:
   m_ObjectHideFlags: 0
