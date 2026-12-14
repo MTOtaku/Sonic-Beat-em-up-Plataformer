@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.HomingSpecial
   <MaxAirUses>k__BackingField: 3
   <HitAction>k__BackingField: {fileID: 11400000, guid: 8fb942a2240a02d4c9670d14aaa0d911, type: 2}
-  <Speed>k__BackingField: 10
+  <Speed>k__BackingField: 20
   <MaxDuration>k__BackingField: 0.5
   <BounceAnimation>k__BackingField: {fileID: 7400000, guid: 84d749f1f5f430041a5a169f5f8d633e, type: 2}
   <BounceRecovery>k__BackingField: 0.25

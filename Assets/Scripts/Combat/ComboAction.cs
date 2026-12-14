@@ -15,6 +15,7 @@ namespace Combat {
         [field: SerializeField] public bool LastsUntilLanding { get; private set; }
         [field: SerializeField] public float LandingTimeout { get; private set; } = 3f;
         [field: SerializeField] public ComboAction LandingFollowUp { get; private set; }
+        [field: SerializeField] public float MeterGain { get; private set; } = 5f;
         public float Duration => Animation.length;
     }
 }

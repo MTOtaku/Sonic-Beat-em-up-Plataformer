@@ -24,3 +24,4 @@ MonoBehaviour:
   <LastsUntilLanding>k__BackingField: 0
   <LandingTimeout>k__BackingField: 3
   <LandingFollowUp>k__BackingField: {fileID: 0}
+  <MeterGain>k__BackingField: 7
