@@ -2531,10 +2531,6 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5508758590488913031, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
-      propertyPath: moveSet
-      value: 
-      objectReference: {fileID: 11400000, guid: 708feeb60e9e4cc4ea3d925e7d92b968, type: 2}
-    - target: {fileID: 5508758590488913031, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: attackRangeX
       value: 0.6
       objectReference: {fileID: 0}

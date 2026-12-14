@@ -22,6 +22,7 @@ namespace Characters.Player {
             player.Movement.Stop();
             player.Movement.StopVertical();
             player.Movement.SetGravityScale(0f);
+            player.ApplySelfImpulse(data.StartupAction.SelfImpulse); // Temporario
 
             if (data.InvulnerableStartup)
                 player.Hurtbox.SetInvulnerable(true);
