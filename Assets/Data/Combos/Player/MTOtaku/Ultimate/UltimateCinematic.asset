@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: UltimateCinematic
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.CinematicUltimate
   <StartupAction>k__BackingField: {fileID: 11400000, guid: 2c1bb9cd52e4e1b4aa5566608494e893, type: 2}
-  <CinematicPrefab>k__BackingField: {fileID: 0}
+  <CinematicPrefab>k__BackingField: {fileID: 7074693375663540782, guid: f132627fec995a94b9e1ba4dc3c743ab, type: 3}
   <InvulnerableStartup>k__BackingField: 1
