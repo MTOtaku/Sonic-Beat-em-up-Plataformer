@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d69539e086944f33806dad7f9efd8eba, type: 3}
+  m_Name: BeamUltimate
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.BeamUltimate
+  <StartupAnimation>k__BackingField: {fileID: 7400000, guid: 4bc33702237f55842ace44e22a4fa66c, type: 2}
+  <FiringAnimation>k__BackingField: {fileID: 7400000, guid: 7baf77783c0da45429e4cc09a3dd32b8, type: 2}
+  <RecoveryAnimation>k__BackingField: {fileID: 7400000, guid: 89561dfceb2719c4e880ab5b7583ae29, type: 2}
+  <BeamPrefab>k__BackingField: {fileID: 4441323769334883840, guid: bc098d1d766f1754cb666477b0e4d845, type: 3}
+  <SpawnOffset>k__BackingField: {x: 0.3, y: 0.5}

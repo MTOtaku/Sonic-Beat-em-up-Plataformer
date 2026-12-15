@@ -421,7 +421,7 @@ GameObject:
   - component: {fileID: 8729230236082527871}
   - component: {fileID: 7074693375663540782}
   m_Layer: 0
-  m_Name: MTOtaku_Ultimate_Prefab
+  m_Name: MTOtaku_UltimateCombo_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
