@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: UltimateBeam
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 20
-  <HitstunDuration>k__BackingField: 0.4
+  <HitstunDuration>k__BackingField: 1
   <Knockback>k__BackingField: {x: 1, y: 0}
   <KnockbackPower>k__BackingField: 1
   <Animation>k__BackingField: {fileID: 0}

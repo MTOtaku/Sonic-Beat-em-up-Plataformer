@@ -16,4 +16,4 @@ MonoBehaviour:
   <FiringAnimation>k__BackingField: {fileID: 7400000, guid: 7baf77783c0da45429e4cc09a3dd32b8, type: 2}
   <RecoveryAnimation>k__BackingField: {fileID: 7400000, guid: 89561dfceb2719c4e880ab5b7583ae29, type: 2}
   <BeamPrefab>k__BackingField: {fileID: 4441323769334883840, guid: bc098d1d766f1754cb666477b0e4d845, type: 3}
-  <SpawnOffset>k__BackingField: {x: 1, y: 0.8}
+  <SpawnOffset>k__BackingField: {x: 0.3, y: 0.5}

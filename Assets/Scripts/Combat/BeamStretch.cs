@@ -42,7 +42,8 @@ namespace Combat {
             box.size = new Vector3(size, box.size.y, box.size.z);
 
             Transform visual = beamRenderer.transform;
-            visual.localPosition = new Vector3(center, visual.localPosition.y, visual.localPosition.z);
+            // O sprite do raio precisa ter o pivô na esquerda
+            visual.localPosition = new Vector3(start, visual.localPosition.y, visual.localPosition.z);
             beamRenderer.size = new Vector2(size, beamRenderer.size.y);
         }
     }
