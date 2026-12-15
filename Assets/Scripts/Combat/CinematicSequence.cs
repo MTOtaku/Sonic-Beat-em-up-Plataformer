@@ -17,5 +17,10 @@ namespace Combat {
         public void Finish(){
             Finished?.Invoke();
         }
+        
+        // Animation Event: escreva o nome do estado do inimigo no campo "String"
+        public void GrabbedAnimation(string stateName){
+            GrabPoint.RequestAnimation(stateName);
+        }
     }
 }

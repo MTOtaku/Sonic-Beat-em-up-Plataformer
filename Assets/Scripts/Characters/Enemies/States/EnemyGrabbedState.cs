@@ -34,12 +34,14 @@ namespace Characters.Enemies {
             grabPoint.Dropped += OnDropped;
             grabPoint.HandedOff += OnHandedOff;
             enemy.Movement.AttachTo(grabPoint.transform);
+            grabPoint.AnimationRequested += OnAnimationRequested;
         }
 
         private void DetachFromGrabPoint(){
             grabPoint.Released -= OnReleased;
             grabPoint.Dropped -= OnDropped;
             grabPoint.HandedOff -= OnHandedOff;
+            grabPoint.AnimationRequested -= OnAnimationRequested;
         }
 
         private void OnHandedOff(GrabPoint newPoint){
@@ -55,6 +57,10 @@ namespace Characters.Enemies {
 
         private void OnDropped(){
             enemy.StateMachine.ChangeState(enemy.IdleState);
+        }
+        
+        private void OnAnimationRequested(string stateName){
+            enemy.CharacterAnimator.Play(stateName);
         }
     }
 }
