@@ -500,6 +500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterVisual
   visual: {fileID: 2767482934225544664}
+  spriteRenderer: {fileID: 3588411438324917155}
 --- !u!114 &1363581207159978409
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -134,12 +134,15 @@ namespace Characters.Player {
                 return false;
             }
 
+            if (MoveSet.Ultimate == null) {
+                return false;
+            }
+
             if (!UltimateMeter.TrySpendUltimate()) {
                 return false;
             }
 
-            // Temporario para quando eu fizer animação ou ataque ou transformação etc, também para quando for adicionar o stateMachine disso
-            Debug.Log("ULTIMATE!", this);
+            StateMachine.ChangeState(MoveSet.Ultimate.CreateState(this));
             return true;
         }
         

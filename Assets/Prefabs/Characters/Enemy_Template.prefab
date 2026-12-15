@@ -142,6 +142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterVisual
   visual: {fileID: 8023440433673117920}
+  spriteRenderer: {fileID: 6808170272944663677}
 --- !u!114 &3748285290919146083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,7 +184,7 @@ MonoBehaviour:
   attackRangeX: 1.2
   laneTolerance: 0.3
   repositionMargin: 0.5
-  moveSet: {fileID: 0}
+  moveSet: {fileID: 11400000, guid: 708feeb60e9e4cc4ea3d925e7d92b968, type: 2}
   attackCooldown: 1.5
 --- !u!114 &190519936621494441
 MonoBehaviour:

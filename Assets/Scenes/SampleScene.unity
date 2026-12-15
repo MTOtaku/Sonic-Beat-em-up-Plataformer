@@ -2305,7 +2305,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 770215222668819757, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -1.798
       objectReference: {fileID: 0}
     - target: {fileID: 770215222668819757, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2354,6 +2354,14 @@ PrefabInstance:
     - target: {fileID: 3588411438324917155, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_SpriteSortPoint
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4963118286161681970, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+      propertyPath: maxMeter
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4963118286161681970, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+      propertyPath: ultimateCost
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 8959358100915691096, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
       propertyPath: m_Name
@@ -2530,10 +2538,6 @@ PrefabInstance:
       propertyPath: targetLayers.m_Bits
       value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: 5508758590488913031, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
-      propertyPath: moveSet
-      value: 
-      objectReference: {fileID: 11400000, guid: 708feeb60e9e4cc4ea3d925e7d92b968, type: 2}
     - target: {fileID: 5508758590488913031, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
       propertyPath: attackRangeX
       value: 0.6

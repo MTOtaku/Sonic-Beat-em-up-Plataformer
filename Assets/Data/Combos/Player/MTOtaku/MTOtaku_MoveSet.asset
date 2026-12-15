@@ -47,3 +47,4 @@ MonoBehaviour:
     <Up>k__BackingField: {fileID: 0}
     <Side>k__BackingField: {fileID: 0}
     <Down>k__BackingField: {fileID: 0}
+  <Ultimate>k__BackingField: {fileID: 11400000, guid: f99e28cd0697766499c9c68fd1b20273, type: 2}
