@@ -17,7 +17,7 @@ MonoBehaviour:
   <DashAction>k__BackingField: {fileID: 11400000, guid: a06d06f205533e44b967738b982aa7ca, type: 2}
   <MinChargeTime>k__BackingField: 0.15
   <MaxChargeTime>k__BackingField: 2
-  <MinSpeed>k__BackingField: 8
-  <MaxSpeed>k__BackingField: 30
+  <MinSpeed>k__BackingField: 5
+  <MaxSpeed>k__BackingField: 25
   <Deceleration>k__BackingField: 15
   <EndSpeed>k__BackingField: 3
