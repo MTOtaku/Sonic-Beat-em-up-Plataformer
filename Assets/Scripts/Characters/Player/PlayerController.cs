@@ -26,6 +26,7 @@ namespace Characters.Player {
         public Guard Guard { get; private set; }
         public LockOn LockOn { get; private set; }
         public UltimateMeter  UltimateMeter { get; private set; }
+        public AnimationEventReceiver AnimationEvents { get; private set; }
 
 
         public StateMachine StateMachine { get; private set; }
@@ -70,6 +71,7 @@ namespace Characters.Player {
             Guard = GetComponent<Guard>();
             LockOn = GetComponent<LockOn>();
             UltimateMeter = GetComponent<UltimateMeter>();
+            AnimationEvents = GetComponentInChildren<AnimationEventReceiver>();
 
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);

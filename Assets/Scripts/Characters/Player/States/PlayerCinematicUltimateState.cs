@@ -22,7 +22,10 @@ namespace Characters.Player {
             player.Movement.Stop();
             player.Movement.StopVertical();
             player.Movement.SetGravityScale(0f);
-            player.ApplySelfImpulse(data.StartupAction.SelfImpulse); // Temporario
+            player.AnimationEvents.DashRequested += OnDash;
+
+            if (!data.StartupAction.ImpulseOnDashEvent)
+                player.ApplySelfImpulse(data.StartupAction.SelfImpulse);
 
             if (data.InvulnerableStartup)
                 player.Hurtbox.SetInvulnerable(true);
@@ -51,6 +54,8 @@ namespace Characters.Player {
         }
 
         public void Exit(){
+            player.AnimationEvents.DashRequested -= OnDash;
+
             if (sequence != null) {
                 sequence.Finished -= ReturnToNeutral;
                 sequence.GrabPoint.Drop();
@@ -65,10 +70,18 @@ namespace Characters.Player {
             player.Movement.SetGravityScale(1f);
         }
 
+        private void OnDash(){
+            if (isCinematic || !data.StartupAction.ImpulseOnDashEvent)
+                return;
+
+            player.ApplySelfImpulse(data.StartupAction.SelfImpulse);
+        }
+
         private void StartCinematic(){
             isCinematic = true;
             timer = 0f;
 
+            player.Movement.ClearImpulse();
             player.Hitbox.Deactivate();
             player.Hurtbox.SetInvulnerable(true);
 

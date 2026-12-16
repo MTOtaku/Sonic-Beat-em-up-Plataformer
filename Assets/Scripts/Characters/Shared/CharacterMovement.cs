@@ -86,6 +86,10 @@ namespace Characters.Shared {
                 verticalVelocity = force.y;
             }
         }
+        
+        public void ClearImpulse(){
+            knockbackVelocity = Vector3.zero;
+        }
 
         public void AttachTo(Transform target){
             attachedTo = target;
