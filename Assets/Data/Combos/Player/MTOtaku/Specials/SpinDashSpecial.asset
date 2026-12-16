@@ -26,3 +26,5 @@ MonoBehaviour:
   <MaxSpeed>k__BackingField: 25
   <Deceleration>k__BackingField: 15
   <EndSpeed>k__BackingField: 3
+  <RecoveryAnimation>k__BackingField: {fileID: 7400000, guid: 4bc33702237f55842ace44e22a4fa66c, type: 2}
+  <RecoveryTime>k__BackingField: 0.3

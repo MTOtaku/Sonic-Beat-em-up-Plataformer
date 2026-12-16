@@ -25,6 +25,10 @@ namespace Characters.Player {
         [field: SerializeField] public float MaxSpeed { get; private set; } = 20f;
         [field: SerializeField] public float Deceleration { get; private set; } = 15f;
         [field: SerializeField] public float EndSpeed { get; private set; } = 3f;
+        
+        [field: Header("Recuperação")]
+        [field: SerializeField] public AnimationClip RecoveryAnimation { get; private set; }
+        [field: SerializeField] public float RecoveryTime { get; private set; } = 0.3f;
 
         public override IState CreateState(PlayerController player){
             return new PlayerSpinDashState(player, this);

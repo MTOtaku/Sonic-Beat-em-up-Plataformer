@@ -7,7 +7,8 @@ namespace Characters.Player {
             Charge,
             Dash,
             Braking,
-            Reaccelerating
+            Reaccelerating,
+            Recovery
         }
 
         private readonly PlayerController player;
@@ -44,6 +45,9 @@ namespace Characters.Player {
                     break;
                 case Phase.Reaccelerating:
                     TickReaccelerating();
+                    break;
+                case Phase.Recovery:
+                    TickRecovery();
                     break;
             }
         }
@@ -94,7 +98,7 @@ namespace Characters.Player {
             speed = Mathf.MoveTowards(speed, 0f, data.Deceleration * Time.deltaTime);
 
             if (speed <= data.EndSpeed) {
-                player.StateMachine.ChangeState(player.IdleState);
+                EndDash();
                 return;
             }
 
@@ -136,7 +140,7 @@ namespace Characters.Player {
             }
 
             if (player.Movement.HitWall) {
-                player.StateMachine.ChangeState(player.IdleState);
+                EndDash();
                 return true;
             }
 
@@ -150,6 +154,28 @@ namespace Characters.Player {
         private void Move(){
             float depth = player.Reader.MoveInput.y * data.SteerSpeed;
             player.Movement.ApplyImpulse(direction * speed + Vector3.forward * depth);
+        }
+
+        private void EndDash(){
+            phase = Phase.Recovery;
+            timer = 0f;
+
+            player.Hitbox.Deactivate();
+
+            if (data.RecoveryAnimation != null)
+                player.CharacterAnimator.Play(data.RecoveryAnimation.name);
+        }
+
+        private void TickRecovery(){
+            if (!player.Movement.IsGrounded) {
+                player.StateMachine.ChangeState(player.AirState);
+                return;
+            }
+
+            timer += Time.deltaTime;
+
+            if (timer >= data.RecoveryTime)
+                player.StateMachine.ChangeState(player.IdleState);
         }
     }
 }
