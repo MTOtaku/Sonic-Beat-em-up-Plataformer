@@ -41,10 +41,10 @@ MonoBehaviour:
     <Neutral>k__BackingField: {fileID: 11400000, guid: 76151c4afeaeca043bf9697e627fb88c, type: 2}
     <Up>k__BackingField: {fileID: 0}
     <Side>k__BackingField: {fileID: 0}
-    <Down>k__BackingField: {fileID: 0}
+    <Down>k__BackingField: {fileID: 11400000, guid: a94e92b2294200343be676839c74c84a, type: 2}
   <AirSpecials>k__BackingField:
     <Neutral>k__BackingField: {fileID: 11400000, guid: e3decaf199cc1ed45b716e31c1ac6a70, type: 2}
     <Up>k__BackingField: {fileID: 0}
     <Side>k__BackingField: {fileID: 0}
     <Down>k__BackingField: {fileID: 0}
-  <Ultimate>k__BackingField: {fileID: 11400000, guid: 3e0f8ca03cabe37419161b2047ace087, type: 2}
+  <Ultimate>k__BackingField: {fileID: 11400000, guid: f99e28cd0697766499c9c68fd1b20273, type: 2}

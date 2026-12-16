@@ -1,4 +1,5 @@
-﻿using Combat;
+﻿using System;
+using Combat;
 using UnityEngine;
 
 namespace Characters.Shared {
@@ -6,7 +7,11 @@ namespace Characters.Shared {
 
         [SerializeField] private Hitbox hitbox;
         [SerializeField] private GrabPoint grabPoint;
-        
+        public event Action DashRequested;
+
+        public void Dash(){
+            DashRequested?.Invoke();
+        }
         public void HitboxOn(){
             hitbox.Activate();
         }
