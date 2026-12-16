@@ -8,7 +8,7 @@ namespace Combat {
         [SerializeField] private GrabPoint grabPoint;
         [SerializeField] private bool logHits;
         [SerializeField] private LayerMask targetLayers;
-        
+
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
         private bool isActive;
@@ -18,14 +18,17 @@ namespace Combat {
         public bool HasHit => hitAnyone;
         public event Action Parried;
         public event Action<ComboAction> Landed;
-        
+
+        private float power = 1f;
+
         private void Awake(){
             box = GetComponent<BoxCollider>();
             box.isTrigger = true;
         }
 
-        public void Prepare(ComboAction action){
+        public void Prepare(ComboAction action, float power = 1f){
             currentAction = action;
+            this.power = power;
             alreadyHit.Clear();
             isActive = false;
             hitAnyone = false;
@@ -54,24 +57,24 @@ namespace Combat {
                 if (!other.TryGetComponent(out Hurtbox hurtbox)) {
                     continue;
                 }
-                
+
                 if (hurtbox.IsInvulnerable) {
                     continue;
                 }
-                
+
                 if (!alreadyHit.Add(hurtbox)) {
                     continue;
                 }
 
                 HitData hit = new HitData {
                     Damage = currentAction.Damage,
-                    Hitstun = currentAction.HitstunDuration,
-                    Knockback = box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y,
+                    Hitstun = currentAction.HitstunDuration * power,
+                    Knockback = (box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y) * power,
                     Power = currentAction.KnockbackPower,
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
                     IsLauncher = currentAction.IsLauncher,
                 };
-                
+
                 GuardResult result = hurtbox.TakeHit(hit);
 
                 if (result == GuardResult.Parried) {
@@ -84,18 +87,19 @@ namespace Combat {
                     hitAnyone = true;
                     Landed?.Invoke(currentAction);
                 }
-                
+
                 if (logHits) {
-                    Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)", this);
+                    Debug.Log($"[{Time.frameCount}] {currentAction.name} acertou {hurtbox.name} ({hit.Damage} de dano)",
+                        this);
                 }
-                
+
                 if (currentAction.IsGrab) {
                     Deactivate();
                     return;
                 }
             }
         }
-        
+
         private void OnDrawGizmos(){
             if (!isActive || box == null) {
                 return;

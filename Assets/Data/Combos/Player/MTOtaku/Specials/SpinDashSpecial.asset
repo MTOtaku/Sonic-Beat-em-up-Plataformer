@@ -15,8 +15,13 @@ MonoBehaviour:
   <MaxAirUses>k__BackingField: 1
   <ChargeAnimation>k__BackingField: {fileID: 7400000, guid: ed96f5a01659cb846b6fbfd97f457427, type: 2}
   <DashAction>k__BackingField: {fileID: 11400000, guid: a06d06f205533e44b967738b982aa7ca, type: 2}
-  <MinChargeTime>k__BackingField: 0.15
+  <MinChargeTime>k__BackingField: 0.3
   <MaxChargeTime>k__BackingField: 2
+  <MinChargePower>k__BackingField: 0.4
+  <SteerSpeed>k__BackingField: 4
+  <TurnBrake>k__BackingField: 60
+  <TurnAcceleration>k__BackingField: 40
+  <TurnSpeedKeep>k__BackingField: 0.8
   <MinSpeed>k__BackingField: 5
   <MaxSpeed>k__BackingField: 25
   <Deceleration>k__BackingField: 15
