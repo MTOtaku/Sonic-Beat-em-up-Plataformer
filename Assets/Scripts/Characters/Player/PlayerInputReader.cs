@@ -23,7 +23,7 @@ namespace Characters.Player {
         public bool NextTargetPressed { get; private set; }
         public bool SpecialPressed { get; private set; }
         public bool UltimatePressed { get; private set; }
-        
+        public bool SpecialHeld { get; private set; }
         
         private void OnEnable(){
             moveAction.action.Enable();
@@ -57,6 +57,7 @@ namespace Characters.Player {
             NextTargetPressed = nextTargetAction.action.WasPressedThisFrame();
             SpecialPressed = specialAction.action.WasPressedThisFrame();
             UltimatePressed = ultimateAction.action.WasPressedThisFrame();
+            SpecialHeld = specialAction.action.IsPressed();
         }
     }
 }
