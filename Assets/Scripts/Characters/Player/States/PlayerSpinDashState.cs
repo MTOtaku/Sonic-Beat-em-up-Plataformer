@@ -65,7 +65,7 @@ namespace Characters.Player {
                 return;
 
             if (timer < data.MinChargeTime) {
-                player.StateMachine.ChangeState(player.IdleState);
+                EndDash();
                 return;
             }
 
