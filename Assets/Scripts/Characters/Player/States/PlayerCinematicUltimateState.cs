@@ -92,6 +92,7 @@ namespace Characters.Player {
 
             player.GrabPoint.HandOff(sequence.GrabPoint);
             player.Visual.SetVisible(false);
+            player.CharacterAnimator.Play("Idle"); // tira o player da UltimateHitStart, pra os eventos dela não religarem a hitbox durante a cinemática
         }
 
         private void ReturnToNeutral(){
