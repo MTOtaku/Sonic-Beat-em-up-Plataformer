@@ -21,6 +21,6 @@ MonoBehaviour:
   <DamageMultiplier>k__BackingField: 0.5
   <DrainPerSecond>k__BackingField: 1
   <MeterGainWhileTransformed>k__BackingField: 0
-  <OverrideToughness>k__BackingField: 0
+  <OverrideToughness>k__BackingField: 1
   <FormArmor>k__BackingField: 5
   <FormThrowThreshold>k__BackingField: 9
