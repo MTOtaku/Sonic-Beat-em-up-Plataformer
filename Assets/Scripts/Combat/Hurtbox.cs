@@ -7,12 +7,14 @@ namespace Combat {
         private Health health;
         private Guard guard;
         public event Action<HitData> Hit;
-        public bool IsInvulnerable { get; private set; }
-
+        public bool IsInvulnerable => stateInvulnerable || formInvulnerable;
+        private bool stateInvulnerable;
+        private bool formInvulnerable;
+        
         private void Awake(){
             health = GetComponentInParent<Health>();
             guard = GetComponentInParent<Guard>();
-            
+
             if (health == null) {
                 Debug.LogWarning($"{name} tem Hurtbox mas sem Health nele ou nos pais", this);
             }
@@ -32,8 +34,11 @@ namespace Combat {
         }
         
         public void SetInvulnerable(bool value){
-            IsInvulnerable = value;
+            stateInvulnerable = value;
         }
 
+        public void SetFormInvulnerable(bool value){
+            formInvulnerable = value;
+        }
     }
 }

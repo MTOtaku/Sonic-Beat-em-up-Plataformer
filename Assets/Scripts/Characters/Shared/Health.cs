@@ -12,7 +12,8 @@ namespace Characters.Shared {
 
         public event Action<int> Damaged;
         public event Action Died;
-
+        public event Action<int> Healed;
+        public float DamageMultiplier { get; private set; } = 1f;
         private void Awake(){
             CurrentHealth = maxHealth;
         }
@@ -22,12 +23,27 @@ namespace Characters.Shared {
                 return;
             }
 
-            CurrentHealth = Mathf.Max(CurrentHealth - amount, 0);
-            Damaged?.Invoke(amount);
+            int finalDamage = Mathf.CeilToInt(amount * DamageMultiplier);
+            CurrentHealth = Mathf.Max(CurrentHealth - finalDamage, 0);
+            Damaged?.Invoke(finalDamage);
 
             if (IsDead) {
                 Died?.Invoke();
             }
+        }
+
+        public void HealFull(){
+            if (IsDead) {
+                return;
+            }
+
+            int healed = maxHealth - CurrentHealth;
+            CurrentHealth = maxHealth;
+            Healed?.Invoke(healed);
+        }
+
+        public void SetDamageMultiplier(float multiplier){
+            DamageMultiplier = Mathf.Max(multiplier, 0f);
         }
     }
 }
