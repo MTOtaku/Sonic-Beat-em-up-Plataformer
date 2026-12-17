@@ -12,6 +12,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(Guard))]
     [RequireComponent(typeof(LockOn))]
     [RequireComponent(typeof(UltimateMeter))]
+    [RequireComponent(typeof(FormHandler))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
@@ -25,8 +26,9 @@ namespace Characters.Player {
         public PlayerHurtState HurtState { get; private set; }
         public Guard Guard { get; private set; }
         public LockOn LockOn { get; private set; }
-        public UltimateMeter  UltimateMeter { get; private set; }
+        public UltimateMeter UltimateMeter { get; private set; }
         public AnimationEventReceiver AnimationEvents { get; private set; }
+        public FormHandler FormHandler { get; private set; }
 
 
         public StateMachine StateMachine { get; private set; }
@@ -42,7 +44,8 @@ namespace Characters.Player {
         public PlayerParryState ParryState { get; private set; }
 
         [SerializeField] private MoveSet moveSet;
-        public MoveSet MoveSet => moveSet;
+        private MoveSet formMoveSet;
+        public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
         public bool IsPushingWall {
             get {
@@ -72,6 +75,7 @@ namespace Characters.Player {
             LockOn = GetComponent<LockOn>();
             UltimateMeter = GetComponent<UltimateMeter>();
             AnimationEvents = GetComponentInChildren<AnimationEventReceiver>();
+            FormHandler = GetComponent<FormHandler>();
 
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -85,6 +89,10 @@ namespace Characters.Player {
             HurtState = new PlayerHurtState(this);
             BlockState = new PlayerBlockState(this);
             ParryState = new PlayerParryState(this);
+        }
+
+        public void SetFormMoveSet(MoveSet value){
+            formMoveSet = value;
         }
 
         public void ConsumeAirAttack(){
@@ -130,24 +138,30 @@ namespace Characters.Player {
             StateMachine.ChangeState(special.CreateState(this));
             return true;
         }
-        
+
         public bool TryStartUltimate(){
             if (!Reader.UltimatePressed) {
                 return false;
             }
 
-            if (MoveSet.Ultimate == null) {
+            UltimateAction ultimate = MoveSet.Ultimate;
+
+            if (ultimate == null || FormHandler.IsTransformed) {
                 return false;
             }
 
-            if (!UltimateMeter.TrySpendUltimate()) {
+            if (ultimate.SpendsMeter) {
+                if (!UltimateMeter.TrySpendUltimate())
+                    return false;
+            }
+            else if (!UltimateMeter.CanUseUltimate) {
                 return false;
             }
 
-            StateMachine.ChangeState(MoveSet.Ultimate.CreateState(this));
+            StateMachine.ChangeState(ultimate.CreateState(this));
             return true;
         }
-        
+
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
@@ -215,11 +229,11 @@ namespace Characters.Player {
                                    + Vector3.up * impulse.y;
             Movement.ApplyImpulse(worldImpulse);
         }
-        
+
         private void OnHitLanded(ComboAction action){
             UltimateMeter.Add(action.MeterGain);
         }
-        
+
         private void OnDied(){
             Debug.Log("Game Over");
             gameObject.SetActive(false); // temporário: depois vira um estado de derrota
