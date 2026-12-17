@@ -23,19 +23,23 @@ namespace Characters.Player {
                 return;
             }
 
+            if (player.TryStartRevert()) {
+                return;
+            }
+
             if (player.Reader.BlockPressed) {
                 player.StateMachine.ChangeState(player.BlockState);
                 return;
             }
-            
+
             if (player.TryStartUltimate()) {
                 return;
             }
-            
+
             if (player.Reader.SpecialPressed && player.TryStartSpecial()) {
                 return;
             }
-            
+
             if (player.Reader.AttackPressed) {
                 player.StateMachine.ChangeState(player.AttackState);
                 return;
@@ -62,6 +66,7 @@ namespace Characters.Player {
             player.UpdateFacing(Vector2.zero);
         }
 
-        public void Exit(){ }
+        public void Exit(){
+        }
     }
 }

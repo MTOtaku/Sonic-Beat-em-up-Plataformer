@@ -7,6 +7,7 @@ namespace Characters.Player {
         private PlayerController player;
 
         public TransformationUltimate ActiveForm { get; private set; }
+        public bool IsRevertPending { get; private set; }
         public bool IsTransformed => ActiveForm != null;
 
         public event Action<TransformationUltimate> FormChanged;
@@ -16,18 +17,22 @@ namespace Characters.Player {
         }
 
         private void Update(){
-            if (!IsTransformed) {
+            if (!IsTransformed || IsRevertPending) {
                 return;
             }
 
             player.UltimateMeter.Drain(ActiveForm.DrainPerSecond * Time.deltaTime);
 
             if (player.UltimateMeter.IsEmpty)
-                Revert();
+                IsRevertPending = true;
         }
 
         public void Apply(TransformationUltimate form){
             ActiveForm = form;
+            IsRevertPending = false;
+            
+            if (form.OverrideToughness)
+                player.Toughness.SetOverride(form.FormArmor, form.FormThrowThreshold);
 
             player.CharacterAnimator.SetController(form.FormAnimations);
             player.SetFormMoveSet(form.FormMoveSet);
@@ -42,10 +47,11 @@ namespace Characters.Player {
         }
 
         public void Revert(){
+            IsRevertPending = false;
             if (!IsTransformed) {
                 return;
             }
-
+            
             ActiveForm = null;
 
             player.CharacterAnimator.SetController(null);
@@ -53,7 +59,8 @@ namespace Characters.Player {
             player.Health.SetDamageMultiplier(1f);
             player.Hurtbox.SetFormInvulnerable(false);
             player.UltimateMeter.SetCanGain(true);
-
+            player.Toughness.ClearOverride();
+            
             FormChanged?.Invoke(null);
         }
     }

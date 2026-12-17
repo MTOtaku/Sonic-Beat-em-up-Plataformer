@@ -162,6 +162,15 @@ namespace Characters.Player {
             return true;
         }
 
+        public bool TryStartRevert(){
+            if (!FormHandler.IsRevertPending) {
+                return false;
+            }
+
+            StateMachine.ChangeState(new PlayerRevertState(this, FormHandler.ActiveForm));
+            return true;
+        }
+
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
