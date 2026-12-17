@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Transformed_SpinDashSpecial
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.SpinDashSpecial
   <MaxAirUses>k__BackingField: 1
-  <ChargeAnimation>k__BackingField: {fileID: 7400000, guid: ed96f5a01659cb846b6fbfd97f457427, type: 2}
+  <ChargeAnimation>k__BackingField: {fileID: 7400000, guid: 11745f4e1c938b5488a6706adb057ec0, type: 2}
   <DashAction>k__BackingField: {fileID: 11400000, guid: 67a288466f4f8554fb983164b7b4b6f4, type: 2}
   <MinChargeTime>k__BackingField: 0.3
   <MaxChargeTime>k__BackingField: 2

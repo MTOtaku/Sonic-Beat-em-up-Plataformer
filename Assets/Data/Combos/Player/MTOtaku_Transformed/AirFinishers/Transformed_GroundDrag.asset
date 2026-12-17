@@ -16,7 +16,7 @@ MonoBehaviour:
   <HitstunDuration>k__BackingField: 2
   <Knockback>k__BackingField: {x: 0, y: 0}
   <KnockbackPower>k__BackingField: 1
-  <Animation>k__BackingField: {fileID: 7400000, guid: 09f2ed31f7296bb4a8bad438a8355ac2, type: 2}
+  <Animation>k__BackingField: {fileID: 7400000, guid: 05b59c824a94a404fb11bac73bc7d8e3, type: 2}
   <IsGrab>k__BackingField: 0
   <IsLauncher>k__BackingField: 0
   <SelfImpulse>k__BackingField: {x: 12, y: 0}

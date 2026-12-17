@@ -16,7 +16,7 @@ MonoBehaviour:
   <HitAction>k__BackingField: {fileID: 11400000, guid: 3ae433d9b0a79e34abd2f842be8a0394, type: 2}
   <Speed>k__BackingField: 20
   <MaxDuration>k__BackingField: 0.5
-  <BounceAnimation>k__BackingField: {fileID: 7400000, guid: 84d749f1f5f430041a5a169f5f8d633e, type: 2}
+  <BounceAnimation>k__BackingField: {fileID: 7400000, guid: 6e03d82e52b90cf4ebd59f3fa02c2855, type: 2}
   <BounceRecovery>k__BackingField: 0.25
   <BounceImpulse>k__BackingField: {x: 0, y: 10}
   <NoTargetDirection>k__BackingField: {x: 1, y: -1}
