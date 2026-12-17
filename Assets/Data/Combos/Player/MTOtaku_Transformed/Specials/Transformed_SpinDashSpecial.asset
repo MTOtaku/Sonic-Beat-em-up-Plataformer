@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78c09545539d4f1db6dea15c567e3ad0, type: 3}
+  m_Name: Transformed_SpinDashSpecial
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.SpinDashSpecial
+  <MaxAirUses>k__BackingField: 1
+  <ChargeAnimation>k__BackingField: {fileID: 7400000, guid: ed96f5a01659cb846b6fbfd97f457427, type: 2}
+  <DashAction>k__BackingField: {fileID: 11400000, guid: 67a288466f4f8554fb983164b7b4b6f4, type: 2}
+  <MinChargeTime>k__BackingField: 0.3
+  <MaxChargeTime>k__BackingField: 2
+  <MinChargePower>k__BackingField: 0.4
+  <SteerSpeed>k__BackingField: 4
+  <TurnBrake>k__BackingField: 60
+  <TurnAcceleration>k__BackingField: 40
+  <TurnSpeedKeep>k__BackingField: 0.8
+  <MinSpeed>k__BackingField: 5
+  <MaxSpeed>k__BackingField: 25
+  <Deceleration>k__BackingField: 15
+  <EndSpeed>k__BackingField: 3
+  <RecoveryAnimation>k__BackingField: {fileID: 7400000, guid: 4bc33702237f55842ace44e22a4fa66c, type: 2}
+  <RecoveryTime>k__BackingField: 0.3

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d31fbca253b4434594ea99db2f986cf1, type: 3}
+  m_Name: TransformationUltimate
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.TransformationUltimate
+  <TransformAnimation>k__BackingField: {fileID: 7400000, guid: c5fdc6c389c1f004fb324f304f4890b4, type: 2}
+  <FormAnimations>k__BackingField: {fileID: 9100000, guid: ad56c39a0720b0f4c8ddde8fe10a0e62, type: 2}
+  <FormMoveSet>k__BackingField: {fileID: 11400000, guid: bef89bb8f5a217e4394684b230e0b684, type: 2}
+  <HealOnTransform>k__BackingField: 1
+  <Invulnerable>k__BackingField: 0
+  <DamageMultiplier>k__BackingField: 0.5
+  <DrainPerSecond>k__BackingField: 10
+  <MeterGainWhileTransformed>k__BackingField: 0
