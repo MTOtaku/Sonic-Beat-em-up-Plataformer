@@ -1,4 +1,5 @@
-﻿using Core.FSM;
+﻿using Combat;
+using Core.FSM;
 using UnityEngine;
 
 namespace Characters.Player {
@@ -29,7 +30,14 @@ namespace Characters.Player {
 
             if (timer < data.TransformAnimation.length)
                 return;
-
+            
+            if (data.ShockwavePrefab != null) {
+                AttackArea shockwave = Object.Instantiate(data.ShockwavePrefab, player.transform.position, player.Visual.Rotation);
+                shockwave.Begin();
+            }
+            
+            player.FormHandler.Apply(data);
+            
             player.FormHandler.Apply(data);
 
             if (player.Movement.IsGrounded)

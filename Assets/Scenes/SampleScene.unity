@@ -2380,6 +2380,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+--- !u!114 &2249891961414670996 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4324375161109317910, guid: c0ff20f6d87ceee4ca9e3d67d8c4223b, type: 3}
+  m_PrefabInstance: {fileID: 2249891961414670995}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73083fd383154ab3b1bd229178b2f2ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.FormHandler
 --- !u!1001 &3723678457436170732
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2476,6 +2487,14 @@ PrefabInstance:
       propertyPath: meter
       value: 
       objectReference: {fileID: 260721001}
+    - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+      propertyPath: formHandler
+      value: 
+      objectReference: {fileID: 2249891961414670996}
+    - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+      propertyPath: transformedSprite
+      value: 
+      objectReference: {fileID: 161359664, guid: 436accb081849774288078d084467b21, type: 3}
     m_RemovedComponents:
     - {fileID: 1707207738627022900, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
     m_RemovedGameObjects: []

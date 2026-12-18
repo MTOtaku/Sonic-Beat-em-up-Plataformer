@@ -13,7 +13,11 @@ namespace Characters.Player {
         [field: Header("Forma")]
         [field: SerializeField] public RuntimeAnimatorController FormAnimations { get; private set; }
         [field: SerializeField] public MoveSet FormMoveSet { get; private set; }
-
+        
+        [field: Header("Movimento")]
+        [field: SerializeField] public float SpeedMultiplier { get; private set; } = 1.3f;
+        [field: SerializeField] public float JumpMultiplier { get; private set; } = 1.2f;
+        
         [field: Header("Defesa")]
         [field: SerializeField] public bool HealOnTransform { get; private set; } = true;
         [field: SerializeField] public bool Invulnerable { get; private set; }
@@ -28,6 +32,9 @@ namespace Characters.Player {
         [field: SerializeField] public bool OverrideToughness { get; private set; }
         [field: SerializeField] public int FormArmor { get; private set; } = 2;
         [field: SerializeField] public int FormThrowThreshold { get; private set; } = 6;
+        
+        [field: Header("Efeitos")]
+        [field: SerializeField] public AttackArea ShockwavePrefab { get; private set; }
 
         public override bool SpendsMeter => false;
 
