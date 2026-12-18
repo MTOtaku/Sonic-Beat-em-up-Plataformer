@@ -149,7 +149,7 @@ Animator:
   m_GameObject: {fileID: 5480199138792492612}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ad56c39a0720b0f4c8ddde8fe10a0e62, type: 2}
+  m_Controller: {fileID: 9100000, guid: ab73f85c9a831ce46ac3fd668eb105db, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -300,6 +300,7 @@ GameObject:
   - component: {fileID: 3820005645863742689}
   - component: {fileID: 1363581207159978409}
   - component: {fileID: 2582736801555277945}
+  - component: {fileID: 4324375161109317910}
   m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
@@ -526,3 +527,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7195bac0598b42cc93a60a2379a92c25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Hurtbox
+--- !u!114 &4324375161109317910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73083fd383154ab3b1bd229178b2f2ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.FormHandler

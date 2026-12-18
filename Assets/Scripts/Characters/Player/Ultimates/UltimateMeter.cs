@@ -10,15 +10,29 @@ namespace Characters.Player {
         public float Max => maxMeter;
         public float Normalized => Current / maxMeter;
         public bool CanUseUltimate => Current >= ultimateCost;
+        public bool CanGain { get; private set; } = true;
+        public bool IsEmpty => Current <= 0f;
 
         public event Action<float> Changed;
 
         public void Add(float amount){
-            if (amount <= 0f) {
+            if (!CanGain || amount <= 0f) {
                 return;
             }
 
             SetMeter(Current + amount);
+        }
+
+        public void Drain(float amount){
+            if (amount <= 0f) {
+                return;
+            }
+
+            SetMeter(Current - amount);
+        }
+
+        public void SetCanGain(bool value){
+            CanGain = value;
         }
 
         public bool TrySpendUltimate(){

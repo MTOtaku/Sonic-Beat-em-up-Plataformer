@@ -11,8 +11,8 @@ namespace Characters.Shared {
         [SerializeField] private float knockbackDeceleration = 20f;
         [SerializeField] private float wallSlideSpeed = 2f;
         [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
-        
-        
+
+
         public bool IsGrounded { get; private set; }
         public Vector3 WallNormal { get; private set; }
         public float VerticalVelocity => verticalVelocity;
@@ -28,6 +28,8 @@ namespace Characters.Shared {
         private Transform attachedTo;
         private bool isWallSliding;
         private float gravityScale = 1f;
+        private float speedMultiplier = 1f;
+        private float jumpMultiplier = 1f;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -39,10 +41,18 @@ namespace Characters.Shared {
             }
         }
 
+        public void SetSpeedMultiplier(float multiplier){
+            speedMultiplier = Mathf.Max(multiplier, 0f);
+        }
+
+        public void SetJumpMultiplier(float multiplier){
+            jumpMultiplier = Mathf.Max(multiplier, 0f);
+        }
+
         public void SetGravityScale(float scale){
             gravityScale = scale;
         }
-        
+
         public void SetWallSliding(bool active){
             isWallSliding = active;
         }
@@ -51,28 +61,27 @@ namespace Characters.Shared {
             knockbackVelocity = wallNormal * wallJumpForce.x;
             verticalVelocity = wallJumpForce.y;
         }
-        
+
         public void Move(Vector2 input){
             moveInput = input;
         }
 
         public void Jump(){
             if (IsGrounded) {
-                verticalVelocity =
-                    Mathf.Sqrt(2f * gravity * jumpHeight);
+                verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight * jumpMultiplier);
             }
         }
-        
+
         public void StopFalling(){
             if (verticalVelocity < 0f) {
                 verticalVelocity = 0f;
             }
         }
-        
+
         public void StopVertical(){
             verticalVelocity = 0f;
         }
-        
+
         public void Stop(){
             moveInput = Vector2.zero;
         }
@@ -86,7 +95,7 @@ namespace Characters.Shared {
                 verticalVelocity = force.y;
             }
         }
-        
+
         public void ClearImpulse(){
             knockbackVelocity = Vector3.zero;
         }
@@ -130,12 +139,13 @@ namespace Characters.Shared {
                 Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
 
             verticalVelocity -= gravity * gravityScale * Time.deltaTime;
-            
+
             if (isWallSliding && verticalVelocity < -wallSlideSpeed) {
                 verticalVelocity = -wallSlideSpeed;
             }
-            
-            Vector3 finalMove = (horizontal * moveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
+
+            Vector3 finalMove = (horizontal * moveSpeed * speedMultiplier) + (Vector3.up * verticalVelocity) +
+                                (knockbackVelocity);
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
         }

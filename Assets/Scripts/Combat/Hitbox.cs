@@ -8,6 +8,7 @@ namespace Combat {
         [SerializeField] private GrabPoint grabPoint;
         [SerializeField] private bool logHits;
         [SerializeField] private LayerMask targetLayers;
+        [SerializeField] private bool radialKnockback;
 
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
@@ -65,11 +66,21 @@ namespace Combat {
                 if (!alreadyHit.Add(hurtbox)) {
                     continue;
                 }
+                
+                Vector3 forward = box.transform.right;
 
+                if (radialKnockback) {
+                    Vector3 away = hurtbox.transform.position - box.transform.position;
+                    away.y = 0f;
+
+                    if (away.sqrMagnitude > 0.001f)
+                        forward = away.normalized;
+                }
+                
                 HitData hit = new HitData {
                     Damage = currentAction.Damage,
                     Hitstun = currentAction.HitstunDuration * power,
-                    Knockback = (box.transform.right * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y) * power,
+                    Knockback = (forward * currentAction.Knockback.x + Vector3.up * currentAction.Knockback.y) * power,
                     Power = currentAction.KnockbackPower,
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
                     IsLauncher = currentAction.IsLauncher,
