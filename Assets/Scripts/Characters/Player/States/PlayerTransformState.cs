@@ -37,8 +37,6 @@ namespace Characters.Player {
             }
             
             player.FormHandler.Apply(data);
-            
-            player.FormHandler.Apply(data);
 
             if (player.Movement.IsGrounded)
                 player.StateMachine.ChangeState(player.IdleState);
