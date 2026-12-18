@@ -11,14 +11,22 @@ namespace UI {
         [SerializeField] private Color readyColor = Color.yellow; // Somente se não tiver sprites
         [SerializeField] private FormHandler formHandler;
         [SerializeField] private Sprite transformedSprite;
+        [SerializeField] private Image background;
+        [SerializeField] private Sprite transformedBackgroundSprite;
+        [SerializeField] private Animator barAnimator;
+
+        private static readonly int TransformedHash = Animator.StringToHash("Transformed");
 
         private float targetFill;
         private Sprite normalSprite;
-        
+        private Sprite normalBackgroundSprite;
+
         private void Awake(){
             normalSprite = fill.sprite;
+            normalBackgroundSprite = background.sprite;
         }
-        
+
+
         private void OnEnable(){
             meter.Changed += OnMeterChanged;
             formHandler.FormChanged += OnFormChanged;
@@ -35,12 +43,18 @@ namespace UI {
             targetFill = normalized;
             fill.color = meter.CanUseUltimate ? readyColor : normalColor;
         }
-        
+
         private void OnFormChanged(TransformationUltimate form){
-            bool transformed = form != null && transformedSprite != null;
-            fill.sprite = transformed ? transformedSprite : normalSprite;
+            bool transformed = form != null;
+
+            fill.sprite = transformed && transformedSprite != null ? transformedSprite : normalSprite;
+            background.sprite = transformed && transformedBackgroundSprite != null
+                ? transformedBackgroundSprite
+                : normalBackgroundSprite;
+            if (barAnimator != null)
+                barAnimator.SetBool(TransformedHash, form != null);
         }
-        
+
         private void Update(){
             fill.fillAmount = Mathf.MoveTowards(fill.fillAmount, targetFill, fillSpeed * Time.deltaTime);
         }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 0
   <HitstunDuration>k__BackingField: 1
-  <Knockback>k__BackingField: {x: 10, y: 5}
+  <Knockback>k__BackingField: {x: 10, y: 10}
   <KnockbackPower>k__BackingField: 5
   <Animation>k__BackingField: {fileID: 0}
   <IsGrab>k__BackingField: 0

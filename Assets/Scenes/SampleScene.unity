@@ -1992,6 +1992,44 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -75}
+--- !u!1 &1417480898 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1984921737471278129, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+  m_PrefabInstance: {fileID: 3723678457436170732}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1417480900 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6182903131378528379, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+  m_PrefabInstance: {fileID: 3723678457436170732}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417480898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!95 &1417480902
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417480898}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1547098367
 GameObject:
   m_ObjectHideFlags: 0
@@ -2488,18 +2526,33 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 260721001}
     - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+      propertyPath: background
+      value: 
+      objectReference: {fileID: 1417480900}
+    - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+      propertyPath: barAnimator
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
       propertyPath: formHandler
       value: 
       objectReference: {fileID: 2249891961414670996}
     - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
       propertyPath: transformedSprite
       value: 
-      objectReference: {fileID: 161359664, guid: 436accb081849774288078d084467b21, type: 3}
+      objectReference: {fileID: -1456767343, guid: 436accb081849774288078d084467b21, type: 3}
+    - target: {fileID: 8279885104745559437, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+      propertyPath: transformedBackgroundSprite
+      value: 
+      objectReference: {fileID: 1403179283, guid: 436accb081849774288078d084467b21, type: 3}
     m_RemovedComponents:
     - {fileID: 1707207738627022900, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1984921737471278129, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417480902}
   m_SourcePrefab: {fileID: 100100000, guid: 6567602f62f8a4f498cdc20639a17d85, type: 3}
 --- !u!1001 &7770792010190800178
 PrefabInstance:
