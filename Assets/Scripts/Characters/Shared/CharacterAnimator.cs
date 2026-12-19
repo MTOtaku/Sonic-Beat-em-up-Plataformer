@@ -70,6 +70,9 @@ namespace Characters.Shared {
         }
 
         private void StartClip(AnimationClip clip){
+            // O problema de fazer assim por codigo pra deixar mais facil de montar  é que o WriteDefaults não se ativa pois está sendo via playables e não animator
+            // logo a solução é so ativar manualmente o Write Defaults
+            animator.WriteDefaultValues();
             if (current.IsValid())
                 current.Destroy();
 
