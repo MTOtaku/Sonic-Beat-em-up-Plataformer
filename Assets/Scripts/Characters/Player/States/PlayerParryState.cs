@@ -29,7 +29,7 @@ namespace Characters.Player {
 
             if (isCountering) {
                 if (timer >= counter.Duration) {
-                    player.ReturnToNeutral();
+                    ReturnToNeutral();
                 }
                 return;
             }
@@ -42,7 +42,7 @@ namespace Characters.Player {
             }
 
             if (timer >= CounterWindow) {
-                player.ReturnToNeutral();
+                ReturnToNeutral();
             }
         }
 
@@ -58,6 +58,15 @@ namespace Characters.Player {
 
             player.Hitbox.Prepare(counter);
             player.CharacterAnimator.Play(counter.Animation);
+        }
+        
+        private void ReturnToNeutral(){
+            if (player.Reader.BlockHeld) {
+                player.StateMachine.ChangeState(player.BlockState);
+                return;
+            }
+
+            player.ReturnToNeutral();
         }
     }
 }

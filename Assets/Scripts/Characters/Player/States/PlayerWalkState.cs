@@ -14,6 +14,11 @@ namespace Characters.Player {
         }
 
         public void Tick(){
+            if (!player.Movement.IsGrounded) {
+                player.StateMachine.ChangeState(player.AirState);
+                return;
+            }
+            
             if (player.TryStartGroundAction()) {
                 return;
             }

@@ -25,7 +25,6 @@ namespace Characters.Player {
 
         public void Tick(){
             if (!isFollowUp) {
-
                 if (player.Movement.HasLanded) {
                     ComboAction followUp = currentAction.LandingFollowUp;
 
@@ -46,7 +45,7 @@ namespace Characters.Player {
             }
 
             timer += Time.deltaTime;
-            
+
             float limit = currentAction.LastsUntilLanding ? currentAction.LandingTimeout : currentAction.Duration;
 
             if (timer < limit) {
@@ -67,7 +66,7 @@ namespace Characters.Player {
         }
 
         public void Exit(){
-           player.EndAttack();
+            player.EndAttack();
         }
 
         private void StartHit(int hitIndex, Vector2 input){
@@ -81,7 +80,7 @@ namespace Characters.Player {
         private void StartAction(ComboAction action){
             currentAction = action;
             timer = 0f;
-            
+
             player.ApplySelfImpulse(action.SelfImpulse);
             player.Movement.SetGravityScale(action.GravityScale);
 
