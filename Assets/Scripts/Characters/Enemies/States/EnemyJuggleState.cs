@@ -3,22 +3,14 @@ using Core.FSM;
 using UnityEngine;
 
 namespace Characters.Enemies {
-    public class EnemyJuggleState : IState {
-        private readonly EnemyController enemy;
-        private HitData currentHit;
+    public class EnemyJuggleState : EnemyHitReactionState {
         private bool isFalling;
         private float timer;
         private bool isSuspended;
+
+        public EnemyJuggleState(EnemyController enemy) : base(enemy){ }
         
-        public EnemyJuggleState(EnemyController enemy){
-            this.enemy = enemy;
-        }
-
-        public void SetHit(HitData hit){
-            currentHit = hit;
-        }
-
-        public void Enter(){
+        public override void Enter(){
             enemy.Movement.Stop();
             enemy.Movement.StopFalling();
             enemy.Movement.ApplyImpulse(currentHit.Knockback);
@@ -34,14 +26,12 @@ namespace Characters.Enemies {
                 enemy.CharacterAnimator.Play(enemy.Animations.HurtAirRise);
         }
 
-        public void Tick(){
-            bool landed = enemy.Movement.IsGrounded && enemy.Movement.VerticalVelocity <= 0f;
-
-            if (landed) {
+        public override void Tick(){
+            if (enemy.Movement.HasLanded) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
                 return;
             }
-            
+
             timer += Time.deltaTime;
 
             if (isSuspended && timer >= currentHit.Hitstun) {
@@ -57,7 +47,7 @@ namespace Characters.Enemies {
             }
         }
 
-        public void Exit(){
+        public override void Exit(){
             enemy.Movement.SetGravityScale(1f);
         }
     }

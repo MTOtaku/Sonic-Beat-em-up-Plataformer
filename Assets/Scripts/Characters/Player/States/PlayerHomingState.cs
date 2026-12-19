@@ -20,9 +20,7 @@ namespace Characters.Player {
             timer = 0f;
             isBouncing = false;
 
-            player.Movement.Stop();
-            player.Movement.StopVertical();
-            player.Movement.SetGravityScale(0f);
+            player.Movement.Freeze();
             // Como o homing attack é um golpe do inicio ao fim, não precisa ativar a hitbox na animação
             player.Hitbox.Prepare(data.HitAction);
             player.Hitbox.Activate();
@@ -62,9 +60,7 @@ namespace Characters.Player {
         }
 
         public void Exit(){
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
-            player.Movement.SetGravityScale(1f);
+            player.EndAttack();
         }
 
         private Vector3 GetDirection(){

@@ -16,10 +16,7 @@ namespace Characters.Player {
         public void Enter(){
             timer = 0f;
 
-            player.Movement.Stop();
-            player.Movement.ClearImpulse();
-            player.Movement.StopVertical();
-            player.Movement.SetGravityScale(0f);
+            player.Movement.Freeze();
             player.Hurtbox.SetInvulnerable(true);
 
             player.CharacterAnimator.Play(data.TransformAnimation);
@@ -37,11 +34,7 @@ namespace Characters.Player {
             }
             
             player.FormHandler.Apply(data);
-
-            if (player.Movement.IsGrounded)
-                player.StateMachine.ChangeState(player.IdleState);
-            else
-                player.StateMachine.ChangeState(player.AirState);
+            player.ReturnToNeutral();
         }
 
         public void Exit(){

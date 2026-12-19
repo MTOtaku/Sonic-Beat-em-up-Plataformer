@@ -2,20 +2,13 @@
 using Core.FSM;
 
 namespace Characters.Enemies {
-    public class EnemyGrabbedState : IState {
-        private readonly EnemyController enemy;
-        private HitData currentHit;
+    public class EnemyGrabbedState : EnemyHitReactionState {
         private GrabPoint grabPoint;
 
-        public EnemyGrabbedState(EnemyController enemy){
-            this.enemy = enemy;
-        }
+        public EnemyGrabbedState(EnemyController enemy) : base(enemy){ }
+        
 
-        public void SetHit(HitData hit){
-            currentHit = hit;
-        }
-
-        public void Enter(){
+        public override void Enter(){
             // Me pergunto se vale apena deixar impossivel tomar outro golpe durante o grab, talvez eu queira deixar 
             // Para quando tiver 2 jogadores ou mais, um player poder agarrar o inimigo e o outro poder ajudar atacando o mesmo
             enemy.Hurtbox.SetInvulnerable(true);
@@ -24,9 +17,9 @@ namespace Characters.Enemies {
             enemy.CharacterAnimator.Play(enemy.Animations.Grabbed);
         }
 
-        public void Tick(){ }
+        public override void Tick(){ }
 
-        public void Exit(){
+        public override void Exit(){
             // se eu mudar de ideia so manter, se não eu tiro
             enemy.Hurtbox.SetInvulnerable(false);
             DetachFromGrabPoint();

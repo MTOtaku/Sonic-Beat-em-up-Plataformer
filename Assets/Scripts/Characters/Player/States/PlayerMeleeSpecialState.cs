@@ -29,19 +29,11 @@ namespace Characters.Player {
             if (timer < currentAction.Duration) {
                 return;
             }
-
-            if (!player.Movement.IsGrounded) {
-                player.StateMachine.ChangeState(player.AirState);
-                return;
-            }
-
-            player.StateMachine.ChangeState(player.Reader.MoveInput != Vector2.zero ? player.WalkState : player.IdleState);
+            player.ReturnToNeutral();
         }
 
         public void Exit(){
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
-            player.Movement.SetGravityScale(1f);
+            player.EndAttack();
         }
     }
 }

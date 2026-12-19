@@ -29,7 +29,7 @@ namespace Characters.Player {
 
             if (isCountering) {
                 if (timer >= counter.Duration) {
-                    ReturnToNeutral();
+                    player.ReturnToNeutral();
                 }
                 return;
             }
@@ -42,14 +42,13 @@ namespace Characters.Player {
             }
 
             if (timer >= CounterWindow) {
-                ReturnToNeutral();
+                player.ReturnToNeutral();
             }
         }
 
         public void Exit(){
             player.Guard.StopGuard();
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
+            player.EndAttack();
         }
 
         private void StartCounter(){
@@ -59,15 +58,6 @@ namespace Characters.Player {
 
             player.Hitbox.Prepare(counter);
             player.CharacterAnimator.Play(counter.Animation);
-        }
-
-        private void ReturnToNeutral(){
-            if (player.Reader.BlockHeld) {
-                player.StateMachine.ChangeState(player.BlockState);
-                return;
-            }
-
-            player.StateMachine.ChangeState(player.Reader.MoveInput != Vector2.zero ? player.WalkState : player.IdleState);
         }
     }
 }

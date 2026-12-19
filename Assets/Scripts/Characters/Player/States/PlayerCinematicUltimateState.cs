@@ -19,9 +19,7 @@ namespace Characters.Player {
             timer = 0f;
             isCinematic = false;
 
-            player.Movement.Stop();
-            player.Movement.StopVertical();
-            player.Movement.SetGravityScale(0f);
+            player.Movement.Freeze();
             player.AnimationEvents.DashRequested += OnDash;
 
             if (!data.StartupAction.ImpulseOnDashEvent)
@@ -44,30 +42,28 @@ namespace Characters.Player {
                 }
 
                 if (timer >= data.StartupAction.Duration)
-                    ReturnToNeutral();
+                    player.ReturnToNeutral();
 
                 return;
             }
 
             if (timer >= sequence.MaxDuration)
-                ReturnToNeutral();
+                player.ReturnToNeutral();
         }
 
         public void Exit(){
             player.AnimationEvents.DashRequested -= OnDash;
 
             if (sequence != null) {
-                sequence.Finished -= ReturnToNeutral;
+                sequence.Finished -= player.ReturnToNeutral;
                 sequence.GrabPoint.Drop();
                 Object.Destroy(sequence.gameObject);
                 sequence = null;
             }
 
             player.Visual.SetVisible(true);
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
             player.Hurtbox.SetInvulnerable(false);
-            player.Movement.SetGravityScale(1f);
+            player.EndAttack();
         }
 
         private void OnDash(){
@@ -88,18 +84,11 @@ namespace Characters.Player {
             sequence = Object.Instantiate(data.CinematicPrefab,
                 player.transform.position,
                 player.Visual.Rotation);
-            sequence.Finished += ReturnToNeutral;
+            sequence.Finished += player.ReturnToNeutral;
 
             player.GrabPoint.HandOff(sequence.GrabPoint);
             player.Visual.SetVisible(false);
             player.CharacterAnimator.Play(player.Animations.Idle); // tira o player da UltimateHitStart, pra os eventos dela não religarem a hitbox durante a cinemática
-        }
-
-        private void ReturnToNeutral(){
-            if (player.Movement.IsGrounded)
-                player.StateMachine.ChangeState(player.IdleState);
-            else
-                player.StateMachine.ChangeState(player.AirState);
         }
     }
 }

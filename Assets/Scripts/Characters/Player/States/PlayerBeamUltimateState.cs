@@ -21,9 +21,7 @@ namespace Characters.Player {
             phase = Phase.Startup;
             timer = 0f;
 
-            player.Movement.Stop();
-            player.Movement.StopVertical();
-            player.Movement.SetGravityScale(0f);
+            player.Movement.Freeze();
             player.Hurtbox.SetInvulnerable(true);
 
             player.CharacterAnimator.Play(data.StartupAnimation);
@@ -43,7 +41,7 @@ namespace Characters.Player {
 
                 case Phase.Recovery:
                     if (data.RecoveryAnimation == null || timer >= data.RecoveryAnimation.length)
-                        ReturnToNeutral();
+                        player.ReturnToNeutral();
                     break;
             }
         }
@@ -83,13 +81,6 @@ namespace Characters.Player {
 
             if (data.RecoveryAnimation != null)
                 player.CharacterAnimator.Play(data.RecoveryAnimation);
-        }
-
-        private void ReturnToNeutral(){
-            if (player.Movement.IsGrounded)
-                player.StateMachine.ChangeState(player.IdleState);
-            else
-                player.StateMachine.ChangeState(player.AirState);
         }
     }
 }

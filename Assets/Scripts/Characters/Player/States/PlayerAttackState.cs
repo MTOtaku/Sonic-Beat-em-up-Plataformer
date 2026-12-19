@@ -48,8 +48,7 @@ namespace Characters.Player {
         }
 
         public void Exit(){
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
+            player.EndAttack();
         }
 
         private void StartHit(int hitIndex, Vector2 input){
