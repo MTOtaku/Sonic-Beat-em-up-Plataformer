@@ -11,7 +11,7 @@ namespace Characters.Player {
 
         public void Enter(){
             isFalling = player.Movement.VerticalVelocity <= 0;
-            player.CharacterAnimator.Play(isFalling ? "Fall" : "Jump");
+            player.CharacterAnimator.Play(isFalling ? player.Animations.Fall : player.Animations.Jump);
         }
 
         public void Tick(){
@@ -63,7 +63,7 @@ namespace Characters.Player {
 
             if (fallingNow && !isFalling) {
                 isFalling = true;
-                player.CharacterAnimator.Play("Fall");
+                player.CharacterAnimator.Play(player.Animations.Fall);
             }
         }
         

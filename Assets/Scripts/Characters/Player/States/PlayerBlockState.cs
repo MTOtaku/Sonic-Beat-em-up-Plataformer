@@ -16,7 +16,7 @@ namespace Characters.Player {
             player.Guard.StartGuard();
 
             isOnGround = player.Movement.IsGrounded;
-            player.CharacterAnimator.Play(isOnGround ? "GroundBlockHold" : "AirBlockHold");
+            player.CharacterAnimator.Play(isOnGround ? player.Animations.GroundBlockHold : player.Animations.AirBlockHold);
         }
 
         public void Tick(){
@@ -27,7 +27,7 @@ namespace Characters.Player {
 
             if (player.Movement.IsGrounded && !isOnGround) {
                 isOnGround = true;
-                player.CharacterAnimator.Play("GroundBlockHold");
+                player.CharacterAnimator.Play(player.Animations.GroundBlockHold);
             }
         }
 
@@ -40,7 +40,7 @@ namespace Characters.Player {
             push.y = 0f;
 
             player.Movement.ApplyImpulse(push * player.Guard.BlockPushMultiplier);
-            player.CharacterAnimator.Play(isOnGround ? "GroundBlockHit" : "AirBlockHit");
+            player.CharacterAnimator.Play(isOnGround ? player.Animations.GroundBlockHit : player.Animations.AirBlockHit);
         }
     }
 }

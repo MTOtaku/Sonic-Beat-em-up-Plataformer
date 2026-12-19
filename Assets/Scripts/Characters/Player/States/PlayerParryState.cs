@@ -18,7 +18,7 @@ namespace Characters.Player {
         public void Enter(){
             player.Movement.Stop();
             player.Guard.StartGuard();
-            player.CharacterAnimator.Play("Parry");
+            player.CharacterAnimator.Play(player.Animations.Parry);
 
             timer = 0f;
             isCountering = false;

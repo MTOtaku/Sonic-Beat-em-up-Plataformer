@@ -17,7 +17,7 @@ namespace Characters.Enemies {
         public void Enter(){
             enemy.Movement.Stop();
             enemy.Movement.ApplyImpulse(currentHit.Knockback);
-            enemy.CharacterAnimator.Play("Hurt_HighKnockback");
+            enemy.CharacterAnimator.Play(enemy.Animations.HurtHighKnockback);
         }
 
         public void Tick(){

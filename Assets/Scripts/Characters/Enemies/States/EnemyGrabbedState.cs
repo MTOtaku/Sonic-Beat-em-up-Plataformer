@@ -18,7 +18,7 @@ namespace Characters.Enemies {
         public void Enter(){
             enemy.Movement.Stop();
             AttachTo(currentHit.GrabPoint);
-            enemy.CharacterAnimator.Play("Hurt"); // temporário: animação de agarrado
+            enemy.CharacterAnimator.Play(enemy.Animations.Grabbed);
         }
 
         public void Tick(){ }

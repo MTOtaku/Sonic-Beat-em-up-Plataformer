@@ -21,7 +21,7 @@ namespace Characters.Enemies {
             enemy.Movement.Stop();
             enemy.Movement.ApplyImpulse(currentHit.Knockback);
             timer = 0f;
-            enemy.CharacterAnimator.Play("Hurt");
+            enemy.CharacterAnimator.Play(enemy.Animations.Hurt);
         }
 
         public void Tick(){

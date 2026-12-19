@@ -3,11 +3,6 @@ using UnityEngine;
 
 namespace Characters.Enemies {
     public class EnemyStunnedState : IState {
-
-        // temporários: trocar pelos nomes das animações quando existirem
-        private const string AirStunAnimation = "Hurt";
-        private const string GroundStunAnimation = "Hurt";
-
         private readonly EnemyController enemy;
         private float timer;
         private bool isOnGround;
@@ -22,12 +17,13 @@ namespace Characters.Enemies {
             timer = 0f;
 
             isOnGround = enemy.Movement.IsGrounded;
-            enemy.CharacterAnimator.Play(isOnGround ? GroundStunAnimation : AirStunAnimation);
+            enemy.CharacterAnimator.Play(isOnGround ? enemy.Animations.StunGround : enemy.Animations.StunAir);
         }
-        
+
         public void SetDuration(float stunDuration){
             duration = stunDuration;
         }
+
         public void Tick(){
             timer += Time.deltaTime;
 
@@ -38,10 +34,11 @@ namespace Characters.Enemies {
 
             if (enemy.Movement.IsGrounded && !isOnGround) {
                 isOnGround = true;
-                enemy.CharacterAnimator.Play(GroundStunAnimation);
+                enemy.CharacterAnimator.Play(enemy.Animations.StunGround);
             }
         }
 
-        public void Exit(){ }
+        public void Exit(){
+        }
     }
 }
