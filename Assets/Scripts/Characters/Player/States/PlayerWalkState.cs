@@ -18,32 +18,8 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-
-            if (player.TryStartRevert()) {
-                return;
-            }
-
-            if (player.Reader.BlockPressed) {
-                player.StateMachine.ChangeState(player.BlockState);
-                return;
-            }
-
-            if (player.TryStartUltimate()) {
-                return;
-            }
-
-            if (player.Reader.SpecialPressed && player.TryStartSpecial()) {
-                return;
-            }
-
-            if (player.Reader.AttackPressed) {
-                player.StateMachine.ChangeState(player.AttackState);
-                return;
-            }
-
-            if (player.Reader.JumpPressed) {
-                player.Movement.Jump();
-                player.StateMachine.ChangeState(player.AirState);
+            
+            if (player.TryStartGroundAction()) {
                 return;
             }
 

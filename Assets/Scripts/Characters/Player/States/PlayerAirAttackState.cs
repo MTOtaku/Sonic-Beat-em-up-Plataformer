@@ -25,9 +25,7 @@ namespace Characters.Player {
 
         public void Tick(){
             if (!isFollowUp) {
-                bool landed = player.Movement.IsGrounded && player.Movement.VerticalVelocity <= 0f;
-
-                if (landed) {
+                if (player.Movement.HasLanded) {
                     ComboAction followUp = currentAction.LandingFollowUp;
 
                     if (followUp != null && player.Hitbox.HasHit) {
@@ -36,7 +34,7 @@ namespace Characters.Player {
                         return;
                     }
 
-                    ReturnToGround();
+                    player.ReturnToNeutral();
                     return;
                 }
             }
@@ -47,7 +45,7 @@ namespace Characters.Player {
             }
 
             timer += Time.deltaTime;
-            
+
             float limit = currentAction.LastsUntilLanding ? currentAction.LandingTimeout : currentAction.Duration;
 
             if (timer < limit) {
@@ -55,7 +53,7 @@ namespace Characters.Player {
             }
 
             if (isFollowUp) {
-                ReturnToGround();
+                player.ReturnToNeutral();
                 return;
             }
 
@@ -68,9 +66,7 @@ namespace Characters.Player {
         }
 
         public void Exit(){
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
-            player.Movement.SetGravityScale(1f);
+            player.EndAttack();
         }
 
         private void StartHit(int hitIndex, Vector2 input){
@@ -84,21 +80,12 @@ namespace Characters.Player {
         private void StartAction(ComboAction action){
             currentAction = action;
             timer = 0f;
-            
+
             player.ApplySelfImpulse(action.SelfImpulse);
             player.Movement.SetGravityScale(action.GravityScale);
 
             player.Hitbox.Prepare(action);
             player.CharacterAnimator.Play(action.Animation);
-        }
-
-        private void ReturnToGround(){
-            if (player.Reader.MoveInput != Vector2.zero) {
-                player.StateMachine.ChangeState(player.WalkState);
-            }
-            else {
-                player.StateMachine.ChangeState(player.IdleState);
-            }
         }
     }
 }

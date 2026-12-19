@@ -2,25 +2,16 @@
 using Core.FSM;
 
 namespace Characters.Enemies {
-    public class EnemyThrownState : IState {
-        private readonly EnemyController enemy;
-        private HitData currentHit;
+    public class EnemyThrownState : EnemyHitReactionState {
+        public EnemyThrownState(EnemyController enemy) : base(enemy){ }
 
-        public EnemyThrownState(EnemyController enemy){
-            this.enemy = enemy;
-        }
-
-        public void SetHit(HitData hit){
-            currentHit = hit;
-        }
-
-        public void Enter(){
+        public override void Enter(){
             enemy.Movement.Stop();
             enemy.Movement.ApplyImpulse(currentHit.Knockback);
             enemy.CharacterAnimator.Play(enemy.Animations.HurtHighKnockback);
         }
 
-        public void Tick(){
+        public override void Tick(){
             bool landed = enemy.Movement.IsGrounded
                           && enemy.Movement.VerticalVelocity <= 0f
                           && !enemy.Movement.HasKnockback;
@@ -29,11 +20,13 @@ namespace Characters.Enemies {
                 enemy.StateMachine.ChangeState(enemy.StunnedState);
                 return;
             }
+
             if (landed) {
                 enemy.StateMachine.ChangeState(enemy.IdleState);
             }
         }
 
-        public void Exit(){ }
+        public override void Exit(){
+        }
     }
 }

@@ -111,6 +111,15 @@ namespace Characters.Player {
             airSpecialsUsed.Clear();
         }
 
+        public void ReturnToNeutral(){
+            if (!Movement.IsGrounded) {
+                StateMachine.ChangeState(AirState);
+                return;
+            }
+
+            StateMachine.ChangeState(Reader.MoveInput != Vector2.zero ? WalkState : IdleState);
+        }
+
         public bool TryStartSpecial(){
             bool airborne = !Movement.IsGrounded;
             SpecialSet set = airborne ? MoveSet.AirSpecials : MoveSet.GroundSpecials;
@@ -171,6 +180,38 @@ namespace Characters.Player {
 
             StateMachine.ChangeState(new PlayerRevertState(this, FormHandler.ActiveForm));
             return true;
+        }
+
+        public bool TryStartGroundAction(){
+            if (TryStartRevert()) {
+                return true;
+            }
+
+            if (Reader.BlockPressed) {
+                StateMachine.ChangeState(BlockState);
+                return true;
+            }
+
+            if (TryStartUltimate()) {
+                return true;
+            }
+
+            if (Reader.SpecialPressed && TryStartSpecial()) {
+                return true;
+            }
+
+            if (Reader.AttackPressed) {
+                StateMachine.ChangeState(AttackState);
+                return true;
+            }
+
+            if (Reader.JumpPressed) {
+                Movement.Jump();
+                StateMachine.ChangeState(AirState);
+                return true;
+            }
+
+            return false;
         }
 
         private void Start(){
@@ -243,6 +284,12 @@ namespace Characters.Player {
 
         private void OnHitLanded(ComboAction action){
             UltimateMeter.Add(action.MeterGain);
+        }
+
+        public void EndAttack(){
+            Hitbox.Deactivate();
+            GrabPoint.Drop();
+            Movement.SetGravityScale(1f);
         }
 
         private void OnDied(){

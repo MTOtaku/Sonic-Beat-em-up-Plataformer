@@ -53,8 +53,7 @@ namespace Characters.Player {
         }
 
         public void Exit(){
-            player.Hitbox.Deactivate();
-            player.GrabPoint.Drop();
+            player.EndAttack();
         }
 
         private void TickCharge(){

@@ -19,6 +19,7 @@ namespace Characters.Shared {
         public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
         public bool HitWall => (collisionFlags & CollisionFlags.Sides) != 0;
         public bool IsAttached => attachedTo != null;
+        public bool HasLanded => IsGrounded && verticalVelocity <= 0f;
 
         private CharacterController controller;
         private Vector2 moveInput;
@@ -84,6 +85,13 @@ namespace Characters.Shared {
 
         public void Stop(){
             moveInput = Vector2.zero;
+        }
+
+        public void Freeze(){
+            Stop();
+            ClearImpulse();
+            StopVertical();
+            SetGravityScale(0f);
         }
 
         public void ApplyImpulse(Vector3 force){

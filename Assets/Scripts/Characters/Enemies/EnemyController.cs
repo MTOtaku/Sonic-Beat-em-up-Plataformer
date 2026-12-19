@@ -119,10 +119,14 @@ namespace Characters.Enemies {
             StateMachine.ChangeState(StunnedState);
         }
 
+        private void React(EnemyHitReactionState state, HitData hit){
+            state.SetHit(hit);
+            StateMachine.ChangeState(state);
+        }
+
         private void OnHit(HitData hit){
             if (hit.GrabPoint != null) {
-                GrabbedState.SetHit(hit);
-                StateMachine.ChangeState(GrabbedState);
+                React(GrabbedState, hit);
                 return;
             }
 
@@ -135,20 +139,17 @@ namespace Characters.Enemies {
                     bool launched = hit.IsLauncher && hit.Knockback.y > 0f;
 
                     if (alreadyAirborne || launched) {
-                        JuggleState.SetHit(hit);
-                        StateMachine.ChangeState(JuggleState);
+                        React(JuggleState, hit);
                     }
                     else {
                         hit.Knockback.y = 0f;
-                        HurtState.SetHit(hit);
-                        StateMachine.ChangeState(HurtState);
+                        React(HurtState, hit);
                     }
 
                     break;
 
                 case HitReaction.Thrown:
-                    ThrownState.SetHit(hit);
-                    StateMachine.ChangeState(ThrownState);
+                    React(ThrownState, hit);
                     break;
             }
         }
