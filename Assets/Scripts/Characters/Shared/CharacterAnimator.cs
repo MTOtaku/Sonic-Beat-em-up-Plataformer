@@ -1,35 +1,84 @@
 ﻿using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 
 namespace Characters.Shared {
     public class CharacterAnimator : MonoBehaviour {
 
         [SerializeField] private Animator animator;
-        
-        private RuntimeAnimatorController defaultController;
-        private string currentAnimation;
-        
-        private void Awake(){
-            defaultController = animator.runtimeAnimatorController;
-        }
-        
-        public void Play(string animationName){
-            int hash = Animator.StringToHash(animationName);
+        [SerializeField] private CharacterAnimations defaultAnimations;
 
-            if (!animator.HasState(0, hash)) {
-                Debug.LogWarning($"{name} não tem o estado '{animationName}' no Animator", this);
+        public CharacterAnimations Animations { get; private set; }
+
+        private PlayableGraph graph;
+        private AnimationPlayableOutput output;
+        private AnimationClipPlayable current;
+        private AnimationClip currentClip;
+        private AnimationClip nextClip;
+
+        private void Awake(){
+            Animations = defaultAnimations;
+
+            // O controller fica no prefab só pra editar os clipes na janela Animation.
+            // No jogo, quem toca as animações é o grafo abaixo.
+            animator.runtimeAnimatorController = null;
+
+            graph = PlayableGraph.Create($"{name} Animation");
+            graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
+            output = AnimationPlayableOutput.Create(graph, "Animation", animator);
+            graph.Play();
+        }
+
+        private void OnDestroy(){
+            if (graph.IsValid())
+                graph.Destroy();
+        }
+
+        private void Update(){
+            if (nextClip == null || !current.IsValid()) {
                 return;
             }
 
-            currentAnimation = animationName;
-            animator.Play(hash, 0, 0f);
-        }
-        
-        public void SetController(RuntimeAnimatorController controller){
-            float time = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
-            animator.runtimeAnimatorController = controller != null ? controller : defaultController;
+            if (current.GetTime() < currentClip.length) {
+                return;
+            }
 
-            if (currentAnimation != null && animator.HasState(0, Animator.StringToHash(currentAnimation)))
-                animator.Play(currentAnimation, 0, time);
+            AnimationClip clip = nextClip;
+            nextClip = null;
+            StartClip(clip);
+        }
+
+        public void Play(AnimationClip clip, AnimationClip then = null){
+            if (clip == null) {
+                Debug.LogWarning($"{name} tentou tocar uma animação vazia", this);
+                return;
+            }
+
+            nextClip = then;
+            StartClip(clip);
+        }
+
+        public void Play(string extraName){
+            if (Animations.TryGetExtra(extraName, out AnimationClip clip))
+                Play(clip);
+            else
+                Debug.LogWarning($"{name} não tem a animação extra '{extraName}' na ficha", this);
+        }
+
+        public void SetAnimations(CharacterAnimations animations){
+            Animations = animations != null ? animations : defaultAnimations;
+        }
+
+        private void StartClip(AnimationClip clip){
+            // O problema de fazer assim por codigo pra deixar mais facil de montar  é que o WriteDefaults não se ativa pois está sendo via playables e não animator
+            // logo a solução é so ativar manualmente o Write Defaults
+            animator.WriteDefaultValues();
+            if (current.IsValid())
+                current.Destroy();
+
+            current = AnimationClipPlayable.Create(graph, clip);
+            output.SetSourcePlayable(current);
+            currentClip = clip;
         }
     }
 }

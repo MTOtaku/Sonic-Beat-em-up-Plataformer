@@ -22,7 +22,7 @@ namespace Characters.Player {
             player.Movement.SetGravityScale(0f);
             player.Hurtbox.SetInvulnerable(true);
 
-            player.CharacterAnimator.Play(data.TransformAnimation.name);
+            player.CharacterAnimator.Play(data.TransformAnimation);
         }
 
         public void Tick(){

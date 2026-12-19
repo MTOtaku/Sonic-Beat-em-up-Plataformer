@@ -16,14 +16,19 @@ namespace Characters.Enemies {
         }
 
         public void Enter(){
+            // Me pergunto se vale apena deixar impossivel tomar outro golpe durante o grab, talvez eu queira deixar 
+            // Para quando tiver 2 jogadores ou mais, um player poder agarrar o inimigo e o outro poder ajudar atacando o mesmo
+            enemy.Hurtbox.SetInvulnerable(true);
             enemy.Movement.Stop();
             AttachTo(currentHit.GrabPoint);
-            enemy.CharacterAnimator.Play("Hurt"); // temporário: animação de agarrado
+            enemy.CharacterAnimator.Play(enemy.Animations.Grabbed);
         }
 
         public void Tick(){ }
 
         public void Exit(){
+            // se eu mudar de ideia so manter, se não eu tiro
+            enemy.Hurtbox.SetInvulnerable(false);
             DetachFromGrabPoint();
             enemy.Movement.Detach();
         }

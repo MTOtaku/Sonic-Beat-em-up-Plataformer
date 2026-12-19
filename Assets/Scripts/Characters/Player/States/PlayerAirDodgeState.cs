@@ -24,7 +24,7 @@ namespace Characters.Player {
             player.Movement.SetGravityScale(0f);
             player.Movement.ApplyImpulse(direction * player.MoveSet.AirDodgeForce);
 
-            player.CharacterAnimator.Play("AirDodge");
+            player.CharacterAnimator.Play(player.Animations.AirDodge);
             timer = 0f;
         }
 

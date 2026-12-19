@@ -26,7 +26,7 @@ namespace Characters.Player {
             // Como o homing attack é um golpe do inicio ao fim, não precisa ativar a hitbox na animação
             player.Hitbox.Prepare(data.HitAction);
             player.Hitbox.Activate();
-            player.CharacterAnimator.Play(data.HitAction.Animation.name);
+            player.CharacterAnimator.Play(data.HitAction.Animation);
         }
 
         public void Tick(){
@@ -88,7 +88,7 @@ namespace Characters.Player {
             player.ApplySelfImpulse(data.BounceImpulse);
 
             if (data.BounceAnimation != null)
-                player.CharacterAnimator.Play(data.BounceAnimation.name);
+                player.CharacterAnimator.Play(data.BounceAnimation);
         }
     }
 }

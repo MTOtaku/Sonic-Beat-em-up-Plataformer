@@ -16,7 +16,7 @@ namespace Characters.Player {
             player.Movement.WallJump(player.Movement.WallNormal);
             player.Movement.Stop();
             player.Visual.FaceDirection(player.Movement.WallNormal.x);
-            player.CharacterAnimator.Play("WallJump");
+            player.CharacterAnimator.Play(player.Animations.WallJump);
             timer = 0f;
             player.RestoreAirActions();
         }

@@ -56,6 +56,8 @@ namespace Characters.Enemies {
         public MoveSet MoveSet => moveSet;
         public bool CanAttack => Time.time >= nextAttackTime;
 
+        public CharacterAnimations Animations => CharacterAnimator.Animations;
+
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
             Visual = GetComponent<CharacterVisual>();

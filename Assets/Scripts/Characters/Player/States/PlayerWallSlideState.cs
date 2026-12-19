@@ -12,7 +12,7 @@ namespace Characters.Player {
         public void Enter(){
             player.Movement.SetWallSliding(true);
             player.Visual.FaceDirection(-player.Movement.WallNormal.x);
-            player.CharacterAnimator.Play("WallSlide");
+            player.CharacterAnimator.Play(player.Animations.WallSlide);
         }
 
         public void Tick(){

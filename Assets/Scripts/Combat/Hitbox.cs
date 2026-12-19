@@ -36,6 +36,10 @@ namespace Combat {
         }
 
         public void Activate(){
+            // Evita um bug de agarrar 2 inimigos durante um ataque de grab que tenha continuação (como air dive grab e ground drag)
+            if (currentAction != null && currentAction.IsGrab && hitAnyone) {
+                return;
+            }
             alreadyHit.Clear();
             isActive = true;
         }

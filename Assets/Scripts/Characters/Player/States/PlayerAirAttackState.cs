@@ -89,7 +89,7 @@ namespace Characters.Player {
             player.Movement.SetGravityScale(action.GravityScale);
 
             player.Hitbox.Prepare(action);
-            player.CharacterAnimator.Play(action.Animation.name);
+            player.CharacterAnimator.Play(action.Animation);
         }
 
         private void ReturnToGround(){

@@ -31,7 +31,7 @@ namespace Characters.Player {
                 player.Hurtbox.SetInvulnerable(true);
 
             player.Hitbox.Prepare(data.StartupAction);
-            player.CharacterAnimator.Play(data.StartupAction.Animation.name);
+            player.CharacterAnimator.Play(data.StartupAction.Animation);
         }
 
         public void Tick(){
@@ -92,7 +92,7 @@ namespace Characters.Player {
 
             player.GrabPoint.HandOff(sequence.GrabPoint);
             player.Visual.SetVisible(false);
-            player.CharacterAnimator.Play("Idle"); // tira o player da UltimateHitStart, pra os eventos dela não religarem a hitbox durante a cinemática
+            player.CharacterAnimator.Play(player.Animations.Idle); // tira o player da UltimateHitStart, pra os eventos dela não religarem a hitbox durante a cinemática
         }
 
         private void ReturnToNeutral(){

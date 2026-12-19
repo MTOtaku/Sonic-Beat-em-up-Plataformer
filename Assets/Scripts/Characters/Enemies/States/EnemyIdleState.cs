@@ -10,7 +10,7 @@ namespace Characters.Enemies {
         }
         public void Enter(){
             enemy.Movement.Stop();
-            enemy.CharacterAnimator.Play("Idle");
+            enemy.CharacterAnimator.Play(enemy.Animations.Idle);
         }
 
         public void Tick(){

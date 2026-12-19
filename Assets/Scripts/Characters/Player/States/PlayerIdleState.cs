@@ -14,7 +14,7 @@ namespace Characters.Player {
             player.Movement.Stop();
 
             wasLocked = player.LockOn.IsLocked;
-            player.CharacterAnimator.Play(wasLocked ? "Idle_lockon" : "Idle");
+            player.CharacterAnimator.Play(wasLocked ? player.Animations.IdleLockOn : player.Animations.Idle);
         }
 
         public void Tick(){
@@ -60,7 +60,7 @@ namespace Characters.Player {
 
             if (isLocked != wasLocked) {
                 wasLocked = isLocked;
-                player.CharacterAnimator.Play(isLocked ? "Idle_lockon" : "Idle");
+                player.CharacterAnimator.Play(isLocked ? player.Animations.IdleLockOn : player.Animations.Idle);
             }
 
             player.UpdateFacing(Vector2.zero);

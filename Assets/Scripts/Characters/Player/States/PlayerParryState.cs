@@ -18,7 +18,7 @@ namespace Characters.Player {
         public void Enter(){
             player.Movement.Stop();
             player.Guard.StartGuard();
-            player.CharacterAnimator.Play("Parry");
+            player.CharacterAnimator.Play(player.Animations.Parry);
 
             timer = 0f;
             isCountering = false;
@@ -58,7 +58,7 @@ namespace Characters.Player {
             player.Guard.StopGuard();
 
             player.Hitbox.Prepare(counter);
-            player.CharacterAnimator.Play(counter.Animation.name);
+            player.CharacterAnimator.Play(counter.Animation);
         }
 
         private void ReturnToNeutral(){

@@ -10,7 +10,7 @@ namespace Characters.Player {
         }
 
         public void Enter(){
-            player.CharacterAnimator.Play("Walk");
+            player.CharacterAnimator.Play(player.Animations.Walk);
         }
 
         public void Tick(){

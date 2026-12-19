@@ -29,7 +29,7 @@ namespace Characters.Player {
             timer = 0f;
 
             player.Movement.Stop();
-            player.CharacterAnimator.Play(data.ChargeAnimation.name);
+            player.CharacterAnimator.Play(data.ChargeAnimation);
         }
 
         public void Tick(){
@@ -82,7 +82,7 @@ namespace Characters.Player {
 
             player.Hitbox.Prepare(data.DashAction, power);
             player.Hitbox.Activate();
-            player.CharacterAnimator.Play(data.DashAction.Animation.name);
+            player.CharacterAnimator.Play(data.DashAction.Animation);
         }
 
         private void TickDash(){
@@ -163,7 +163,7 @@ namespace Characters.Player {
             player.Hitbox.Deactivate();
 
             if (data.RecoveryAnimation != null)
-                player.CharacterAnimator.Play(data.RecoveryAnimation.name);
+                player.CharacterAnimator.Play(data.RecoveryAnimation);
         }
 
         private void TickRecovery(){
