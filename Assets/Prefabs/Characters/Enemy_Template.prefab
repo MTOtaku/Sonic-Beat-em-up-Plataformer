@@ -211,6 +211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterAnimator
   animator: {fileID: 4891427213676439605}
+  defaultAnimations: {fileID: 11400000, guid: f1cca5276aae8984e813f531ee32990c, type: 2}
 --- !u!114 &1829930659496218039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -474,3 +475,4 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 0
+  radialKnockback: 0

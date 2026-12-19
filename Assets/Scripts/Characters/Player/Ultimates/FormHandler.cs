@@ -34,7 +34,7 @@ namespace Characters.Player {
             if (form.OverrideToughness)
                 player.Toughness.SetOverride(form.FormArmor, form.FormThrowThreshold);
 
-            player.CharacterAnimator.SetController(form.FormAnimations);
+            player.CharacterAnimator.SetAnimations(form.FormAnimations);
             player.SetFormMoveSet(form.FormMoveSet);
             player.Movement.SetSpeedMultiplier(form.SpeedMultiplier);
             player.Movement.SetJumpMultiplier(form.JumpMultiplier);
@@ -56,7 +56,7 @@ namespace Characters.Player {
             
             ActiveForm = null;
 
-            player.CharacterAnimator.SetController(null);
+            player.CharacterAnimator.SetAnimations(null);
             player.SetFormMoveSet(null);
             player.Movement.SetSpeedMultiplier(1f);
             player.Movement.SetJumpMultiplier(1f);

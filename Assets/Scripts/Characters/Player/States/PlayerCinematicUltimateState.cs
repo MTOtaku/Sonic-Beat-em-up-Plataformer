@@ -31,7 +31,7 @@ namespace Characters.Player {
                 player.Hurtbox.SetInvulnerable(true);
 
             player.Hitbox.Prepare(data.StartupAction);
-            player.CharacterAnimator.Play(data.StartupAction.Animation.name);
+            player.CharacterAnimator.Play(data.StartupAction.Animation);
         }
 
         public void Tick(){

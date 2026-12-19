@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d37d4059115b4f0484f3e5329877c3b2, type: 3}
+  m_Name: MTOTaku_Transformed_Animations
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterAnimations
+  idle: {fileID: 7400000, guid: b399f30799e4d0a42b37ce25700ad2ff, type: 2}
+  idleLockOn: {fileID: 7400000, guid: 0286d4d306aeb0241ad09b65d71375f8, type: 2}
+  walk: {fileID: 7400000, guid: 764f7c7b1970734469cec2f1758b7e3f, type: 2}
+  jump: {fileID: 7400000, guid: 941fc47e6c050924da62f6f545fcff06, type: 2}
+  fall: {fileID: 7400000, guid: b1014b4633a2d864e86252408fbe3ae2, type: 2}
+  airDodge: {fileID: 7400000, guid: 7e6588c40d34ab145b30ae13f39f4803, type: 2}
+  wallSlide: {fileID: 7400000, guid: e43fd5b9d20dd694e99e177d74d1c240, type: 2}
+  wallJump: {fileID: 7400000, guid: a7be3b9e9c106d946a3c44a06199eabf, type: 2}
+  groundBlockHold: {fileID: 7400000, guid: 899f3f9b0de4c1b49bcdc9b20c8e733e, type: 2}
+  groundBlockHit: {fileID: 7400000, guid: b4e967ccdc2608f4fa876a6e7568868d, type: 2}
+  airBlockHold: {fileID: 0}
+  airBlockHit: {fileID: 0}
+  parry: {fileID: 7400000, guid: 08daa9b95d48ee5419416136bfb2c409, type: 2}
+  hurt: {fileID: 7400000, guid: 2502036600c704848accae1e22dc6e22, type: 2}
+  hurtAirRise: {fileID: 7400000, guid: d9530fc570d119a46ae16e8352534f54, type: 2}
+  hurtAirFall: {fileID: 7400000, guid: edb8679a1195d174884f0af8ae267033, type: 2}
+  hurtAirFallLoop: {fileID: 7400000, guid: 141e60150e60ad5488ef7c31e1411a5c, type: 2}
+  hurtHighKnockback: {fileID: 7400000, guid: 0ad24dcb7b2791a45b1dc4c9d5c7112c, type: 2}
+  stunGround: {fileID: 0}
+  stunAir: {fileID: 0}
+  grabbed: {fileID: 0}
+  extras: []

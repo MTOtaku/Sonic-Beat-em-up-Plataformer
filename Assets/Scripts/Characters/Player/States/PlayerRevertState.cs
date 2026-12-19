@@ -22,7 +22,7 @@ namespace Characters.Player {
             player.Hurtbox.SetInvulnerable(true);
 
             if (data.RevertAnimation != null)
-                player.CharacterAnimator.Play(data.RevertAnimation.name);
+                player.CharacterAnimator.Play(data.RevertAnimation);
         }
 
         public void Tick(){

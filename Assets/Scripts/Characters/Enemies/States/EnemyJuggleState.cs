@@ -28,7 +28,10 @@ namespace Characters.Enemies {
             isSuspended = true;
 
             isFalling = enemy.Movement.VerticalVelocity <= 0f;
-            enemy.CharacterAnimator.Play(isFalling ? "Hurt_AirFall_Transition" : "Hurt_AirRise");
+            if (isFalling)
+                enemy.CharacterAnimator.Play(enemy.Animations.HurtAirFall, enemy.Animations.HurtAirFallLoop);
+            else
+                enemy.CharacterAnimator.Play(enemy.Animations.HurtAirRise);
         }
 
         public void Tick(){
@@ -50,7 +53,7 @@ namespace Characters.Enemies {
 
             if (fallingNow && !isFalling) {
                 isFalling = true;
-                enemy.CharacterAnimator.Play("Hurt_AirFall_Transition");
+                enemy.CharacterAnimator.Play(enemy.Animations.HurtAirFall, enemy.Animations.HurtAirFallLoop);
             }
         }
 

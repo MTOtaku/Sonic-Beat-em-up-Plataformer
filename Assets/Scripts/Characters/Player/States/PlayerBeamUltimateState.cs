@@ -26,7 +26,7 @@ namespace Characters.Player {
             player.Movement.SetGravityScale(0f);
             player.Hurtbox.SetInvulnerable(true);
 
-            player.CharacterAnimator.Play(data.StartupAnimation.name);
+            player.CharacterAnimator.Play(data.StartupAnimation);
         }
 
         public void Tick(){
@@ -71,7 +71,7 @@ namespace Characters.Player {
             beam.Finished += OnBeamFinished;
             beam.Begin();
 
-            player.CharacterAnimator.Play(data.FiringAnimation.name);
+            player.CharacterAnimator.Play(data.FiringAnimation);
         }
 
         private void OnBeamFinished(){
@@ -82,7 +82,7 @@ namespace Characters.Player {
             timer = 0f;
 
             if (data.RecoveryAnimation != null)
-                player.CharacterAnimator.Play(data.RecoveryAnimation.name);
+                player.CharacterAnimator.Play(data.RecoveryAnimation);
         }
 
         private void ReturnToNeutral(){

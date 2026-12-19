@@ -20,7 +20,7 @@ namespace Characters.Enemies {
             timer = 0f;
 
             enemy.Hitbox.Prepare(currentAction);
-            enemy.CharacterAnimator.Play(currentAction.Animation.name);
+            enemy.CharacterAnimator.Play(currentAction.Animation);
         }
 
         public void Tick(){

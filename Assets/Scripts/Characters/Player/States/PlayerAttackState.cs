@@ -63,7 +63,7 @@ namespace Characters.Player {
             currentAction = player.MoveSet.Ground.Choose(hitIndex, direction);
 
             player.Hitbox.Prepare(currentAction);
-            player.CharacterAnimator.Play(currentAction.Animation.name);
+            player.CharacterAnimator.Play(currentAction.Animation);
 
             Debug.Log($"Golpe {comboIndex + 1}: {currentAction.name}");
         }

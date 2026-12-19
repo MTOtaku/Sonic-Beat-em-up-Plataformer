@@ -58,6 +58,8 @@ namespace Characters.Player {
         public bool CanAirAttack { get; private set; } = true;
         public bool HasAirDodge { get; private set; } = true;
 
+        public CharacterAnimations Animations => CharacterAnimator.Animations;
+
         private readonly Dictionary<SpecialAction, int> airSpecialsUsed = new Dictionary<SpecialAction, int>();
 
 

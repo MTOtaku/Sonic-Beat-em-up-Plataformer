@@ -246,6 +246,7 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 0
+  radialKnockback: 0
 --- !u!1 &7942181744270269605
 GameObject:
   m_ObjectHideFlags: 0
@@ -515,6 +516,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterAnimator
   animator: {fileID: 8358519431571697970}
+  defaultAnimations: {fileID: 11400000, guid: f1cca5276aae8984e813f531ee32990c, type: 2}
 --- !u!114 &2582736801555277945
 MonoBehaviour:
   m_ObjectHideFlags: 0

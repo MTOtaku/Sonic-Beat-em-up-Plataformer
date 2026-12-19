@@ -1,4 +1,5 @@
-﻿using Combat;
+﻿using Characters.Shared;
+using Combat;
 using Core.FSM;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ namespace Characters.Player {
         [field: SerializeField] public AnimationClip RevertAnimation { get; private set; } //precisa estar no controller da versão transformada
 
         [field: Header("Forma")]
-        [field: SerializeField] public RuntimeAnimatorController FormAnimations { get; private set; }
+        [field: SerializeField] public CharacterAnimations FormAnimations { get; private set; }
         [field: SerializeField] public MoveSet FormMoveSet { get; private set; }
         
         [field: Header("Movimento")]

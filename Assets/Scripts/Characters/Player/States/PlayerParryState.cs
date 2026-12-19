@@ -58,7 +58,7 @@ namespace Characters.Player {
             player.Guard.StopGuard();
 
             player.Hitbox.Prepare(counter);
-            player.CharacterAnimator.Play(counter.Animation.name);
+            player.CharacterAnimator.Play(counter.Animation);
         }
 
         private void ReturnToNeutral(){

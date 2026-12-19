@@ -19,7 +19,7 @@ namespace Characters.Player {
             player.Movement.SetGravityScale(currentAction.GravityScale);
 
             player.Hitbox.Prepare(currentAction);
-            player.CharacterAnimator.Play(currentAction.Animation.name);
+            player.CharacterAnimator.Play(currentAction.Animation);
             timer = 0f;
         }
 
