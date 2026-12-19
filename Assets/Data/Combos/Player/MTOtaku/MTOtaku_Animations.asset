@@ -33,4 +33,6 @@ MonoBehaviour:
   stunGround: {fileID: 0}
   stunAir: {fileID: 0}
   grabbed: {fileID: 0}
-  extras: []
+  extras:
+  - Name: Forward Throw
+    Clip: {fileID: 7400000, guid: 7fc82abe7d388d446b1773c37d0f4e47, type: 2}
