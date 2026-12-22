@@ -48,8 +48,9 @@ namespace Characters.Enemies {
         }
 
         private void OnReleased(){
-            enemy.ThrownState.SetHit(currentHit);
-            enemy.StateMachine.ChangeState(enemy.ThrownState);
+            enemy.LaunchState.SetThrown(true);
+            enemy.LaunchState.SetHit(currentHit);
+            enemy.StateMachine.ChangeState(enemy.LaunchState);
             enemy.Health.TakeDamage(currentHit.Damage);
         }
 

@@ -129,7 +129,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8767712288308047333, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
+  m_Sprite: {fileID: -726774984, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -410,8 +410,14 @@ MonoBehaviour:
   armor: 0
   throwThreshold: 10
   wallStunDuration: 1.5
-  juggleGravityScale: 0.5
   parryStunDuration: 1
+  airGravityScale: 1
+  hangTime: 0.15
+  hangGravityScale: 0.2
+  hangDecay: 0.7
+  minKnockdownTime: 0.6
+  groundBounceFactor: 0.35
+  minGroundBounceSpeed: 3
 --- !u!114 &8854185187197074846
 MonoBehaviour:
   m_ObjectHideFlags: 0

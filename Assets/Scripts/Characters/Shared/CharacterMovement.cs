@@ -31,17 +31,32 @@ namespace Characters.Shared {
         private float gravityScale = 1f;
         private float speedMultiplier = 1f;
         private float jumpMultiplier = 1f;
+        private bool hasAirDecelerationOverride;
+        private float airDecelerationOverride;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
         }
-
+        
         private void OnControllerColliderHit(ControllerColliderHit hit){
             if (Mathf.Abs(hit.normal.y) < 0.1f) {
                 WallNormal = hit.normal;
             }
         }
+        
+        public void SetAirDeceleration(float deceleration){
+            airDecelerationOverride = deceleration;
+            hasAirDecelerationOverride = true;
+        }
 
+        public void ResetAirDeceleration(){
+            hasAirDecelerationOverride = false;
+        }
+
+        public void ScaleImpulse(float factor){
+            knockbackVelocity *= factor;
+        }
+        
         public void SetSpeedMultiplier(float multiplier){
             speedMultiplier = Mathf.Max(multiplier, 0f);
         }
@@ -56,6 +71,10 @@ namespace Characters.Shared {
 
         public void SetWallSliding(bool active){
             isWallSliding = active;
+        }
+        
+        public void SetVerticalVelocity(float velocity){
+            verticalVelocity = velocity;
         }
 
         public void WallJump(Vector3 wallNormal){
@@ -143,8 +162,8 @@ namespace Characters.Shared {
                 horizontal.Normalize();
             }
 
-            knockbackVelocity =
-                Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
+            float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
+            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, deceleration * Time.deltaTime);
 
             verticalVelocity -= gravity * gravityScale * Time.deltaTime;
 

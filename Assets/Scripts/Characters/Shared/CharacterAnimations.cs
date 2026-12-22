@@ -39,6 +39,9 @@ namespace Characters.Shared {
         [SerializeField] private AnimationClip stunGround;
         [SerializeField] private AnimationClip stunAir;
         [SerializeField] private AnimationClip grabbed;
+        [SerializeField] private AnimationClip knockdown;
+        [SerializeField] private AnimationClip groundBounce;
+        [SerializeField] private AnimationClip getUp;
 
         [Header("Extras (chamadas por nome, ex: animações de agarrado da Ultimate)")]
         [SerializeField] private NamedAnimation[] extras;
@@ -67,6 +70,9 @@ namespace Characters.Shared {
         public AnimationClip StunGround => stunGround != null ? stunGround : hurt;
         public AnimationClip StunAir => stunAir != null ? stunAir : hurt;
         public AnimationClip Grabbed => grabbed != null ? grabbed : hurt;
+        public AnimationClip Knockdown => knockdown != null ? knockdown : StunGround;
+        public AnimationClip GroundBounce => groundBounce != null ? groundBounce : Knockdown;
+        public AnimationClip GetUp => getUp;
 
         public bool TryGetExtra(string extraName, out AnimationClip clip){
             foreach (NamedAnimation extra in extras) {
