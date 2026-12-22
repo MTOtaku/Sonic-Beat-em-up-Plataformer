@@ -28,7 +28,7 @@ AnimationClip:
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 0.25
+        time: 0.15
         value: {x: 0.436, y: -0.27, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -37,16 +37,16 @@ AnimationClip:
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 0.36666667
+        time: 0.21666667
         value: {x: 0.012, y: 0.247, z: 0}
-        inSlope: {x: -3.724, y: 0, z: 0}
-        outSlope: {x: -3.724, y: 0, z: 0}
+        inSlope: {x: -6.2066665, y: 0, z: 0}
+        outSlope: {x: -6.2066665, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 0.5
+        time: 0.3
         value: {x: -0.495, y: -0.231, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -74,7 +74,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.25
+        time: 0.15
         value: 1.2
         inSlope: 0
         outSlope: 0
@@ -83,7 +83,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.36666667
+        time: 0.21666667
         value: 0.48
         inSlope: 0
         outSlope: 0
@@ -104,23 +104,23 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 1034401749, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.06666667
+    - time: 0.033333335
       value: {fileID: 1897009547, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.13333334
+    - time: 0.083333336
       value: {fileID: -1098124410, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.18333334
+    - time: 0.1
       value: {fileID: 1100917300, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.25
+    - time: 0.15
       value: {fileID: 389171349, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.31666666
+    - time: 0.18333334
       value: {fileID: -1302399486, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.36666667
+    - time: 0.21666667
       value: {fileID: 1732412094, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.43333334
+    - time: 0.25
       value: {fileID: -970285841, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.5
+    - time: 0.3
       value: {fileID: -1042433886, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
-    - time: 0.56666666
+    - time: 0.33333334
       value: {fileID: -1042433886, guid: b2fb657809bfedc439220cc0eb9a97ef, type: 3}
     attribute: m_Sprite
     path: 
@@ -177,7 +177,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.5833333
+    m_StopTime: 0.35000002
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -207,7 +207,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.25
+        time: 0.15
         value: 0.436
         inSlope: 0
         outSlope: 0
@@ -216,16 +216,16 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.36666667
+        time: 0.21666667
         value: 0.012
-        inSlope: -3.724
-        outSlope: -3.724
+        inSlope: -6.2066665
+        outSlope: -6.2066665
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5
+        time: 0.3
         value: -0.495
         inSlope: 0
         outSlope: 0
@@ -255,7 +255,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.25
+        time: 0.15
         value: -0.27
         inSlope: 0
         outSlope: 0
@@ -264,7 +264,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.36666667
+        time: 0.21666667
         value: 0.247
         inSlope: 0
         outSlope: 0
@@ -273,7 +273,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5
+        time: 0.3
         value: -0.231
         inSlope: 0
         outSlope: 0
@@ -303,7 +303,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.25
+        time: 0.15
         value: 0
         inSlope: 0
         outSlope: 0
@@ -312,7 +312,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.36666667
+        time: 0.21666667
         value: 0
         inSlope: 0
         outSlope: 0
@@ -321,7 +321,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5
+        time: 0.3
         value: 0
         inSlope: 0
         outSlope: 0
@@ -351,7 +351,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.25
+        time: 0.15
         value: 1.2
         inSlope: 0
         outSlope: 0
@@ -360,7 +360,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.36666667
+        time: 0.21666667
         value: 0.48
         inSlope: 0
         outSlope: 0
@@ -380,14 +380,14 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.25
+  - time: 0.15
     functionName: HitboxOn
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.43333334
+  - time: 0.25
     functionName: HitboxOff
     data: 
     objectReferenceParameter: {fileID: 0}

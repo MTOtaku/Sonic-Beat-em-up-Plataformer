@@ -37,11 +37,11 @@ namespace Characters.Enemies {
         //public EnemyAirState AirState { get; private set; }
         public EnemyAttackState AttackState { get; private set; }
         public EnemyHurtState HurtState { get; private set; }
-        public EnemyThrownState ThrownState { get; private set; }
         public EnemyGrabbedState GrabbedState { get; private set; }
-        public EnemyJuggleState JuggleState { get; private set; }
         public EnemyChaseState ChaseState { get; private set; }
-
+        public EnemyLaunchState LaunchState { get; private set; } // Antigo Juggle State
+        public EnemyKnockdownState KnockdownState { get; private set; } // Antigo Thrown State
+        
         public Vector3 ToTarget => Target.position - transform.position;
         public bool CanSeeTarget => Target != null && ToTarget.sqrMagnitude <= detectionRange * detectionRange;
 
@@ -71,13 +71,13 @@ namespace Characters.Enemies {
             IdleState = new EnemyIdleState(this);
             HurtState = new EnemyHurtState(this);
             StunnedState = new EnemyStunnedState(this);
-            ThrownState = new EnemyThrownState(this);
             GrabbedState = new EnemyGrabbedState(this);
-            JuggleState = new EnemyJuggleState(this);
             ChaseState = new EnemyChaseState(this);
             //WalkState = new EnemyWalkState(this);
             //AirState = new EnemyAirState(this);
             AttackState = new EnemyAttackState(this);
+            LaunchState = new EnemyLaunchState(this);
+            KnockdownState = new EnemyKnockdownState(this);
         }
 
         private void Start(){
@@ -139,7 +139,8 @@ namespace Characters.Enemies {
                     bool launched = hit.IsLauncher && hit.Knockback.y > 0f;
 
                     if (alreadyAirborne || launched) {
-                        React(JuggleState, hit);
+                        LaunchState.SetThrown(false);
+                        React(LaunchState, hit);
                     }
                     else {
                         hit.Knockback.y = 0f;
@@ -149,7 +150,8 @@ namespace Characters.Enemies {
                     break;
 
                 case HitReaction.Thrown:
-                    React(ThrownState, hit);
+                    LaunchState.SetThrown(true);
+                    React(LaunchState, hit);
                     break;
             }
         }
