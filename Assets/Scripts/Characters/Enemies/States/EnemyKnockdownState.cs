@@ -7,7 +7,9 @@ namespace Characters.Enemies {
         private float duration;
         private float timer;
         private bool isGettingUp;
-
+        private float bounceSpeed;
+        private bool isBouncing;
+        
         public EnemyKnockdownState(EnemyController enemy){
             this.enemy = enemy;
         }
@@ -15,16 +17,39 @@ namespace Characters.Enemies {
         public void SetDuration(float knockdownDuration){
             duration = knockdownDuration;
         }
+        
+        public void SetBounce(float speed){
+            bounceSpeed = speed;
+        }
 
         public void Enter(){
             timer = 0f;
             isGettingUp = false;
-
             enemy.Hurtbox.SetInvulnerable(true);
-            enemy.CharacterAnimator.Play(enemy.Animations.Knockdown);
+
+            isBouncing = bounceSpeed >= enemy.Toughness.MinGroundBounceSpeed;
+
+            if (isBouncing) {
+                enemy.Movement.SetVerticalVelocity(bounceSpeed);
+                enemy.CharacterAnimator.Play(enemy.Animations.GroundBounce);
+            }
+            else {
+                enemy.CharacterAnimator.Play(enemy.Animations.Knockdown);
+            }
+
+            bounceSpeed = 0f;
         }
 
         public void Tick(){
+            if (isBouncing) {
+                if (enemy.Movement.HasLanded) {
+                    isBouncing = false;
+                    enemy.CharacterAnimator.Play(enemy.Animations.Knockdown);
+                }
+
+                return;
+            }
+
             timer += Time.deltaTime;
 
             if (!isGettingUp) {

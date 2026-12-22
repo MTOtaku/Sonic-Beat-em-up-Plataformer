@@ -7,6 +7,7 @@ namespace Characters.Enemies {
         private int airHits;
         private bool isThrown;
         private bool isFalling;
+        private float fallSpeed;
 
         public EnemyLaunchState(EnemyController enemy) : base(enemy){ }
 
@@ -27,6 +28,7 @@ namespace Characters.Enemies {
 
             enemy.Movement.SetGravityScale(enemy.Toughness.HangGravityScale);
             timer = 0f;
+            fallSpeed = 0f;
 
             isFalling = enemy.Movement.VerticalVelocity <= 0f;
             PlayAirAnimation();
@@ -34,7 +36,9 @@ namespace Characters.Enemies {
 
         public override void Tick(){
             timer += Time.deltaTime;
-
+            if (!enemy.Movement.IsGrounded)
+                fallSpeed = -enemy.Movement.VerticalVelocity;
+            
             if (timer >= hangDuration)
                 enemy.Movement.SetGravityScale(enemy.Toughness.AirGravityScale);
 
@@ -49,6 +53,7 @@ namespace Characters.Enemies {
                 airHits = 0;
                 float remaining = currentHit.Hitstun - timer;
                 enemy.KnockdownState.SetDuration(Mathf.Max(remaining, enemy.Toughness.MinKnockdownTime));
+                enemy.KnockdownState.SetBounce(isThrown ? fallSpeed * enemy.Toughness.GroundBounceFactor : 0f);
                 enemy.StateMachine.ChangeState(enemy.KnockdownState);
                 return;
             }

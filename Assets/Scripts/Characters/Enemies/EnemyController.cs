@@ -39,8 +39,8 @@ namespace Characters.Enemies {
         public EnemyHurtState HurtState { get; private set; }
         public EnemyGrabbedState GrabbedState { get; private set; }
         public EnemyChaseState ChaseState { get; private set; }
-        public EnemyLaunchState LaunchState { get; private set; } // Antigo Juggle State
-        public EnemyKnockdownState KnockdownState { get; private set; } // Antigo Thrown State
+        public EnemyLaunchState LaunchState { get; private set; } // Substitui o Juggle e o Thrown
+        public EnemyKnockdownState KnockdownState { get; private set; } //   Estado apos ser arremessado e atingir o chão
         
         public Vector3 ToTarget => Target.position - transform.position;
         public bool CanSeeTarget => Target != null && ToTarget.sqrMagnitude <= detectionRange * detectionRange;

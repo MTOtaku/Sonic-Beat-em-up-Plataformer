@@ -57,6 +57,10 @@ namespace Characters.Shared {
         public void SetWallSliding(bool active){
             isWallSliding = active;
         }
+        
+        public void SetVerticalVelocity(float velocity){
+            verticalVelocity = velocity;
+        }
 
         public void WallJump(Vector3 wallNormal){
             knockbackVelocity = wallNormal * wallJumpForce.x;

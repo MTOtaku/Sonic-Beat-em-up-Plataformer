@@ -8,13 +8,35 @@ namespace Characters.Shared {
         [SerializeField] private float wallStunDuration = 1.5f;
         [SerializeField] private float parryStunDuration = 1f;
 
-        [Header("Ar")] [SerializeField] private float airGravityScale = 1f;
+        [Header("Ar")]
+        
+        [Tooltip("Peso no ar. 1 = gravidade normal. Maior cai mais rápido (mais difícil de combar), menor flutua mais.")]
+        [SerializeField] private float airGravityScale = 1f;
+        
+        [Tooltip("Pausa no ar depois de cada golpe, em segundos. Precisa ser longa o bastante pro próximo golpe do combo acertar antes do inimigo cair da hitbox.")]
         [SerializeField] private float hangTime = 0.15f;
+        // Para achar um hangtime bom: olhe no Animation quanto tempo passa entre o HitboxOn de um golpe aereo para outro
+        
+        [Tooltip("Gravidade durante a pausa. Baixa segura o inimigo no lugar. Não use 0: um inimigo subindo continuaria subindo.")]
         [SerializeField] private float hangGravityScale = 0.2f;
+        
+        [Tooltip("Quanto a pausa diminui a cada golpe seguido no ar (anti-combo-infinito). 0.7 = cada pausa tem 70% da anterior. 1 = nunca diminui.")]
         [SerializeField] private float hangDecay = 0.7f;
 
-        [Header("Chão")] [SerializeField] private float minKnockdownTime = 0.6f;
+        [Header("Chão")]
+        [Tooltip("Tempo mínimo caído depois de um lançamento, mesmo que o hitstun do golpe já tenha acabado no ar.")]
+        [SerializeField] private float minKnockdownTime = 0.6f;
+        
+        [Header("Quique no chão")]
+        [Tooltip("Quanto da velocidade de queda vira quique quando o inimigo arremessado bate no chão. 0 = sem quique.")]
+        [SerializeField] private float groundBounceFactor = 0.35f;
 
+        [Tooltip("Quiques mais fracos que isso são ignorados (evita um quique minúsculo em quedas curtas).")]
+        [SerializeField] private float minGroundBounceSpeed = 3f;
+
+        public float GroundBounceFactor => groundBounceFactor;
+        public float MinGroundBounceSpeed => minGroundBounceSpeed;
+        
         private bool hasOverride;
         private int overrideArmor;
         private int overrideThrowThreshold;
