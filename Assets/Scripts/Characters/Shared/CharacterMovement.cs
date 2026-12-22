@@ -124,8 +124,7 @@ namespace Characters.Shared {
         }
 
         public void ClearImpulse(){
-            float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
-            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, deceleration * Time.deltaTime);
+            knockbackVelocity = Vector3.zero;
         }
 
         public void AttachTo(Transform target){
@@ -163,8 +162,8 @@ namespace Characters.Shared {
                 horizontal.Normalize();
             }
 
-            knockbackVelocity =
-                Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
+            float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
+            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, deceleration * Time.deltaTime);
 
             verticalVelocity -= gravity * gravityScale * Time.deltaTime;
 
