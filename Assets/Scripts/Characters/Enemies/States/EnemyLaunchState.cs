@@ -27,6 +27,7 @@ namespace Characters.Enemies {
             airHits++;
 
             enemy.Movement.SetGravityScale(enemy.Toughness.HangGravityScale);
+            enemy.Movement.SetAirDeceleration(enemy.Toughness.AirDrag);
             timer = 0f;
             fallSpeed = 0f;
 
@@ -68,6 +69,7 @@ namespace Characters.Enemies {
 
         public override void Exit(){
             enemy.Movement.SetGravityScale(1f);
+            enemy.Movement.ResetAirDeceleration();
         }
 
         private void PlayAirAnimation(){

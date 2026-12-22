@@ -33,7 +33,15 @@ namespace Characters.Shared {
 
         [Tooltip("Quiques mais fracos que isso são ignorados (evita um quique minúsculo em quedas curtas).")]
         [SerializeField] private float minGroundBounceSpeed = 3f;
+        
+        [Tooltip("Freio horizontal enquanto voa lançado ou quicando. Baixo = voa longe mantendo a velocidade. O padrão do chão é 20.")]
+        [SerializeField] private float airDrag = 3f;
 
+        [Tooltip("Quanto da velocidade pra frente sobra a cada quique. 0.7 = perde 30% a cada quique.")]
+        [SerializeField] private float bounceHorizontalKeep = 0.7f;
+
+        public float AirDrag => airDrag;
+        public float BounceHorizontalKeep => bounceHorizontalKeep;
         public float GroundBounceFactor => groundBounceFactor;
         public float MinGroundBounceSpeed => minGroundBounceSpeed;
         

@@ -8,6 +8,7 @@ namespace Characters.Enemies {
         private float timer;
         private bool isGettingUp;
         private float bounceSpeed;
+        private float fallSpeed;
         private bool isBouncing;
         
         public EnemyKnockdownState(EnemyController enemy){
@@ -27,26 +28,17 @@ namespace Characters.Enemies {
             isGettingUp = false;
             enemy.Hurtbox.SetInvulnerable(true);
 
-            isBouncing = bounceSpeed >= enemy.Toughness.MinGroundBounceSpeed;
-
-            if (isBouncing) {
-                enemy.Movement.SetVerticalVelocity(bounceSpeed);
-                enemy.CharacterAnimator.Play(enemy.Animations.GroundBounce);
-            }
-            else {
-                enemy.CharacterAnimator.Play(enemy.Animations.Knockdown);
-            }
+            if (bounceSpeed >= enemy.Toughness.MinGroundBounceSpeed)
+                StartBounce(bounceSpeed);
+            else
+                LieDown();
 
             bounceSpeed = 0f;
         }
 
         public void Tick(){
             if (isBouncing) {
-                if (enemy.Movement.HasLanded) {
-                    isBouncing = false;
-                    enemy.CharacterAnimator.Play(enemy.Animations.Knockdown);
-                }
-
+                TickBounce();
                 return;
             }
 
@@ -73,6 +65,38 @@ namespace Characters.Enemies {
 
         public void Exit(){
             enemy.Hurtbox.SetInvulnerable(false);
+            enemy.Movement.ResetAirDeceleration();
+        }
+        
+        private void StartBounce(float speed){
+            isBouncing = true;
+            fallSpeed = 0f;
+
+            enemy.Movement.SetVerticalVelocity(speed);
+            enemy.Movement.ScaleImpulse(enemy.Toughness.BounceHorizontalKeep);
+            enemy.Movement.SetAirDeceleration(enemy.Toughness.AirDrag);
+            enemy.CharacterAnimator.Play(enemy.Animations.GroundBounce);
+        }
+
+        private void TickBounce(){
+            if (!enemy.Movement.IsGrounded)
+                fallSpeed = -enemy.Movement.VerticalVelocity;
+
+            if (!enemy.Movement.HasLanded)
+                return;
+
+            float nextBounce = fallSpeed * enemy.Toughness.GroundBounceFactor;
+
+            if (nextBounce >= enemy.Toughness.MinGroundBounceSpeed)
+                StartBounce(nextBounce);
+            else
+                LieDown();
+        }
+
+        private void LieDown(){
+            isBouncing = false;
+            enemy.Movement.ResetAirDeceleration();
+            enemy.CharacterAnimator.Play(enemy.Animations.Knockdown);
         }
     }
 }
