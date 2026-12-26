@@ -4,6 +4,8 @@ using Combat;
 using Core.FSM;
 
 namespace Characters.Player {
+    [RequireComponent(typeof(Health))]
+    [RequireComponent(typeof(Toughness))]
     [RequireComponent(typeof(CharacterMovement))]
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(CharacterVisual))]
