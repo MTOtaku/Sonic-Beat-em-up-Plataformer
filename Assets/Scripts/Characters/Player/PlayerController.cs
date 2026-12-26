@@ -35,6 +35,7 @@ namespace Characters.Player {
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
         public PlayerAirState AirState { get; private set; }
+        public PlayerFlyState  FlyState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         public PlayerAirAttackState AirAttackState { get; private set; }
         public PlayerAirDodgeState AirDodgeState { get; private set; }
@@ -60,6 +61,8 @@ namespace Characters.Player {
         private int airJumpsUsed;
         private int airDodgesUsed;
         public bool HasAirDodge => airDodgesUsed < Movement.Stats.MaxAirDodges;
+        
+        private float flightTimeUsed;
 
         public CharacterAnimations Animations => CharacterAnimator.Animations;
 
@@ -86,6 +89,7 @@ namespace Characters.Player {
             IdleState = new PlayerIdleState(this);
             WalkState = new PlayerWalkState(this);
             AirState = new PlayerAirState(this);
+            FlyState = new PlayerFlyState(this);
             AttackState = new PlayerAttackState(this);
             AirAttackState = new PlayerAirAttackState(this);
             AirDodgeState = new PlayerAirDodgeState(this);
@@ -112,6 +116,7 @@ namespace Characters.Player {
             CanAirAttack = true;
             airJumpsUsed = 0;
             airDodgesUsed = 0;
+            flightTimeUsed = 0f;
             airSpecialsUsed.Clear();
         }
 
@@ -227,7 +232,56 @@ namespace Characters.Player {
 
             return false;
         }
+        
+        public bool TryStartAirAction(){
+            if (TryStartUltimate()) {
+                return true;
+            }
 
+            if (Reader.SpecialPressed && TryStartSpecial()) {
+                return true;
+            }
+
+            if (Reader.AttackPressed && CanAirAttack && MoveSet.Air.Length > 0) {
+                StateMachine.ChangeState(AirAttackState);
+                return true;
+            }
+
+            if (Reader.BlockPressed) {
+                if (MoveSet.CanAirDodge) {
+                    if (HasAirDodge)
+                        StateMachine.ChangeState(AirDodgeState);
+
+                    return true; 
+                }
+
+                StateMachine.ChangeState(BlockState);
+                return true;
+            }
+
+            return false;
+        }
+        
+        public bool TryStartFlight(){
+            MovementStats stats = Movement.Stats;
+
+            if (!Reader.JumpPressed || !stats.CanFly) {
+                return false;
+            }
+
+            if (stats.MaxFlightTime > 0f && flightTimeUsed >= stats.MaxFlightTime) {
+                return false;
+            }
+
+            StateMachine.ChangeState(FlyState);
+            return true;
+        }
+
+        public bool ConsumeFlightTime(float time){
+            flightTimeUsed += time;
+            return Movement.Stats.MaxFlightTime > 0f && flightTimeUsed >= Movement.Stats.MaxFlightTime;
+        }
+        
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }

@@ -16,6 +16,7 @@ namespace Characters.Player {
 
         public Vector2 MoveInput { get; private set; }
         public bool JumpPressed { get; private set; }
+        public bool JumpHeld { get; private set; }
         public bool AttackPressed  { get; private set; }
         public bool BlockPressed { get; private set; }
         public bool BlockHeld { get; private set; }
@@ -50,6 +51,7 @@ namespace Characters.Player {
         public void ReadInput(){
             MoveInput = moveAction.action.ReadValue<Vector2>();
             JumpPressed = jumpAction.action.WasPressedThisFrame();
+            JumpHeld = jumpAction.action.IsPressed();
             AttackPressed = attackAction.action.WasPressedThisFrame();
             BlockPressed = blockAction.action.WasPressedThisFrame();
             BlockHeld = blockAction.action.IsPressed();
