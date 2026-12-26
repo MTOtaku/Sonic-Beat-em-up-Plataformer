@@ -36,7 +36,7 @@ namespace Characters.Shared {
             Stats = defaultStats;
         }
 
-        void Update(){
+        private void Update(){
             if (IsAttached) {
                 return;
             }
