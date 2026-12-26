@@ -5,8 +5,9 @@ namespace Characters.Enemies {
     public class EnemyGrabbedState : EnemyHitReactionState {
         private GrabPoint grabPoint;
 
-        public EnemyGrabbedState(EnemyController enemy) : base(enemy){ }
-        
+        public EnemyGrabbedState(EnemyController enemy) : base(enemy){
+        }
+
 
         public override void Enter(){
             // Me pergunto se vale apena deixar impossivel tomar outro golpe durante o grab, talvez eu queira deixar 
@@ -17,7 +18,8 @@ namespace Characters.Enemies {
             enemy.CharacterAnimator.Play(enemy.Animations.Grabbed);
         }
 
-        public override void Tick(){ }
+        public override void Tick(){
+        }
 
         public override void Exit(){
             // se eu mudar de ideia so manter, se não eu tiro
@@ -57,7 +59,7 @@ namespace Characters.Enemies {
         private void OnDropped(){
             enemy.StateMachine.ChangeState(enemy.IdleState);
         }
-        
+
         private void OnAnimationRequested(string stateName){
             enemy.CharacterAnimator.Play(stateName);
         }

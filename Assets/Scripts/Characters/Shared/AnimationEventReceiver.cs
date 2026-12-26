@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Characters.Shared {
     public class AnimationEventReceiver : MonoBehaviour {
-
         [SerializeField] private Hitbox hitbox;
         [SerializeField] private GrabPoint grabPoint;
         public event Action DashRequested;
@@ -12,6 +11,7 @@ namespace Characters.Shared {
         public void Dash(){
             DashRequested?.Invoke();
         }
+
         public void HitboxOn(){
             hitbox.Activate();
         }
@@ -19,6 +19,7 @@ namespace Characters.Shared {
         public void HitboxOff(){
             hitbox.Deactivate();
         }
+
         public void GrabRelease(){
             grabPoint.Release();
         }

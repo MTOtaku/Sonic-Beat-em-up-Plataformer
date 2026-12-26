@@ -5,7 +5,6 @@ using UnityEngine;
 namespace Characters.Player {
     [Serializable]
     public class SpecialSet {
-
         [field: SerializeField] public SpecialAction Neutral { get; private set; }
         [field: SerializeField] public SpecialAction Up { get; private set; }
         [field: SerializeField] public SpecialAction Side { get; private set; }

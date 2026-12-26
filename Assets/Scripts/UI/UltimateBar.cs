@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace UI {
     public class UltimateBar : MonoBehaviour {
+        private static readonly int TransformedHash = Animator.StringToHash("Transformed");
         [SerializeField] private UltimateMeter meter;
         [SerializeField] private Image fill;
         [SerializeField] private float fillSpeed = 2f;
@@ -15,8 +16,6 @@ namespace UI {
         [SerializeField] private Sprite transformedBackgroundSprite;
         [SerializeField] private Animator barAnimator;
 
-        private static readonly int TransformedHash = Animator.StringToHash("Transformed");
-
         private float targetFill;
         private Sprite normalSprite;
         private Sprite normalBackgroundSprite;
@@ -26,12 +25,15 @@ namespace UI {
             normalBackgroundSprite = background.sprite;
         }
 
-
         private void OnEnable(){
             meter.Changed += OnMeterChanged;
             formHandler.FormChanged += OnFormChanged;
             targetFill = meter.Normalized;
             fill.fillAmount = targetFill;
+        }
+
+        private void Update(){
+            fill.fillAmount = Mathf.MoveTowards(fill.fillAmount, targetFill, fillSpeed * Time.deltaTime);
         }
 
         private void OnDisable(){
@@ -53,10 +55,6 @@ namespace UI {
                 : normalBackgroundSprite;
             if (barAnimator != null)
                 barAnimator.SetBool(TransformedHash, form != null);
-        }
-
-        private void Update(){
-            fill.fillAmount = Mathf.MoveTowards(fill.fillAmount, targetFill, fillSpeed * Time.deltaTime);
         }
     }
 }

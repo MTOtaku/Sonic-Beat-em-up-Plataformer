@@ -9,7 +9,7 @@ namespace Characters.Player {
         private Targetable target;
         private float timer;
         private bool isBouncing;
-        
+
         public PlayerHomingState(PlayerController player, HomingSpecial data){
             this.player = player;
             this.data = data;
@@ -36,7 +36,7 @@ namespace Characters.Player {
 
                 return;
             }
-            
+
             if (player.Hitbox.HasHit) {
                 Bounce();
                 return;

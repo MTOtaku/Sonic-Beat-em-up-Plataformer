@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerWallJumpState : IState {
+        private const float MoveLockDuration = 0.2f;
         private readonly PlayerController player;
 
         private float timer;
-        private const float MoveLockDuration = 0.2f;
-        
+
         public PlayerWallJumpState(PlayerController player){
             this.player = player;
         }
@@ -18,7 +18,7 @@ namespace Characters.Player {
             player.Visual.FaceDirection(player.Movement.WallNormal.x);
             player.CharacterAnimator.Play(player.Animations.WallJump);
             timer = 0f;
-            player.RestoreAirActions();
+            player.AirActions.Restore();
         }
 
         public void Tick(){
@@ -28,6 +28,7 @@ namespace Characters.Player {
             }
         }
 
-        public void Exit(){ }
+        public void Exit(){
+        }
     }
 }

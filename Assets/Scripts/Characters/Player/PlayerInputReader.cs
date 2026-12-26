@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 namespace Characters.Player {
     public class PlayerInputReader : MonoBehaviour {
-
         [SerializeField] private InputActionReference moveAction;
         [SerializeField] private InputActionReference jumpAction;
         [SerializeField] private InputActionReference attackAction;
@@ -17,7 +16,7 @@ namespace Characters.Player {
         public Vector2 MoveInput { get; private set; }
         public bool JumpPressed { get; private set; }
         public bool JumpHeld { get; private set; }
-        public bool AttackPressed  { get; private set; }
+        public bool AttackPressed { get; private set; }
         public bool BlockPressed { get; private set; }
         public bool BlockHeld { get; private set; }
         public bool LockOnPressed { get; private set; }
@@ -25,7 +24,7 @@ namespace Characters.Player {
         public bool SpecialPressed { get; private set; }
         public bool UltimatePressed { get; private set; }
         public bool SpecialHeld { get; private set; }
-        
+
         private void OnEnable(){
             moveAction.action.Enable();
             jumpAction.action.Enable();

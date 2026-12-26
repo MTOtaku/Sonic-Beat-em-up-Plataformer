@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class LockOn : MonoBehaviour {
-        
         [SerializeField] private float acquireRange = 10f;
         [SerializeField] private float keepRange = 13f;
 
@@ -46,11 +45,11 @@ namespace Characters.Player {
             int index = candidates.IndexOf(CurrentTarget);
             CurrentTarget = candidates[(index + 1) % candidates.Count];
         }
-        
+
         private bool IsValid(Targetable target){
             return target != null && target.isActiveAndEnabled && InRange(target, keepRange);
         }
-        
+
         public Targetable GetBestTarget(){
             if (IsLocked && !IsValid(CurrentTarget)) {
                 Release();

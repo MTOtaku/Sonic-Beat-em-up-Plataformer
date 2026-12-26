@@ -4,7 +4,6 @@ using UnityEngine.Playables;
 
 namespace Characters.Shared {
     public class CharacterAnimator : MonoBehaviour {
-
         [SerializeField] private Animator animator;
         [SerializeField] private CharacterAnimations defaultAnimations;
 

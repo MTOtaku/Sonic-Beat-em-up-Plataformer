@@ -4,7 +4,11 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerBeamUltimateState : IState {
-        private enum Phase { Startup, Firing, Recovery }
+        private enum Phase {
+            Startup,
+            Firing,
+            Recovery
+        }
 
         private readonly PlayerController player;
         private readonly BeamUltimate data;

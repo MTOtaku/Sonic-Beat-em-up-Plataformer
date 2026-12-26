@@ -30,7 +30,7 @@ namespace Characters.Player {
             }
 
             bool shouldStop = IsDoubleTap()
-                              || player.ConsumeFlightTime(Time.deltaTime)
+                              || player.AirActions.ConsumeFlightTime(Time.deltaTime)
                               || player.FormHandler.IsRevertPending;
 
             if (shouldStop) {

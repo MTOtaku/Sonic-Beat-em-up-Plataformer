@@ -9,7 +9,8 @@ namespace Characters.Enemies {
         private bool isFalling;
         private float fallSpeed;
 
-        public EnemyLaunchState(EnemyController enemy) : base(enemy){ }
+        public EnemyLaunchState(EnemyController enemy) : base(enemy){
+        }
 
         public void SetThrown(bool thrown){
             isThrown = thrown;
@@ -39,7 +40,7 @@ namespace Characters.Enemies {
             timer += Time.deltaTime;
             if (!enemy.Movement.IsGrounded)
                 fallSpeed = -enemy.Movement.VerticalVelocity;
-            
+
             if (timer >= hangDuration)
                 enemy.Movement.SetGravityScale(enemy.Toughness.AirGravityScale);
 

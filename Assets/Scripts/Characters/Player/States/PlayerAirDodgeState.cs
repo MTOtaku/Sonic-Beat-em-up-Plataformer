@@ -11,7 +11,7 @@ namespace Characters.Player {
         }
 
         public void Enter(){
-            player.ConsumeAirDodge();
+            player.AirActions.ConsumeDodge();
             player.Hurtbox.SetInvulnerable(true);
 
             Vector2 input = player.Reader.MoveInput;

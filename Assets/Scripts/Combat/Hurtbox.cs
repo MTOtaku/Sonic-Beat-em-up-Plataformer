@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace Combat {
     public class Hurtbox : MonoBehaviour {
+        public bool IsInvulnerable => stateInvulnerable || formInvulnerable;
+        public event Action<HitData> Hit;
         private Health health;
         private Guard guard;
-        public event Action<HitData> Hit;
-        public bool IsInvulnerable => stateInvulnerable || formInvulnerable;
         private bool stateInvulnerable;
         private bool formInvulnerable;
-        
+
         private void Awake(){
             health = GetComponentInParent<Health>();
             guard = GetComponentInParent<Guard>();
@@ -32,7 +32,7 @@ namespace Combat {
             health?.TakeDamage(hit.Damage);
             return hit.Guard;
         }
-        
+
         public void SetInvulnerable(bool value){
             stateInvulnerable = value;
         }

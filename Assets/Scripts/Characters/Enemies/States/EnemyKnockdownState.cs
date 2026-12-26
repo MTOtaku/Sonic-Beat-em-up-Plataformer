@@ -10,17 +10,9 @@ namespace Characters.Enemies {
         private float bounceSpeed;
         private float fallSpeed;
         private bool isBouncing;
-        
+
         public EnemyKnockdownState(EnemyController enemy){
             this.enemy = enemy;
-        }
-
-        public void SetDuration(float knockdownDuration){
-            duration = knockdownDuration;
-        }
-        
-        public void SetBounce(float speed){
-            bounceSpeed = speed;
         }
 
         public void Enter(){
@@ -67,7 +59,15 @@ namespace Characters.Enemies {
             enemy.Hurtbox.SetInvulnerable(false);
             enemy.Movement.ResetAirDeceleration();
         }
-        
+
+        public void SetDuration(float knockdownDuration){
+            duration = knockdownDuration;
+        }
+
+        public void SetBounce(float speed){
+            bounceSpeed = speed;
+        }
+
         private void StartBounce(float speed){
             isBouncing = true;
             fallSpeed = 0f;

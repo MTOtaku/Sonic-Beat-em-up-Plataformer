@@ -17,8 +17,6 @@ namespace Characters.Enemies {
         [SerializeField] private MoveSet moveSet;
         [SerializeField] private float attackCooldown = 1.5f;
 
-        private float nextAttackTime;
-
         public Transform Target { get; private set; }
         public CharacterMovement Movement { get; private set; }
         public CharacterVisual Visual { get; private set; }
@@ -40,8 +38,8 @@ namespace Characters.Enemies {
         public EnemyGrabbedState GrabbedState { get; private set; }
         public EnemyChaseState ChaseState { get; private set; }
         public EnemyLaunchState LaunchState { get; private set; } // Substitui o Juggle e o Thrown
-        public EnemyKnockdownState KnockdownState { get; private set; } //   Estado apos ser arremessado e atingir o chão
-        
+        public EnemyKnockdownState KnockdownState { get; private set; } // Estado apos ser arremessado e atingir o chão
+
         public Vector3 ToTarget => Target.position - transform.position;
         public bool CanSeeTarget => Target != null && ToTarget.sqrMagnitude <= detectionRange * detectionRange;
 
@@ -57,6 +55,8 @@ namespace Characters.Enemies {
         public bool CanAttack => Time.time >= nextAttackTime;
 
         public CharacterAnimations Animations => CharacterAnimator.Animations;
+
+        private float nextAttackTime;
 
         private void Awake(){
             Movement = GetComponent<CharacterMovement>();
@@ -80,6 +80,14 @@ namespace Characters.Enemies {
             KnockdownState = new EnemyKnockdownState(this);
         }
 
+        private void OnEnable(){
+            Hurtbox.Hit += OnHit;
+            Health.Died += OnDied;
+            if (Hitbox != null) {
+                Hitbox.Parried += OnParried;
+            }
+        }
+
         private void Start(){
             GameObject player = GameObject.FindWithTag("Player");
 
@@ -94,24 +102,16 @@ namespace Characters.Enemies {
             StateMachine.Tick();
         }
 
-        public void StartAttackCooldown(){
-            nextAttackTime = Time.time + attackCooldown;
-        }
-
-        private void OnEnable(){
-            Hurtbox.Hit += OnHit;
-            Health.Died += OnDied;
-            if (Hitbox != null) {
-                Hitbox.Parried += OnParried;
-            }
-        }
-
         private void OnDisable(){
             Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
             if (Hitbox != null) {
                 Hitbox.Parried -= OnParried;
             }
+        }
+
+        public void StartAttackCooldown(){
+            nextAttackTime = Time.time + attackCooldown;
         }
 
         private void OnParried(){

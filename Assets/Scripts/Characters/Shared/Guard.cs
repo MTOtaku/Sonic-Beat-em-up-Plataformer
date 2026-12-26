@@ -8,20 +8,20 @@ namespace Characters.Shared {
         [SerializeField] private float blockPushMultiplier = 0.3f;
         [SerializeField] private float guardCooldown = 0.25f;
 
+        public bool CanGuard => Time.time >= nextGuardTime;
+        public float BlockPushMultiplier => blockPushMultiplier;
+        public bool IsGuarding { get; private set; }
+
         private CharacterVisual visual;
         private float guardStartTime;
         private bool parryAvailable;
         private float nextGuardTime;
 
-        public bool CanGuard => Time.time >= nextGuardTime;
-        public float BlockPushMultiplier => blockPushMultiplier;
-        public bool IsGuarding { get; private set; }
 
-                
         private void Awake(){
             visual = GetComponent<CharacterVisual>();
         }
-       
+
 
         public void StartGuard(){
             parryAvailable = CanGuard;
@@ -35,7 +35,6 @@ namespace Characters.Shared {
         }
 
         public GuardResult Evaluate(HitData hit){
-            
             if (!IsGuarding) {
                 return GuardResult.None;
             }

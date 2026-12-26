@@ -6,7 +6,7 @@ namespace Characters.Player {
     public class PlayerBlockState : IState {
         private readonly PlayerController player;
         private bool isOnGround;
-        
+
         public PlayerBlockState(PlayerController player){
             this.player = player;
         }

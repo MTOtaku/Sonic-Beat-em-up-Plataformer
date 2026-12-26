@@ -18,7 +18,7 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-            
+
             if (player.TryStartGroundAction()) {
                 return;
             }

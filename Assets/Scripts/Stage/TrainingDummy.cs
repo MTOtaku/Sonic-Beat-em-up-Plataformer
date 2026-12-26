@@ -9,7 +9,7 @@ namespace Stage {
         private void Awake(){
             health = GetComponent<Health>();
         }
-        
+
         private void OnEnable(){
             health.Damaged += OnDamaged;
             health.Died += OnDied;

@@ -13,10 +13,6 @@ namespace Characters.Player {
             this.player = player;
         }
 
-        public void SetHit(HitData hit){
-            currentHit = hit;
-        }
-
         public void Enter(){
             player.Movement.Stop();
             player.Movement.ApplyImpulse(currentHit.Knockback);
@@ -42,6 +38,9 @@ namespace Characters.Player {
 
         public void Exit(){
         }
+
+        public void SetHit(HitData hit){
+            currentHit = hit;
+        }
     }
 }
-

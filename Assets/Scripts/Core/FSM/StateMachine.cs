@@ -1,10 +1,9 @@
 namespace Core.FSM {
     public class StateMachine {
-
         public IState CurrentState { get; private set; }
 
         public void ChangeState(IState newState){
-            CurrentState?.Exit();    
+            CurrentState?.Exit();
             CurrentState = newState;
             CurrentState.Enter();
         }

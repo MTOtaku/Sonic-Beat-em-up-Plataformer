@@ -10,12 +10,12 @@ namespace Characters.Enemies {
             this.enemy = enemy;
         }
 
-        public void SetHit(HitData hit){
-            currentHit = hit;
-        }
-
         public abstract void Enter();
         public abstract void Tick();
         public abstract void Exit();
+
+        public void SetHit(HitData hit){
+            currentHit = hit;
+        }
     }
 }

@@ -3,17 +3,17 @@ using UnityEngine;
 
 namespace Characters.Shared {
     public class Health : MonoBehaviour {
-
         [SerializeField] private int maxHealth = 100;
 
         public int CurrentHealth { get; private set; }
         public int MaxHealth => maxHealth;
         public bool IsDead => CurrentHealth <= 0;
+        public float DamageMultiplier { get; private set; } = 1f;
 
         public event Action<int> Damaged;
         public event Action Died;
         public event Action<int> Healed;
-        public float DamageMultiplier { get; private set; } = 1f;
+
         private void Awake(){
             CurrentHealth = maxHealth;
         }

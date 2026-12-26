@@ -5,6 +5,7 @@ namespace Characters.Player {
     public class PlayerAirState : IState {
         private readonly PlayerController player;
         private bool isFalling;
+
         public PlayerAirState(PlayerController player){
             this.player = player;
         }
@@ -50,7 +51,8 @@ namespace Characters.Player {
                 player.CharacterAnimator.Play(player.Animations.Fall);
             }
         }
-        
-        public void Exit(){}
+
+        public void Exit(){
+        }
     }
 }

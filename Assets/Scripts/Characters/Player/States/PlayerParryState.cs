@@ -31,6 +31,7 @@ namespace Characters.Player {
                 if (timer >= counter.Duration) {
                     ReturnToNeutral();
                 }
+
                 return;
             }
 
@@ -59,7 +60,7 @@ namespace Characters.Player {
             player.Hitbox.Prepare(counter);
             player.CharacterAnimator.Play(counter.Animation);
         }
-        
+
         private void ReturnToNeutral(){
             if (player.Reader.BlockHeld) {
                 player.StateMachine.ChangeState(player.BlockState);
