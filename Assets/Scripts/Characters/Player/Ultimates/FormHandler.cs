@@ -36,8 +36,7 @@ namespace Characters.Player {
 
             player.CharacterAnimator.SetAnimations(form.FormAnimations);
             player.SetFormMoveSet(form.FormMoveSet);
-            player.Movement.SetSpeedMultiplier(form.SpeedMultiplier);
-            player.Movement.SetJumpMultiplier(form.JumpMultiplier);
+            player.Movement.SetStats(form.FormMovementStats);
             player.Health.SetDamageMultiplier(form.DamageMultiplier);
             player.Hurtbox.SetFormInvulnerable(form.Invulnerable);
             player.UltimateMeter.SetCanGain(form.MeterGainWhileTransformed);
@@ -58,8 +57,7 @@ namespace Characters.Player {
 
             player.CharacterAnimator.SetAnimations(null);
             player.SetFormMoveSet(null);
-            player.Movement.SetSpeedMultiplier(1f);
-            player.Movement.SetJumpMultiplier(1f);
+            player.Movement.SetStats(null);
             player.Health.SetDamageMultiplier(1f);
             player.Hurtbox.SetFormInvulnerable(false);
             player.UltimateMeter.SetCanGain(true);

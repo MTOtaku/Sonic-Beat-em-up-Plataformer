@@ -18,6 +18,8 @@ namespace Characters.Shared {
 
         [Header("Ar")]
         [SerializeField] private AnimationClip jump;
+        [SerializeField] private AnimationClip airJump;
+        [SerializeField] private AnimationClip fly;
         [SerializeField] private AnimationClip fall;
         [SerializeField] private AnimationClip airDodge;
         [SerializeField] private AnimationClip wallSlide;
@@ -51,6 +53,8 @@ namespace Characters.Shared {
         public AnimationClip Walk => walk;
 
         public AnimationClip Jump => jump;
+        public AnimationClip AirJump => airJump != null ? airJump : jump;
+        public AnimationClip Fly => fly != null ? fly : fall;
         public AnimationClip Fall => fall;
         public AnimationClip AirDodge => airDodge;
         public AnimationClip WallSlide => wallSlide;

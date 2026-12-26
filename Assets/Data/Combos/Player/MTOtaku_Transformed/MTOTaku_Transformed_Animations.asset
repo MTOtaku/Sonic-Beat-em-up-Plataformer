@@ -16,6 +16,8 @@ MonoBehaviour:
   idleLockOn: {fileID: 7400000, guid: 0286d4d306aeb0241ad09b65d71375f8, type: 2}
   walk: {fileID: 7400000, guid: 764f7c7b1970734469cec2f1758b7e3f, type: 2}
   jump: {fileID: 7400000, guid: 941fc47e6c050924da62f6f545fcff06, type: 2}
+  airJump: {fileID: 0}
+  fly: {fileID: 7400000, guid: 65339ccbf25c77147a2b363bb0818e91, type: 2}
   fall: {fileID: 7400000, guid: b1014b4633a2d864e86252408fbe3ae2, type: 2}
   airDodge: {fileID: 7400000, guid: 7e6588c40d34ab145b30ae13f39f4803, type: 2}
   wallSlide: {fileID: 7400000, guid: e43fd5b9d20dd694e99e177d74d1c240, type: 2}
@@ -33,4 +35,7 @@ MonoBehaviour:
   stunGround: {fileID: 0}
   stunAir: {fileID: 0}
   grabbed: {fileID: 0}
+  knockdown: {fileID: 0}
+  groundBounce: {fileID: 0}
+  getUp: {fileID: 0}
   extras: []

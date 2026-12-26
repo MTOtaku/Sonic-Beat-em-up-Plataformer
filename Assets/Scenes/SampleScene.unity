@@ -431,6 +431,10 @@ PrefabInstance:
       propertyPath: moveSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7076781643028299026, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
+      propertyPath: defaultStats
+      value: 
+      objectReference: {fileID: 11400000, guid: 1e4484c94b0a9ec459149af831957ce3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2646,6 +2650,10 @@ PrefabInstance:
       propertyPath: moveSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7076781643028299026, guid: f8cad84a94246fc44ad90f3b157cd1d4, type: 3}
+      propertyPath: defaultStats
+      value: 
+      objectReference: {fileID: 11400000, guid: 1e4484c94b0a9ec459149af831957ce3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
