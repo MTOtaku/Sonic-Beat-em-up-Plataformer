@@ -11,7 +11,7 @@ namespace Characters.Shared {
         [SerializeField] private float wallSlideSpeed = 2f;
         [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
 
-        public MovementStats Stats { get; private set; } 
+        public MovementStats Stats { get; private set; }
         public bool IsGrounded { get; private set; }
         public Vector3 WallNormal { get; private set; }
         public float VerticalVelocity => verticalVelocity;
@@ -63,7 +63,7 @@ namespace Characters.Shared {
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
         }
-        
+
         private void LateUpdate(){
             if (!IsAttached) {
                 return;
@@ -71,7 +71,7 @@ namespace Characters.Shared {
 
             transform.position = attachedTo.position;
         }
-        
+
         private void OnControllerColliderHit(ControllerColliderHit hit){
             if (Mathf.Abs(hit.normal.y) < 0.1f) {
                 WallNormal = hit.normal;

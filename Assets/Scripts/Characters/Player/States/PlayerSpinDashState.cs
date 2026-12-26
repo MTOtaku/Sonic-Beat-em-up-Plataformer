@@ -3,6 +3,14 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerSpinDashState : IState {
+        private enum Phase {
+            Charge,
+            Dash,
+            Braking,
+            Reaccelerating,
+            Recovery
+        }
+
         private readonly PlayerController player;
         private readonly SpinDashSpecial data;
         private Phase phase;
@@ -167,14 +175,6 @@ namespace Characters.Player {
 
             if (timer >= data.RecoveryTime)
                 player.StateMachine.ChangeState(player.IdleState);
-        }
-
-        private enum Phase {
-            Charge,
-            Dash,
-            Braking,
-            Reaccelerating,
-            Recovery
         }
     }
 }

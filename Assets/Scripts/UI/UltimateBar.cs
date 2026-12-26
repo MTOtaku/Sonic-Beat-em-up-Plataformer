@@ -24,14 +24,14 @@ namespace UI {
             normalSprite = fill.sprite;
             normalBackgroundSprite = background.sprite;
         }
-        
+
         private void OnEnable(){
             meter.Changed += OnMeterChanged;
             formHandler.FormChanged += OnFormChanged;
             targetFill = meter.Normalized;
             fill.fillAmount = targetFill;
         }
-        
+
         private void Update(){
             fill.fillAmount = Mathf.MoveTowards(fill.fillAmount, targetFill, fillSpeed * Time.deltaTime);
         }
@@ -40,7 +40,7 @@ namespace UI {
             meter.Changed -= OnMeterChanged;
             formHandler.FormChanged -= OnFormChanged;
         }
-        
+
         private void OnMeterChanged(float normalized){
             targetFill = normalized;
             fill.color = meter.CanUseUltimate ? readyColor : normalColor;

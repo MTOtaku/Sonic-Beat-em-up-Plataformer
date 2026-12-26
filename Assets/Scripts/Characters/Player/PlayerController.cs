@@ -92,7 +92,7 @@ namespace Characters.Player {
             BlockState = new PlayerBlockState(this);
             ParryState = new PlayerParryState(this);
         }
-        
+
         private void OnEnable(){
             Hurtbox.Hit += OnHit;
             Health.Died += OnDied;
@@ -120,7 +120,7 @@ namespace Characters.Player {
 
             StateMachine.Tick();
         }
-        
+
         private void OnDisable(){
             Hurtbox.Hit -= OnHit;
             Health.Died -= OnDied;
