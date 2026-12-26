@@ -56,7 +56,10 @@ namespace Characters.Player {
         }
 
         public bool CanAirAttack { get; private set; } = true;
-        public bool HasAirDodge { get; private set; } = true;
+
+        private int airJumpsUsed;
+        private int airDodgesUsed;
+        public bool HasAirDodge => airDodgesUsed < Movement.Stats.MaxAirDodges;
 
         public CharacterAnimations Animations => CharacterAnimator.Animations;
 
@@ -102,12 +105,13 @@ namespace Characters.Player {
         }
 
         public void ConsumeAirDodge(){
-            HasAirDodge = false;
+            airDodgesUsed++;
         }
 
         public void RestoreAirActions(){
             CanAirAttack = true;
-            HasAirDodge = true;
+            airJumpsUsed = 0;
+            airDodgesUsed = 0;
             airSpecialsUsed.Clear();
         }
 
@@ -118,6 +122,16 @@ namespace Characters.Player {
             }
 
             StateMachine.ChangeState(Reader.MoveInput != Vector2.zero ? WalkState : IdleState);
+        }
+
+        public bool TryAirJump(){
+            if (!Reader.JumpPressed || airJumpsUsed >= Movement.Stats.MaxAirJumps) {
+                return false;
+            }
+
+            airJumpsUsed++;
+            Movement.AirJump();
+            return true;
         }
 
         public bool TryStartSpecial(){

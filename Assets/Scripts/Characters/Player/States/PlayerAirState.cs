@@ -38,6 +38,12 @@ namespace Characters.Player {
                 return;
             }
             
+            if (player.TryAirJump()) {
+                isFalling = false;
+                player.CharacterAnimator.Play(player.Animations.AirJump);
+                return;
+            }
+            
             if (player.Movement.VerticalVelocity < 0 && player.Movement.HitWall && player.IsPushingWall) {
                 player.StateMachine.ChangeState(player.WallSlideState);
                 return;

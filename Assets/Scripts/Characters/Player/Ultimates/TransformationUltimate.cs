@@ -16,8 +16,8 @@ namespace Characters.Player {
         [field: SerializeField] public MoveSet FormMoveSet { get; private set; }
         
         [field: Header("Movimento")]
-        [field: SerializeField] public float SpeedMultiplier { get; private set; } = 1.3f;
-        [field: SerializeField] public float JumpMultiplier { get; private set; } = 1.2f;
+        [field: Tooltip("Ficha de movimento da forma (velocidade, pulos extras, voo). Vazio = mantém a do personagem.")]
+        [field: SerializeField] public MovementStats FormMovementStats { get; private set; }
         
         [field: Header("Defesa")]
         [field: SerializeField] public bool HealOnTransform { get; private set; } = true;

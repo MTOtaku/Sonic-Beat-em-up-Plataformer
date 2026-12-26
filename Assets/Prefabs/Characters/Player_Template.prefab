@@ -362,7 +362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1324cc117e2edca4390c69d4ce857377, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
-  moveSpeed: 5
+  defaultStats: {fileID: 11400000, guid: 1e4484c94b0a9ec459149af831957ce3, type: 2}
   jumpHeight: 1
   gravity: 25
   knockbackDeceleration: 20
@@ -418,6 +418,8 @@ MonoBehaviour:
   minKnockdownTime: 0.6
   groundBounceFactor: 0.35
   minGroundBounceSpeed: 3
+  airDrag: 3
+  bounceHorizontalKeep: 0.7
 --- !u!114 &8854185187197074846
 MonoBehaviour:
   m_ObjectHideFlags: 0

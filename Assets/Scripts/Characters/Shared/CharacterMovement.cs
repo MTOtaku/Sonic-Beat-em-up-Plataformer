@@ -4,15 +4,14 @@ namespace Characters.Shared {
     [RequireComponent(typeof(CharacterController))]
     public class CharacterMovement : MonoBehaviour {
         [Header("Basic Settings")] [SerializeField]
-        private float moveSpeed = 10.0f;
-
-        [SerializeField] private float jumpHeight = 1.0f;
+        private MovementStats defaultStats;
+        
         [SerializeField] private float gravity = 30f;
         [SerializeField] private float knockbackDeceleration = 20f;
         [SerializeField] private float wallSlideSpeed = 2f;
         [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
 
-
+        public MovementStats Stats { get; private set; }
         public bool IsGrounded { get; private set; }
         public Vector3 WallNormal { get; private set; }
         public float VerticalVelocity => verticalVelocity;
@@ -29,21 +28,28 @@ namespace Characters.Shared {
         private Transform attachedTo;
         private bool isWallSliding;
         private float gravityScale = 1f;
-        private float speedMultiplier = 1f;
-        private float jumpMultiplier = 1f;
         private bool hasAirDecelerationOverride;
         private float airDecelerationOverride;
 
+        private float JumpVelocity(float height){
+            return Mathf.Sqrt(2f * gravity * height);
+        }
+
         private void Awake(){
             controller = GetComponent<CharacterController>();
+            Stats = defaultStats;
         }
-        
+
+        public void SetStats(MovementStats stats){
+            Stats = stats != null ? stats : defaultStats;
+        }
+
         private void OnControllerColliderHit(ControllerColliderHit hit){
             if (Mathf.Abs(hit.normal.y) < 0.1f) {
                 WallNormal = hit.normal;
             }
         }
-        
+
         public void SetAirDeceleration(float deceleration){
             airDecelerationOverride = deceleration;
             hasAirDecelerationOverride = true;
@@ -57,14 +63,6 @@ namespace Characters.Shared {
             knockbackVelocity *= factor;
         }
         
-        public void SetSpeedMultiplier(float multiplier){
-            speedMultiplier = Mathf.Max(multiplier, 0f);
-        }
-
-        public void SetJumpMultiplier(float multiplier){
-            jumpMultiplier = Mathf.Max(multiplier, 0f);
-        }
-
         public void SetGravityScale(float scale){
             gravityScale = scale;
         }
@@ -72,7 +70,7 @@ namespace Characters.Shared {
         public void SetWallSliding(bool active){
             isWallSliding = active;
         }
-        
+
         public void SetVerticalVelocity(float velocity){
             verticalVelocity = velocity;
         }
@@ -87,10 +85,13 @@ namespace Characters.Shared {
         }
 
         public void Jump(){
-            if (IsGrounded) {
-                verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight * jumpMultiplier);
-            }
+            verticalVelocity = JumpVelocity(Stats.JumpHeight);
         }
+
+        public void AirJump(){
+            verticalVelocity = JumpVelocity(Stats.AirJumpHeight);
+        }
+
 
         public void StopFalling(){
             if (verticalVelocity < 0f) {
@@ -171,8 +172,7 @@ namespace Characters.Shared {
                 verticalVelocity = -wallSlideSpeed;
             }
 
-            Vector3 finalMove = (horizontal * moveSpeed * speedMultiplier) + (Vector3.up * verticalVelocity) +
-                                (knockbackVelocity);
+            Vector3 finalMove = (horizontal * Stats.MoveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
         }
