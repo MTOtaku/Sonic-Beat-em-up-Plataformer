@@ -3,7 +3,6 @@
 namespace Characters.Player {
     [RequireComponent(typeof(LockOn))]
     public class LockOnMarker : MonoBehaviour {
-
         [SerializeField] private GameObject markerPrefab;
         [SerializeField] private Vector3 offset = new Vector3(0f, 1.2f, 0f);
 

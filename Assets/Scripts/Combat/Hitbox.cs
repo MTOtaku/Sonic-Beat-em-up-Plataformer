@@ -9,6 +9,9 @@ namespace Combat {
         [SerializeField] private bool logHits;
         [SerializeField] private LayerMask targetLayers;
         [SerializeField] private bool radialKnockback;
+        public bool HasHit => hitAnyone;
+        public event Action Parried;
+        public event Action<ComboAction> Landed;
 
         private BoxCollider box;
         private readonly HashSet<Hurtbox> alreadyHit = new HashSet<Hurtbox>();
@@ -16,36 +19,12 @@ namespace Combat {
         private ComboAction currentAction;
 
         private bool hitAnyone;
-        public bool HasHit => hitAnyone;
-        public event Action Parried;
-        public event Action<ComboAction> Landed;
 
         private float power = 1f;
 
         private void Awake(){
             box = GetComponent<BoxCollider>();
             box.isTrigger = true;
-        }
-
-        public void Prepare(ComboAction action, float power = 1f){
-            currentAction = action;
-            this.power = power;
-            alreadyHit.Clear();
-            isActive = false;
-            hitAnyone = false;
-        }
-
-        public void Activate(){
-            // Evita um bug de agarrar 2 inimigos durante um ataque de grab que tenha continuação (como air dive grab e ground drag)
-            if (currentAction != null && currentAction.IsGrab && hitAnyone) {
-                return;
-            }
-            alreadyHit.Clear();
-            isActive = true;
-        }
-
-        public void Deactivate(){
-            isActive = false;
         }
 
         private void FixedUpdate(){
@@ -70,7 +49,7 @@ namespace Combat {
                 if (!alreadyHit.Add(hurtbox)) {
                     continue;
                 }
-                
+
                 Vector3 forward = box.transform.right;
 
                 if (radialKnockback) {
@@ -80,7 +59,7 @@ namespace Combat {
                     if (away.sqrMagnitude > 0.001f)
                         forward = away.normalized;
                 }
-                
+
                 HitData hit = new HitData {
                     Damage = currentAction.Damage,
                     Hitstun = currentAction.HitstunDuration * power,
@@ -123,6 +102,28 @@ namespace Combat {
             Gizmos.color = new Color(1f, 0f, 0f, 0.4f);
             Gizmos.matrix = box.transform.localToWorldMatrix;
             Gizmos.DrawCube(box.center, box.size);
+        }
+
+        public void Prepare(ComboAction action, float power = 1f){
+            currentAction = action;
+            this.power = power;
+            alreadyHit.Clear();
+            isActive = false;
+            hitAnyone = false;
+        }
+
+        public void Activate(){
+            // Evita um bug de agarrar 2 inimigos durante um ataque de grab que tenha continuação (como air dive grab e ground drag)
+            if (currentAction != null && currentAction.IsGrab && hitAnyone) {
+                return;
+            }
+
+            alreadyHit.Clear();
+            isActive = true;
+        }
+
+        public void Deactivate(){
+            isActive = false;
         }
     }
 }

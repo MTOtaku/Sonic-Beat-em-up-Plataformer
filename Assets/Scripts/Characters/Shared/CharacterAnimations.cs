@@ -4,20 +4,15 @@ using UnityEngine;
 namespace Characters.Shared {
     [CreateAssetMenu(fileName = "NewCharacterAnimations", menuName = "Characters/Character Animations")]
     public class CharacterAnimations : ScriptableObject {
-
-        [Serializable]
-        public struct NamedAnimation {
-            public string Name;
-            public AnimationClip Clip;
-        }
-
         [Header("Chão")]
         [SerializeField] private AnimationClip idle;
+
         [SerializeField] private AnimationClip idleLockOn;
         [SerializeField] private AnimationClip walk;
 
         [Header("Ar")]
         [SerializeField] private AnimationClip jump;
+
         [SerializeField] private AnimationClip airJump;
         [SerializeField] private AnimationClip fly;
         [SerializeField] private AnimationClip fall;
@@ -27,6 +22,7 @@ namespace Characters.Shared {
 
         [Header("Defesa")]
         [SerializeField] private AnimationClip groundBlockHold;
+
         [SerializeField] private AnimationClip groundBlockHit;
         [SerializeField] private AnimationClip airBlockHold;
         [SerializeField] private AnimationClip airBlockHit;
@@ -34,6 +30,7 @@ namespace Characters.Shared {
 
         [Header("Reações")]
         [SerializeField] private AnimationClip hurt;
+
         [SerializeField] private AnimationClip hurtAirRise;
         [SerializeField] private AnimationClip hurtAirFall;
         [SerializeField] private AnimationClip hurtAirFallLoop;
@@ -88,6 +85,12 @@ namespace Characters.Shared {
 
             clip = null;
             return false;
+        }
+
+        [Serializable]
+        public struct NamedAnimation {
+            public string Name;
+            public AnimationClip Clip;
         }
     }
 }

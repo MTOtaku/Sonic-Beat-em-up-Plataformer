@@ -29,6 +29,7 @@ namespace Characters.Player {
             if (timer < currentAction.Duration) {
                 return;
             }
+
             player.ReturnToNeutral();
         }
 

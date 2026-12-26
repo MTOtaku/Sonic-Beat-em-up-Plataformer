@@ -4,10 +4,11 @@ using Core.FSM;
 namespace Characters.Enemies {
     public class EnemyIdleState : IState {
         private readonly EnemyController enemy;
-        
+
         public EnemyIdleState(EnemyController enemy){
             this.enemy = enemy;
         }
+
         public void Enter(){
             enemy.Movement.Stop();
             enemy.CharacterAnimator.Play(enemy.Animations.Idle);
@@ -35,7 +36,6 @@ namespace Characters.Enemies {
         }
 
         public void Exit(){
-            
         }
     }
 }

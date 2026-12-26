@@ -4,13 +4,12 @@ using UnityEngine;
 namespace Characters.Player {
     [RequireComponent(typeof(PlayerController))]
     public class FormHandler : MonoBehaviour {
-        private PlayerController player;
-
         public TransformationUltimate ActiveForm { get; private set; }
         public bool IsRevertPending { get; private set; }
         public bool IsTransformed => ActiveForm != null;
 
         public event Action<TransformationUltimate> FormChanged;
+        private PlayerController player;
 
         private void Awake(){
             player = GetComponent<PlayerController>();
@@ -30,7 +29,7 @@ namespace Characters.Player {
         public void Apply(TransformationUltimate form){
             ActiveForm = form;
             IsRevertPending = false;
-            
+
             if (form.OverrideToughness)
                 player.Toughness.SetOverride(form.FormArmor, form.FormThrowThreshold);
 
@@ -52,7 +51,7 @@ namespace Characters.Player {
             if (!IsTransformed) {
                 return;
             }
-            
+
             ActiveForm = null;
 
             player.CharacterAnimator.SetAnimations(null);
@@ -62,7 +61,7 @@ namespace Characters.Player {
             player.Hurtbox.SetFormInvulnerable(false);
             player.UltimateMeter.SetCanGain(true);
             player.Toughness.ClearOverride();
-            
+
             FormChanged?.Invoke(null);
         }
     }

@@ -4,8 +4,6 @@ using UnityEngine;
 
 namespace Characters.Player {
     public class PlayerBeamUltimateState : IState {
-        private enum Phase { Startup, Firing, Recovery }
-
         private readonly PlayerController player;
         private readonly BeamUltimate data;
         private Phase phase;
@@ -81,6 +79,12 @@ namespace Characters.Player {
 
             if (data.RecoveryAnimation != null)
                 player.CharacterAnimator.Play(data.RecoveryAnimation);
+        }
+
+        private enum Phase {
+            Startup,
+            Firing,
+            Recovery
         }
     }
 }

@@ -16,6 +16,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(FormHandler))]
     [RequireComponent(typeof(AirActions))]
     public class PlayerController : MonoBehaviour {
+        [SerializeField] private MoveSet moveSet;
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
         public CharacterVisual Visual { get; private set; }
@@ -38,7 +39,7 @@ namespace Characters.Player {
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
         public PlayerAirState AirState { get; private set; }
-        public PlayerFlyState  FlyState { get; private set; }
+        public PlayerFlyState FlyState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
         public PlayerAirAttackState AirAttackState { get; private set; }
         public PlayerAirDodgeState AirDodgeState { get; private set; }
@@ -46,9 +47,6 @@ namespace Characters.Player {
         public PlayerWallJumpState WallJumpState { get; private set; }
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
-
-        [SerializeField] private MoveSet moveSet;
-        private MoveSet formMoveSet;
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
         public bool IsPushingWall {
@@ -60,6 +58,7 @@ namespace Characters.Player {
         }
 
         public CharacterAnimations Animations => CharacterAnimator.Animations;
+        private MoveSet formMoveSet;
 
 
         private void Awake(){
@@ -92,6 +91,40 @@ namespace Characters.Player {
             HurtState = new PlayerHurtState(this);
             BlockState = new PlayerBlockState(this);
             ParryState = new PlayerParryState(this);
+        }
+        
+        private void OnEnable(){
+            Hurtbox.Hit += OnHit;
+            Health.Died += OnDied;
+            Hitbox.Landed += OnHitLanded;
+        }
+
+        private void Start(){
+            StateMachine.ChangeState(IdleState);
+        }
+
+        private void Update(){
+            Reader.ReadInput();
+
+            if (Reader.LockOnPressed) {
+                LockOn.Toggle();
+            }
+
+            if (Reader.NextTargetPressed) {
+                LockOn.CycleNext();
+            }
+
+            if (Movement.IsGrounded) {
+                AirActions.Restore();
+            }
+
+            StateMachine.Tick();
+        }
+        
+        private void OnDisable(){
+            Hurtbox.Hit -= OnHit;
+            Health.Died -= OnDied;
+            Hitbox.Landed -= OnHitLanded;
         }
 
         public void SetFormMoveSet(MoveSet value){
@@ -204,7 +237,7 @@ namespace Characters.Player {
 
             return false;
         }
-        
+
         public bool TryStartAirAction(){
             if (TryStartUltimate()) {
                 return true;
@@ -224,7 +257,7 @@ namespace Characters.Player {
                     if (AirActions.HasDodge)
                         StateMachine.ChangeState(AirDodgeState);
 
-                    return true; 
+                    return true;
                 }
 
                 StateMachine.ChangeState(BlockState);
@@ -233,7 +266,7 @@ namespace Characters.Player {
 
             return false;
         }
-        
+
         public bool TryStartFlight(){
             if (!Reader.JumpPressed || !Movement.Stats.CanFly || !AirActions.HasFlightTime) {
                 return false;
@@ -241,40 +274,6 @@ namespace Characters.Player {
 
             StateMachine.ChangeState(FlyState);
             return true;
-        }
-
-        private void Start(){
-            StateMachine.ChangeState(IdleState);
-        }
-
-        private void Update(){
-            Reader.ReadInput();
-
-            if (Reader.LockOnPressed) {
-                LockOn.Toggle();
-            }
-
-            if (Reader.NextTargetPressed) {
-                LockOn.CycleNext();
-            }
-
-            if (Movement.IsGrounded) {
-                AirActions.Restore();
-            }
-
-            StateMachine.Tick();
-        }
-
-        private void OnEnable(){
-            Hurtbox.Hit += OnHit;
-            Health.Died += OnDied;
-            Hitbox.Landed += OnHitLanded;
-        }
-
-        private void OnDisable(){
-            Hurtbox.Hit -= OnHit;
-            Health.Died -= OnDied;
-            Hitbox.Landed -= OnHitLanded;
         }
 
         public void UpdateFacing(Vector2 input){

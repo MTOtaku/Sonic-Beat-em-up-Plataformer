@@ -5,18 +5,17 @@ using UnityEngine;
 namespace Characters.Player {
     [RequireComponent(typeof(CharacterMovement))]
     public class AirActions : MonoBehaviour {
-        private CharacterMovement movement;
-        private int jumpsUsed;
-        private int dodgesUsed;
-        private float flightTimeUsed;
-        private readonly Dictionary<SpecialAction, int> specialsUsed = new Dictionary<SpecialAction, int>();
-
         public bool CanAttack { get; private set; } = true;
         public bool HasJump => jumpsUsed < Stats.MaxAirJumps;
         public bool HasDodge => dodgesUsed < Stats.MaxAirDodges;
         public bool HasFlightTime => Stats.MaxFlightTime <= 0f || flightTimeUsed < Stats.MaxFlightTime;
 
         private MovementStats Stats => movement.Stats;
+        private CharacterMovement movement;
+        private int jumpsUsed;
+        private int dodgesUsed;
+        private float flightTimeUsed;
+        private readonly Dictionary<SpecialAction, int> specialsUsed = new Dictionary<SpecialAction, int>();
 
         private void Awake(){
             movement = GetComponent<CharacterMovement>();

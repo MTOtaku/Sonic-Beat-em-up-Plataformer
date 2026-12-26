@@ -6,7 +6,8 @@ namespace Characters.Enemies {
     public class EnemyHurtState : EnemyHitReactionState {
         private float timer;
 
-        public EnemyHurtState(EnemyController enemy) : base(enemy){ }
+        public EnemyHurtState(EnemyController enemy) : base(enemy){
+        }
 
         public override void Enter(){
             enemy.Movement.Stop();

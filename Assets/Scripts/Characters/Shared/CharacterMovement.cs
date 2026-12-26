@@ -5,13 +5,13 @@ namespace Characters.Shared {
     public class CharacterMovement : MonoBehaviour {
         [Header("Basic Settings")] [SerializeField]
         private MovementStats defaultStats;
-        
+
         [SerializeField] private float gravity = 30f;
         [SerializeField] private float knockbackDeceleration = 20f;
         [SerializeField] private float wallSlideSpeed = 2f;
         [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
 
-        public MovementStats Stats { get; private set; }
+        public MovementStats Stats { get; private set; } 
         public bool IsGrounded { get; private set; }
         public Vector3 WallNormal { get; private set; }
         public float VerticalVelocity => verticalVelocity;
@@ -31,23 +31,59 @@ namespace Characters.Shared {
         private bool hasAirDecelerationOverride;
         private float airDecelerationOverride;
 
-        private float JumpVelocity(float height){
-            return Mathf.Sqrt(2f * gravity * height);
-        }
-
         private void Awake(){
             controller = GetComponent<CharacterController>();
             Stats = defaultStats;
         }
 
-        public void SetStats(MovementStats stats){
-            Stats = stats != null ? stats : defaultStats;
-        }
+        void Update(){
+            if (IsAttached) {
+                return;
+            }
 
+            if (IsGrounded && verticalVelocity < 0f) {
+                verticalVelocity = -2f;
+            }
+
+            Vector3 horizontal = new Vector3(moveInput.x, 0f, moveInput.y);
+            if (horizontal.sqrMagnitude > 1f) {
+                horizontal.Normalize();
+            }
+
+            float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
+            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, deceleration * Time.deltaTime);
+
+            verticalVelocity -= gravity * gravityScale * Time.deltaTime;
+
+            if (isWallSliding && verticalVelocity < -wallSlideSpeed) {
+                verticalVelocity = -wallSlideSpeed;
+            }
+
+            Vector3 finalMove = (horizontal * Stats.MoveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
+            collisionFlags = controller.Move(finalMove * Time.deltaTime);
+            IsGrounded = controller.isGrounded;
+        }
+        
+        private void LateUpdate(){
+            if (!IsAttached) {
+                return;
+            }
+
+            transform.position = attachedTo.position;
+        }
+        
         private void OnControllerColliderHit(ControllerColliderHit hit){
             if (Mathf.Abs(hit.normal.y) < 0.1f) {
                 WallNormal = hit.normal;
             }
+        }
+
+        private float JumpVelocity(float height){
+            return Mathf.Sqrt(2f * gravity * height);
+        }
+
+        public void SetStats(MovementStats stats){
+            Stats = stats != null ? stats : defaultStats;
         }
 
         public void SetAirDeceleration(float deceleration){
@@ -62,7 +98,7 @@ namespace Characters.Shared {
         public void ScaleImpulse(float factor){
             knockbackVelocity *= factor;
         }
-        
+
         public void SetGravityScale(float scale){
             gravityScale = scale;
         }
@@ -139,42 +175,6 @@ namespace Characters.Shared {
             controller.enabled = true;
             verticalVelocity = 0f;
             knockbackVelocity = Vector3.zero;
-        }
-
-        private void LateUpdate(){
-            if (!IsAttached) {
-                return;
-            }
-
-            transform.position = attachedTo.position;
-        }
-
-        void Update(){
-            if (IsAttached) {
-                return;
-            }
-
-            if (IsGrounded && verticalVelocity < 0f) {
-                verticalVelocity = -2f;
-            }
-
-            Vector3 horizontal = new Vector3(moveInput.x, 0f, moveInput.y);
-            if (horizontal.sqrMagnitude > 1f) {
-                horizontal.Normalize();
-            }
-
-            float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
-            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, deceleration * Time.deltaTime);
-
-            verticalVelocity -= gravity * gravityScale * Time.deltaTime;
-
-            if (isWallSliding && verticalVelocity < -wallSlideSpeed) {
-                verticalVelocity = -wallSlideSpeed;
-            }
-
-            Vector3 finalMove = (horizontal * Stats.MoveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
-            collisionFlags = controller.Move(finalMove * Time.deltaTime);
-            IsGrounded = controller.isGrounded;
         }
     }
 }

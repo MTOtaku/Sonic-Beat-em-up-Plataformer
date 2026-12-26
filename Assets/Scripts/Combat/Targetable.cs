@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Combat {
     public class Targetable : MonoBehaviour {
-
         private static readonly List<Targetable> all = new List<Targetable>();
 
         public static IReadOnlyList<Targetable> All => all;

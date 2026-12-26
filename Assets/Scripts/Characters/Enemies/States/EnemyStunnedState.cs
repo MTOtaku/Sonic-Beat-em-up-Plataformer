@@ -20,10 +20,6 @@ namespace Characters.Enemies {
             enemy.CharacterAnimator.Play(isOnGround ? enemy.Animations.StunGround : enemy.Animations.StunAir);
         }
 
-        public void SetDuration(float stunDuration){
-            duration = stunDuration;
-        }
-
         public void Tick(){
             timer += Time.deltaTime;
 
@@ -39,6 +35,10 @@ namespace Characters.Enemies {
         }
 
         public void Exit(){
+        }
+
+        public void SetDuration(float stunDuration){
+            duration = stunDuration;
         }
     }
 }
