@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using Characters.Shared;
 using Combat;
 using Core.FSM;
@@ -13,6 +12,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(LockOn))]
     [RequireComponent(typeof(UltimateMeter))]
     [RequireComponent(typeof(FormHandler))]
+    [RequireComponent(typeof(AirActions))]
     public class PlayerController : MonoBehaviour {
         public CharacterMovement Movement { get; private set; }
         public PlayerInputReader Reader { get; private set; }
@@ -29,6 +29,7 @@ namespace Characters.Player {
         public UltimateMeter UltimateMeter { get; private set; }
         public AnimationEventReceiver AnimationEvents { get; private set; }
         public FormHandler FormHandler { get; private set; }
+        public AirActions AirActions { get; private set; }
 
 
         public StateMachine StateMachine { get; private set; }
@@ -56,17 +57,7 @@ namespace Characters.Player {
             }
         }
 
-        public bool CanAirAttack { get; private set; } = true;
-
-        private int airJumpsUsed;
-        private int airDodgesUsed;
-        public bool HasAirDodge => airDodgesUsed < Movement.Stats.MaxAirDodges;
-        
-        private float flightTimeUsed;
-
         public CharacterAnimations Animations => CharacterAnimator.Animations;
-
-        private readonly Dictionary<SpecialAction, int> airSpecialsUsed = new Dictionary<SpecialAction, int>();
 
 
         private void Awake(){
@@ -84,6 +75,7 @@ namespace Characters.Player {
             UltimateMeter = GetComponent<UltimateMeter>();
             AnimationEvents = GetComponentInChildren<AnimationEventReceiver>();
             FormHandler = GetComponent<FormHandler>();
+            AirActions = GetComponent<AirActions>();
 
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -104,22 +96,6 @@ namespace Characters.Player {
             formMoveSet = value;
         }
 
-        public void ConsumeAirAttack(){
-            CanAirAttack = false;
-        }
-
-        public void ConsumeAirDodge(){
-            airDodgesUsed++;
-        }
-
-        public void RestoreAirActions(){
-            CanAirAttack = true;
-            airJumpsUsed = 0;
-            airDodgesUsed = 0;
-            flightTimeUsed = 0f;
-            airSpecialsUsed.Clear();
-        }
-
         public void ReturnToNeutral(){
             if (!Movement.IsGrounded) {
                 StateMachine.ChangeState(AirState);
@@ -130,11 +106,11 @@ namespace Characters.Player {
         }
 
         public bool TryAirJump(){
-            if (!Reader.JumpPressed || airJumpsUsed >= Movement.Stats.MaxAirJumps) {
+            if (!Reader.JumpPressed || !AirActions.HasJump) {
                 return false;
             }
 
-            airJumpsUsed++;
+            AirActions.ConsumeJump();
             Movement.AirJump();
             return true;
         }
@@ -151,14 +127,8 @@ namespace Characters.Player {
                 return false;
             }
 
-            if (airborne) {
-                airSpecialsUsed.TryGetValue(special, out int used);
-
-                if (used >= special.MaxAirUses) {
-                    return false;
-                }
-
-                airSpecialsUsed[special] = used + 1;
+            if (airborne && !AirActions.TryUseSpecial(special)) {
+                return false;
             }
 
             if (direction == AttackDirection.Forward || direction == AttackDirection.Back) {
@@ -242,14 +212,14 @@ namespace Characters.Player {
                 return true;
             }
 
-            if (Reader.AttackPressed && CanAirAttack && MoveSet.Air.Length > 0) {
+            if (Reader.AttackPressed && AirActions.CanAttack && MoveSet.Air.Length > 0) {
                 StateMachine.ChangeState(AirAttackState);
                 return true;
             }
 
             if (Reader.BlockPressed) {
                 if (MoveSet.CanAirDodge) {
-                    if (HasAirDodge)
+                    if (AirActions.HasDodge)
                         StateMachine.ChangeState(AirDodgeState);
 
                     return true; 
@@ -263,13 +233,7 @@ namespace Characters.Player {
         }
         
         public bool TryStartFlight(){
-            MovementStats stats = Movement.Stats;
-
-            if (!Reader.JumpPressed || !stats.CanFly) {
-                return false;
-            }
-
-            if (stats.MaxFlightTime > 0f && flightTimeUsed >= stats.MaxFlightTime) {
+            if (!Reader.JumpPressed || !Movement.Stats.CanFly || !AirActions.HasFlightTime) {
                 return false;
             }
 
@@ -277,11 +241,6 @@ namespace Characters.Player {
             return true;
         }
 
-        public bool ConsumeFlightTime(float time){
-            flightTimeUsed += time;
-            return Movement.Stats.MaxFlightTime > 0f && flightTimeUsed >= Movement.Stats.MaxFlightTime;
-        }
-        
         private void Start(){
             StateMachine.ChangeState(IdleState);
         }
@@ -298,7 +257,7 @@ namespace Characters.Player {
             }
 
             if (Movement.IsGrounded) {
-                RestoreAirActions();
+                AirActions.Restore();
             }
 
             StateMachine.Tick();

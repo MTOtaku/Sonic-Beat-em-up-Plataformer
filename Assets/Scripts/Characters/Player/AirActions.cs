@@ -1,0 +1,61 @@
+﻿using System.Collections.Generic;
+using Characters.Shared;
+using UnityEngine;
+
+namespace Characters.Player {
+    [RequireComponent(typeof(CharacterMovement))]
+    public class AirActions : MonoBehaviour {
+        private CharacterMovement movement;
+        private int jumpsUsed;
+        private int dodgesUsed;
+        private float flightTimeUsed;
+        private readonly Dictionary<SpecialAction, int> specialsUsed = new Dictionary<SpecialAction, int>();
+
+        public bool CanAttack { get; private set; } = true;
+        public bool HasJump => jumpsUsed < Stats.MaxAirJumps;
+        public bool HasDodge => dodgesUsed < Stats.MaxAirDodges;
+        public bool HasFlightTime => Stats.MaxFlightTime <= 0f || flightTimeUsed < Stats.MaxFlightTime;
+
+        private MovementStats Stats => movement.Stats;
+
+        private void Awake(){
+            movement = GetComponent<CharacterMovement>();
+        }
+
+        public void ConsumeAttack(){
+            CanAttack = false;
+        }
+
+        public void ConsumeJump(){
+            jumpsUsed++;
+        }
+
+        public void ConsumeDodge(){
+            dodgesUsed++;
+        }
+
+        public bool ConsumeFlightTime(float time){
+            flightTimeUsed += time;
+            return !HasFlightTime;
+        }
+
+        public bool TryUseSpecial(SpecialAction special){
+            specialsUsed.TryGetValue(special, out int used);
+
+            if (used >= special.MaxAirUses) {
+                return false;
+            }
+
+            specialsUsed[special] = used + 1;
+            return true;
+        }
+
+        public void Restore(){
+            CanAttack = true;
+            jumpsUsed = 0;
+            dodgesUsed = 0;
+            flightTimeUsed = 0f;
+            specialsUsed.Clear();
+        }
+    }
+}

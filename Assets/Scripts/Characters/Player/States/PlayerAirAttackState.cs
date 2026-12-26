@@ -17,7 +17,7 @@ namespace Characters.Player {
         }
 
         public void Enter(){
-            player.ConsumeAirAttack();
+            player.AirActions.ConsumeAttack();
             player.Movement.Stop();
             isFollowUp = false;
             StartHit(0, player.Reader.MoveInput);
