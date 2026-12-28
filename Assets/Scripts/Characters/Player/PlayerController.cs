@@ -232,7 +232,7 @@ namespace Characters.Player {
                 return true;
             }
             
-            if (Reader.DoubleTapDirection != Vector2.zero) {
+            if (Reader.DoubleTapDirection != Vector2.zero && QuickStepState.IsReady) {
                 QuickStepState.SetDirection(Reader.DoubleTapDirection);
                 StateMachine.ChangeState(QuickStepState);
                 return true;

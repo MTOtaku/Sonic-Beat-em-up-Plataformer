@@ -23,9 +23,10 @@ MonoBehaviour:
   <MaxAirDodges>k__BackingField: 1
   <JumpCutMultiplier>k__BackingField: 0.5
   <CoyoteTime>k__BackingField: 0.1
-  <QuickStepSpeed>k__BackingField: 8
+  <QuickStepSpeed>k__BackingField: 9
   <QuickStepDuration>k__BackingField: 0.2
   <QuickStepInvulnerability>k__BackingField: 0.12
+  <QuickStepCooldown>k__BackingField: 0.35
   <CanFly>k__BackingField: 0
   <FlyRiseSpeed>k__BackingField: 4
   <FlyFallSpeed>k__BackingField: 1.5

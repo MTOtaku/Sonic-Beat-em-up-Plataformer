@@ -45,6 +45,9 @@ namespace Characters.Shared {
         [field: Tooltip("Tempo invulnerável no começo do passo, em segundos (0 = sem invulnerabilidade)")]
         [field: SerializeField] public float QuickStepInvulnerability { get; private set; } = 0.12f;
         
+        [field: Tooltip("Tempo depois do fim do passo até poder dar outro, em segundos")]
+        [field: SerializeField] public float QuickStepCooldown { get; private set; } = 0.35f;
+        
         [field: Header("Voo")]
         [field: Tooltip("Pode voar. No ar, sem pulos extras sobrando, apertar o pulo começa o voo.")]
         [field: SerializeField] public bool CanFly { get; private set; }

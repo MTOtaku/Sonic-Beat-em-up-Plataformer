@@ -6,6 +6,9 @@ namespace Characters.Player {
         private readonly PlayerController player;
         private Vector2 direction;
         private float timer;
+        private float readyTime;
+
+        public bool IsReady => Time.time >= readyTime;
 
         public PlayerQuickStepState(PlayerController player){
             this.player = player;
@@ -48,6 +51,7 @@ namespace Characters.Player {
 
         public void Exit(){
             player.Hurtbox.SetInvulnerable(false);
+            readyTime = Time.time + player.Movement.Stats.QuickStepCooldown;
         }
     }
 }
