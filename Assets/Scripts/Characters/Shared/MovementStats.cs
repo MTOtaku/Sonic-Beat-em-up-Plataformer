@@ -7,7 +7,7 @@ namespace Characters.Shared {
         [field: SerializeField] public float MoveSpeed { get; private set; } = 5f;
 
         [field: SerializeField] public float JumpHeight { get; private set; } = 1f;
-        
+
         [field: Tooltip("Velocidade no eixo Z (profundidade) em relação ao X. 0.6 = anda a 60% da velocidade pra cima e pra baixo.")]
         [field: SerializeField] public float DepthSpeedMultiplier { get; private set; } = 0.6f;
 
@@ -18,10 +18,9 @@ namespace Characters.Shared {
         [field: SerializeField] public float Deceleration { get; private set; } = 50f;
 
         [field: Header("Ar")]
-        
         [field: Tooltip("Controle no ar: quão rápido acelera, freia e muda de direção durante um pulo. Menor = pulo mais 'comprometido'.")]
         [field: SerializeField] public float AirAcceleration { get; private set; } = 25f;
-        
+
         [field: SerializeField] public int MaxAirJumps { get; private set; }
 
         [field: Tooltip("Altura de cada pulo extra no ar")]
@@ -29,13 +28,13 @@ namespace Characters.Shared {
 
         [field: Tooltip("Quantos air dodges por pulo (só vale se o MoveSet tiver Can Air Dodge)")]
         [field: SerializeField] public int MaxAirDodges { get; private set; } = 1;
-        
+
         [field: Tooltip("Quanto da velocidade de subida sobra ao soltar o pulo cedo. 0.5 = corta pela metade (pulo baixo). 1 = sem pulo variável.")]
         [field: SerializeField] public float JumpCutMultiplier { get; private set; } = 0.5f;
 
         [field: Tooltip("Tempo pra ainda conseguir pular depois de sair de uma borda andando, em segundos")]
         [field: SerializeField] public float CoyoteTime { get; private set; } = 0.1f;
-        
+
 
         [field: Header("Voo")]
         [field: Tooltip("Pode voar. No ar, sem pulos extras sobrando, apertar o pulo começa o voo.")]

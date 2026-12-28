@@ -230,12 +230,6 @@ namespace Characters.Player {
                 return true;
             }
 
-            if (Reader.JumpPressed) {
-                Movement.Jump();
-                StateMachine.ChangeState(AirState);
-                return true;
-            }
-
             if (Reader.JumpBuffered) {
                 Reader.ConsumeJumpBuffer();
                 AirActions.ConsumeCoyote();

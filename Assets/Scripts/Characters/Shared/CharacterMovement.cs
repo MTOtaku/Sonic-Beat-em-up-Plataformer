@@ -46,7 +46,7 @@ namespace Characters.Shared {
             if (IsGrounded && verticalVelocity < 0f) {
                 verticalVelocity = -2f;
             }
-            
+
             Vector3 horizontal = new Vector3(moveInput.x, 0f, moveInput.y);
             if (horizontal.sqrMagnitude > 1f) {
                 horizontal.Normalize();
@@ -86,7 +86,7 @@ namespace Characters.Shared {
         private float JumpVelocity(float height){
             return Mathf.Sqrt(2f * gravity * height);
         }
-        
+
         private float MoveRate(Vector3 targetVelocity){
             if (!IsGrounded) {
                 return Stats.AirAcceleration;
@@ -145,7 +145,7 @@ namespace Characters.Shared {
             verticalVelocity = JumpVelocity(Stats.AirJumpHeight);
             canCutJump = true;
         }
-        
+
         public void CutJump(){
             if (!canCutJump || verticalVelocity <= 0f) {
                 return;
@@ -159,6 +159,7 @@ namespace Characters.Shared {
             if (verticalVelocity < 0f) {
                 verticalVelocity = 0f;
             }
+
             canCutJump = false;
         }
 
