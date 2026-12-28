@@ -55,7 +55,8 @@ namespace Characters.Shared {
                 horizontal.Normalize();
             }
 
-            Vector3 targetVelocity = new Vector3(horizontal.x, 0f, horizontal.z * Stats.DepthSpeedMultiplier) * Stats.MoveSpeed;
+            float speed = isRunning ? Stats.RunSpeed : Stats.MoveSpeed;
+            Vector3 targetVelocity = new Vector3(horizontal.x, 0f, horizontal.z * Stats.DepthSpeedMultiplier) * speed;
             moveVelocity = Vector3.MoveTowards(moveVelocity, targetVelocity, MoveRate(targetVelocity) * Time.deltaTime);
 
             float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
@@ -133,11 +134,11 @@ namespace Characters.Shared {
             verticalVelocity = velocity;
             canCutJump = false;
         }
-        
+
         public void SetRunning(bool running){
             isRunning = running;
         }
-        
+
         public void WallJump(Vector3 wallNormal){
             knockbackVelocity = wallNormal * wallJumpForce.x;
             verticalVelocity = wallJumpForce.y;

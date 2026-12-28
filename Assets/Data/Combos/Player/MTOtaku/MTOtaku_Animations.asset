@@ -18,7 +18,7 @@ MonoBehaviour:
   turn: {fileID: 7400000, guid: 4bc33702237f55842ace44e22a4fa66c, type: 2}
   run: {fileID: 7400000, guid: 3483bc829a271b04c93d6991d111295a, type: 2}
   runBrake: {fileID: 7400000, guid: 7baf77783c0da45429e4cc09a3dd32b8, type: 2}
-  quickStep: {fileID: 7400000, guid: 7baf77783c0da45429e4cc09a3dd32b8, type: 2}
+  quickStep: {fileID: 7400000, guid: 9a37fe487d3200c45a2fc4cbdccd18a8, type: 2}
   jump: {fileID: 7400000, guid: 48b8eaff61213d944838f560724f464b, type: 2}
   airJump: {fileID: 0}
   fly: {fileID: 0}

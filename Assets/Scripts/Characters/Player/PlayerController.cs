@@ -48,7 +48,7 @@ namespace Characters.Player {
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
         public PlayerQuickStepState QuickStepState { get; private set; }
-        public PlayerRunState  RunState { get; private set; }
+        public PlayerRunState RunState { get; private set; }
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
         public bool IsPushingWall {
@@ -233,13 +233,13 @@ namespace Characters.Player {
                 StateMachine.ChangeState(AttackState);
                 return true;
             }
-            
+
             if (Reader.DoubleTapDirection != Vector2.zero && QuickStepState.IsReady) {
                 QuickStepState.SetDirection(Reader.DoubleTapDirection);
                 StateMachine.ChangeState(QuickStepState);
                 return true;
             }
-            
+
             if (Reader.JumpBuffered) {
                 Reader.ConsumeJumpBuffer();
                 AirActions.ConsumeCoyote();
@@ -289,7 +289,7 @@ namespace Characters.Player {
             StateMachine.ChangeState(FlyState);
             return true;
         }
-        
+
         public bool TryCoyoteJump(){
             if (!Reader.JumpBuffered || !AirActions.HasCoyote) {
                 return false;
@@ -300,7 +300,7 @@ namespace Characters.Player {
             Movement.Jump();
             return true;
         }
-        
+
         public void UpdateFacing(Vector2 input){
             if (LockOn.IsLocked) {
                 Visual.FaceTarget(LockOn.CurrentTarget.transform.position);
