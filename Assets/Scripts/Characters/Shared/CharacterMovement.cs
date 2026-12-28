@@ -10,6 +10,8 @@ namespace Characters.Shared {
         [SerializeField] private float knockbackDeceleration = 20f;
         [SerializeField] private float wallSlideSpeed = 2f;
         [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
+        [SerializeField] private float groundSnapDistance = 0.5f;
+        [SerializeField] private LayerMask groundLayers = ~0;
 
         private CharacterController controller;
         private Vector2 moveInput;
@@ -46,7 +48,9 @@ namespace Characters.Shared {
             if (IsAttached) {
                 return;
             }
-
+            
+            bool wasGrounded = IsGrounded;
+            
             if (IsGrounded && verticalVelocity < 0f) {
                 verticalVelocity = -2f;
             }
@@ -73,6 +77,8 @@ namespace Characters.Shared {
             Vector3 finalMove = moveVelocity + (Vector3.up * verticalVelocity) + knockbackVelocity;
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
+            SnapToGround(wasGrounded);
+            
             if (HasLanded) {
                 hasRunMomentum = false;   
             }
@@ -230,6 +236,26 @@ namespace Characters.Shared {
         
         public void KeepRunMomentum(){
             hasRunMomentum = true;
+        }
+        
+        private void SnapToGround(bool wasGrounded){
+            if (!wasGrounded || IsGrounded || verticalVelocity > 0f) {
+                return;
+            }
+
+            Vector3 origin = transform.position + Vector3.up * 0.1f;
+            float maxDistance = groundSnapDistance + 0.1f;
+
+            if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, maxDistance, groundLayers, QueryTriggerInteraction.Ignore)) {
+                return;
+            }
+
+            if (Vector3.Angle(hit.normal, Vector3.up) > controller.slopeLimit) {
+                return;
+            }
+
+            controller.Move(Vector3.down * hit.distance);
+            IsGrounded = controller.isGrounded;
         }
     }
 }
