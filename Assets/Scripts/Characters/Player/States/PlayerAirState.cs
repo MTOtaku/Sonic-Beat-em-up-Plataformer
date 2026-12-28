@@ -16,12 +16,21 @@ namespace Characters.Player {
         }
 
         public void Tick(){
+            if (!player.Reader.JumpHeld)
+                player.Movement.CutJump();
+            
             if (player.Movement.HasLanded) {
                 player.ReturnToNeutral();
                 return;
             }
 
             if (player.TryStartAirAction()) {
+                return;
+            }
+            
+            if (player.TryCoyoteJump()) {
+                isFalling = false;
+                player.CharacterAnimator.Play(player.Animations.Jump);
                 return;
             }
 

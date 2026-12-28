@@ -10,12 +10,20 @@ namespace Characters.Player {
         public bool HasDodge => dodgesUsed < Stats.MaxAirDodges;
         public bool HasFlightTime => Stats.MaxFlightTime <= 0f || flightTimeUsed < Stats.MaxFlightTime;
 
+        public bool HasCoyote => hasCoyote
+                                 && movement.VerticalVelocity <= 0f
+                                 && Time.time - lastGroundedTime <= Stats.CoyoteTime;
+
         private MovementStats Stats => movement.Stats;
+
         private CharacterMovement movement;
         private int jumpsUsed;
         private int dodgesUsed;
         private float flightTimeUsed;
         private readonly Dictionary<SpecialAction, int> specialsUsed = new Dictionary<SpecialAction, int>();
+
+        private float lastGroundedTime = float.NegativeInfinity;
+        private bool hasCoyote;
 
         private void Awake(){
             movement = GetComponent<CharacterMovement>();
@@ -55,6 +63,12 @@ namespace Characters.Player {
             dodgesUsed = 0;
             flightTimeUsed = 0f;
             specialsUsed.Clear();
+            lastGroundedTime = Time.time;
+            hasCoyote = true;
+        }
+
+        public void ConsumeCoyote(){
+            hasCoyote = false;
         }
     }
 }

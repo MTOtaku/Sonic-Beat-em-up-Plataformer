@@ -20,8 +20,9 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.IdleState);
                 return;
             }
-
+            
             if (player.Reader.JumpPressed) {
+                player.Reader.ConsumeJumpBuffer();
                 player.StateMachine.ChangeState(player.WallJumpState);
                 return;
             }

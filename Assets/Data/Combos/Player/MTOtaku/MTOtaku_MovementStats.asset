@@ -14,6 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.MovementStats
   <MoveSpeed>k__BackingField: 5
   <JumpHeight>k__BackingField: 1
+  <DepthSpeedMultiplier>k__BackingField: 0.6
+  <Acceleration>k__BackingField: 60
+  <Deceleration>k__BackingField: 50
+  <AirAcceleration>k__BackingField: 25
   <MaxAirJumps>k__BackingField: 1
   <AirJumpHeight>k__BackingField: 0.8
   <MaxAirDodges>k__BackingField: 1
+  <JumpCutMultiplier>k__BackingField: 0.5
+  <CoyoteTime>k__BackingField: 0.1
+  <QuickStepSpeed>k__BackingField: 9
+  <QuickStepDuration>k__BackingField: 0.2
+  <QuickStepInvulnerability>k__BackingField: 0.12
+  <QuickStepCooldown>k__BackingField: 0.35
+  <RunSpeed>k__BackingField: 12
+  <RunBrakeDeceleration>k__BackingField: 20
+  <CanFly>k__BackingField: 0
+  <FlyRiseSpeed>k__BackingField: 4
+  <FlyFallSpeed>k__BackingField: 1.5
+  <MaxFlightTime>k__BackingField: 3
+  <DoubleTapWindow>k__BackingField: 0.3

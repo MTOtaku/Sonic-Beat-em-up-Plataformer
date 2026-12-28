@@ -56,6 +56,8 @@ namespace Characters.Player {
                 return false;
             }
 
+            player.Reader.ConsumeJumpBuffer();
+
             bool isDoubleTap = Time.time - lastJumpTime <= player.Movement.Stats.DoubleTapWindow;
             lastJumpTime = Time.time;
             return isDoubleTap;

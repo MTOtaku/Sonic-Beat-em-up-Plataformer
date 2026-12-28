@@ -47,6 +47,8 @@ namespace Characters.Player {
         public PlayerWallJumpState WallJumpState { get; private set; }
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
+        public PlayerQuickStepState QuickStepState { get; private set; }
+        public PlayerRunState RunState { get; private set; }
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
         public bool IsPushingWall {
@@ -91,6 +93,8 @@ namespace Characters.Player {
             HurtState = new PlayerHurtState(this);
             BlockState = new PlayerBlockState(this);
             ParryState = new PlayerParryState(this);
+            QuickStepState = new PlayerQuickStepState(this);
+            RunState = new PlayerRunState(this);
         }
 
         private void OnEnable(){
@@ -145,6 +149,7 @@ namespace Characters.Player {
                 return false;
             }
 
+            Reader.ConsumeJumpBuffer();
             AirActions.ConsumeJump();
             Movement.AirJump();
             return true;
@@ -229,7 +234,15 @@ namespace Characters.Player {
                 return true;
             }
 
-            if (Reader.JumpPressed) {
+            if (Reader.DoubleTapDirection != Vector2.zero && QuickStepState.IsReady) {
+                QuickStepState.SetDirection(Reader.DoubleTapDirection);
+                StateMachine.ChangeState(QuickStepState);
+                return true;
+            }
+
+            if (Reader.JumpBuffered) {
+                Reader.ConsumeJumpBuffer();
+                AirActions.ConsumeCoyote();
                 Movement.Jump();
                 StateMachine.ChangeState(AirState);
                 return true;
@@ -272,7 +285,19 @@ namespace Characters.Player {
                 return false;
             }
 
+            Reader.ConsumeJumpBuffer();
             StateMachine.ChangeState(FlyState);
+            return true;
+        }
+
+        public bool TryCoyoteJump(){
+            if (!Reader.JumpBuffered || !AirActions.HasCoyote) {
+                return false;
+            }
+
+            Reader.ConsumeJumpBuffer();
+            AirActions.ConsumeCoyote();
+            Movement.Jump();
             return true;
         }
 

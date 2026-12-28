@@ -11,7 +11,7 @@ namespace Characters.Player {
         }
 
         public void Enter(){
-            player.Movement.Stop();
+            player.Movement.Move(Vector2.zero); // para deslizando, pela Deceleration (o Stop() pararia na hora)
 
             wasLocked = player.LockOn.IsLocked;
             player.CharacterAnimator.Play(wasLocked ? player.Animations.IdleLockOn : player.Animations.Idle);

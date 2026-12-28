@@ -15,7 +15,13 @@ MonoBehaviour:
   idle: {fileID: 7400000, guid: da9966edf9f3b5e46bccd2127ad22a9f, type: 2}
   idleLockOn: {fileID: 7400000, guid: d6eaa0a0119f7cb49bfc5f1c7352d733, type: 2}
   walk: {fileID: 7400000, guid: 5cf410b487bc82f4abb4cb2365e0a2b9, type: 2}
+  turn: {fileID: 7400000, guid: 4bc33702237f55842ace44e22a4fa66c, type: 2}
+  run: {fileID: 7400000, guid: 3483bc829a271b04c93d6991d111295a, type: 2}
+  runBrake: {fileID: 7400000, guid: 7baf77783c0da45429e4cc09a3dd32b8, type: 2}
+  quickStep: {fileID: 7400000, guid: 9a37fe487d3200c45a2fc4cbdccd18a8, type: 2}
   jump: {fileID: 7400000, guid: 48b8eaff61213d944838f560724f464b, type: 2}
+  airJump: {fileID: 0}
+  fly: {fileID: 0}
   fall: {fileID: 7400000, guid: 6da118891a2df1a4497f6740421e6f10, type: 2}
   airDodge: {fileID: 7400000, guid: 9a37fe487d3200c45a2fc4cbdccd18a8, type: 2}
   wallSlide: {fileID: 7400000, guid: a1b182caf62b2a44d9a97db8e05693d7, type: 2}
