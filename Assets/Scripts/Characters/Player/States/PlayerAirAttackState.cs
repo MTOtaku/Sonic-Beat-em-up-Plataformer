@@ -18,7 +18,7 @@ namespace Characters.Player {
 
         public void Enter(){
             player.AirActions.ConsumeAttack();
-            //player.Movement.Stop(); // tirei temporariamente para testar no run(talvez até mantenha sem)
+            player.Movement.Move(Vector2.zero); // mantém o momentum, mas para de acelerar 
             isFollowUp = false;
             StartHit(0, player.Reader.MoveInput);
         }
