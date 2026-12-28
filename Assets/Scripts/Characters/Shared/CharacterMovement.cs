@@ -11,15 +11,6 @@ namespace Characters.Shared {
         [SerializeField] private float wallSlideSpeed = 2f;
         [SerializeField] private Vector2 wallJumpForce = new Vector2(8f, 12f);
 
-        public MovementStats Stats { get; private set; }
-        public bool IsGrounded { get; private set; }
-        public Vector3 WallNormal { get; private set; }
-        public float VerticalVelocity => verticalVelocity;
-        public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
-        public bool HitWall => (collisionFlags & CollisionFlags.Sides) != 0;
-        public bool IsAttached => attachedTo != null;
-        public bool HasLanded => IsGrounded && verticalVelocity <= 0f;
-
         private CharacterController controller;
         private Vector2 moveInput;
         private float verticalVelocity;
@@ -32,6 +23,18 @@ namespace Characters.Shared {
         private float airDecelerationOverride;
         private Vector3 moveVelocity;
         private bool canCutJump;
+
+        private bool isRunning;
+
+        public MovementStats Stats { get; private set; }
+        public bool IsGrounded { get; private set; }
+        public Vector3 WallNormal { get; private set; }
+        public float VerticalVelocity => verticalVelocity;
+        public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
+        public bool HitWall => (collisionFlags & CollisionFlags.Sides) != 0;
+        public bool IsAttached => attachedTo != null;
+        public bool HasLanded => IsGrounded && verticalVelocity <= 0f;
+        public float HorizontalSpeed => new Vector2(moveVelocity.x, moveVelocity.z).magnitude;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -93,7 +96,12 @@ namespace Characters.Shared {
             }
 
             bool hasInput = targetVelocity.sqrMagnitude > 0.0001f;
-            return hasInput ? Stats.Acceleration : Stats.Deceleration;
+
+            if (hasInput) {
+                return Stats.Acceleration;
+            }
+
+            return isRunning ? Stats.RunBrakeDeceleration : Stats.Deceleration;
         }
 
         public void SetStats(MovementStats stats){
@@ -125,7 +133,11 @@ namespace Characters.Shared {
             verticalVelocity = velocity;
             canCutJump = false;
         }
-
+        
+        public void SetRunning(bool running){
+            isRunning = running;
+        }
+        
         public void WallJump(Vector3 wallNormal){
             knockbackVelocity = wallNormal * wallJumpForce.x;
             verticalVelocity = wallJumpForce.y;

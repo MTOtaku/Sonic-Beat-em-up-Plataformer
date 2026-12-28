@@ -35,7 +35,7 @@ namespace Characters.Shared {
         [field: Tooltip("Tempo pra ainda conseguir pular depois de sair de uma borda andando, em segundos")]
         [field: SerializeField] public float CoyoteTime { get; private set; } = 0.1f;
 
-        [field: Header("Quick Step")]
+        [field: Header("Quick Step e Corrida")]
         [field: Tooltip("Velocidade do passo rápido")]
         [field: SerializeField] public float QuickStepSpeed { get; private set; } = 12f;
 
@@ -47,6 +47,12 @@ namespace Characters.Shared {
         
         [field: Tooltip("Tempo depois do fim do passo até poder dar outro, em segundos")]
         [field: SerializeField] public float QuickStepCooldown { get; private set; } = 0.35f;
+        
+        [field: Tooltip("Velocidade máxima correndo")]
+        [field: SerializeField] public float RunSpeed { get; private set; } = 9f;
+
+        [field: Tooltip("Quão rápido para ao frear a corrida. Menor que a Deceleration do chão, pra a freada durar o bastante pra animação de freio aparecer.")]
+        [field: SerializeField] public float RunBrakeDeceleration { get; private set; } = 20f;
         
         [field: Header("Voo")]
         [field: Tooltip("Pode voar. No ar, sem pulos extras sobrando, apertar o pulo começa o voo.")]

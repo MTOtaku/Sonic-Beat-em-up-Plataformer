@@ -53,8 +53,9 @@ namespace Characters.Shared {
         public AnimationClip IdleLockOn => idleLockOn != null ? idleLockOn : idle;
         public AnimationClip Walk => walk;
         public AnimationClip Turn => turn;
-        
         public AnimationClip QuickStep => quickStep != null ? quickStep : walk;
+        public AnimationClip Run => run != null ? run : walk;
+        public AnimationClip RunBrake => runBrake != null ? runBrake : idle;
 
         public AnimationClip Jump => jump;
         public AnimationClip AirJump => airJump != null ? airJump : jump;

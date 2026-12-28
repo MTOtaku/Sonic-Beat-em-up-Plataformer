@@ -48,6 +48,7 @@ namespace Characters.Player {
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
         public PlayerQuickStepState QuickStepState { get; private set; }
+        public PlayerRunState  RunState { get; private set; }
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
         public bool IsPushingWall {
@@ -93,6 +94,7 @@ namespace Characters.Player {
             BlockState = new PlayerBlockState(this);
             ParryState = new PlayerParryState(this);
             QuickStepState = new PlayerQuickStepState(this);
+            RunState = new PlayerRunState(this);
         }
 
         private void OnEnable(){

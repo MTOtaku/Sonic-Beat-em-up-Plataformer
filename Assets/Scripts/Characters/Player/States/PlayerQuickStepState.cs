@@ -46,6 +46,15 @@ namespace Characters.Player {
             if (timer < player.Movement.Stats.QuickStepDuration)
                 return;
 
+            bool isSideStep = direction.x != 0f;
+            bool stillHolding = player.Reader.MoveInput.x * direction.x > 0.5f;
+
+            if (isSideStep && stillHolding) {
+                player.RunState.SetDirection(direction.x);
+                player.StateMachine.ChangeState(player.RunState);
+                return;
+            }
+
             player.ReturnToNeutral();
         }
 

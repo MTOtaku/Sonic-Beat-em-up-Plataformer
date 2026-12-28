@@ -27,6 +27,8 @@ MonoBehaviour:
   <QuickStepDuration>k__BackingField: 0.2
   <QuickStepInvulnerability>k__BackingField: 0.12
   <QuickStepCooldown>k__BackingField: 0.35
+  <RunSpeed>k__BackingField: 12
+  <RunBrakeDeceleration>k__BackingField: 20
   <CanFly>k__BackingField: 0
   <FlyRiseSpeed>k__BackingField: 4
   <FlyFallSpeed>k__BackingField: 1.5
