@@ -49,6 +49,11 @@ namespace Characters.Player {
         }
 
         public void Exit(){
+            bool leavingGround = player.Movement.VerticalVelocity > 0f || !player.Movement.IsGrounded;
+
+            if (leavingGround && !isBraking)
+                player.Movement.KeepRunMomentum();
+
             player.Movement.SetRunning(false);
         }
 

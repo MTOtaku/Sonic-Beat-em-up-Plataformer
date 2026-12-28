@@ -23,6 +23,7 @@ namespace Characters.Shared {
         private float airDecelerationOverride;
         private Vector3 moveVelocity;
         private bool canCutJump;
+        private bool hasRunMomentum;
 
         private bool isRunning;
 
@@ -55,7 +56,8 @@ namespace Characters.Shared {
                 horizontal.Normalize();
             }
 
-            float speed = isRunning ? Stats.RunSpeed : Stats.MoveSpeed;
+            bool useRunSpeed = isRunning || (hasRunMomentum && !IsGrounded);
+            float speed = useRunSpeed ? Stats.RunSpeed : Stats.MoveSpeed;
             Vector3 targetVelocity = new Vector3(horizontal.x, 0f, horizontal.z * Stats.DepthSpeedMultiplier) * speed;
             moveVelocity = Vector3.MoveTowards(moveVelocity, targetVelocity, MoveRate(targetVelocity) * Time.deltaTime);
 
@@ -71,6 +73,9 @@ namespace Characters.Shared {
             Vector3 finalMove = moveVelocity + (Vector3.up * verticalVelocity) + knockbackVelocity;
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
+            if (HasLanded) {
+                hasRunMomentum = false;   
+            }
         }
 
         private void LateUpdate(){
@@ -221,6 +226,10 @@ namespace Characters.Shared {
             knockbackVelocity = Vector3.zero;
             moveVelocity = Vector3.zero;
             canCutJump = false;
+        }
+        
+        public void KeepRunMomentum(){
+            hasRunMomentum = true;
         }
     }
 }
