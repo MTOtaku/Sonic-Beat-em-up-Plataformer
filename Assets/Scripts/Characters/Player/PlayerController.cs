@@ -145,6 +145,7 @@ namespace Characters.Player {
                 return false;
             }
 
+            Reader.ConsumeJumpBuffer();
             AirActions.ConsumeJump();
             Movement.AirJump();
             return true;
@@ -235,6 +236,14 @@ namespace Characters.Player {
                 return true;
             }
 
+            if (Reader.JumpBuffered) {
+                Reader.ConsumeJumpBuffer();
+                AirActions.ConsumeCoyote();
+                Movement.Jump();
+                StateMachine.ChangeState(AirState);
+                return true;
+            }
+
             return false;
         }
 
@@ -272,10 +281,22 @@ namespace Characters.Player {
                 return false;
             }
 
+            Reader.ConsumeJumpBuffer();
             StateMachine.ChangeState(FlyState);
             return true;
         }
+        
+        public bool TryCoyoteJump(){
+            if (!Reader.JumpBuffered || !AirActions.HasCoyote) {
+                return false;
+            }
 
+            Reader.ConsumeJumpBuffer();
+            AirActions.ConsumeCoyote();
+            Movement.Jump();
+            return true;
+        }
+        
         public void UpdateFacing(Vector2 input){
             if (LockOn.IsLocked) {
                 Visual.FaceTarget(LockOn.CurrentTarget.transform.position);

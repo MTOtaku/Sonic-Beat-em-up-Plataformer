@@ -31,6 +31,7 @@ namespace Characters.Shared {
         private bool hasAirDecelerationOverride;
         private float airDecelerationOverride;
         private Vector3 moveVelocity;
+        private bool canCutJump;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -122,11 +123,13 @@ namespace Characters.Shared {
 
         public void SetVerticalVelocity(float velocity){
             verticalVelocity = velocity;
+            canCutJump = false;
         }
 
         public void WallJump(Vector3 wallNormal){
             knockbackVelocity = wallNormal * wallJumpForce.x;
             verticalVelocity = wallJumpForce.y;
+            canCutJump = false;
         }
 
         public void Move(Vector2 input){
@@ -135,21 +138,33 @@ namespace Characters.Shared {
 
         public void Jump(){
             verticalVelocity = JumpVelocity(Stats.JumpHeight);
+            canCutJump = true;
         }
 
         public void AirJump(){
             verticalVelocity = JumpVelocity(Stats.AirJumpHeight);
+            canCutJump = true;
         }
+        
+        public void CutJump(){
+            if (!canCutJump || verticalVelocity <= 0f) {
+                return;
+            }
 
+            verticalVelocity *= Stats.JumpCutMultiplier;
+            canCutJump = false;
+        }
 
         public void StopFalling(){
             if (verticalVelocity < 0f) {
                 verticalVelocity = 0f;
             }
+            canCutJump = false;
         }
 
         public void StopVertical(){
             verticalVelocity = 0f;
+            canCutJump = false;
         }
 
         public void Stop(){
@@ -171,6 +186,7 @@ namespace Characters.Shared {
 
             if (force.y != 0f) {
                 verticalVelocity = force.y;
+                canCutJump = false;
             }
         }
 
@@ -190,6 +206,7 @@ namespace Characters.Shared {
             verticalVelocity = 0f;
             knockbackVelocity = Vector3.zero;
             moveVelocity = Vector3.zero;
+            canCutJump = false;
         }
     }
 }

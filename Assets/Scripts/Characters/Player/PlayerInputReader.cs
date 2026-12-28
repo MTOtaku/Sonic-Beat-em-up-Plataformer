@@ -12,6 +12,7 @@ namespace Characters.Player {
         [SerializeField] private InputActionReference grabAction;
         [SerializeField] private InputActionReference lockOnAction;
         [SerializeField] private InputActionReference nextTargetAction;
+        [SerializeField] private float jumpBufferTime = 0.12f;
 
         public Vector2 MoveInput { get; private set; }
         public bool JumpPressed { get; private set; }
@@ -24,6 +25,9 @@ namespace Characters.Player {
         public bool SpecialPressed { get; private set; }
         public bool UltimatePressed { get; private set; }
         public bool SpecialHeld { get; private set; }
+        public bool JumpBuffered => Time.time - lastJumpPressTime <= jumpBufferTime;
+
+        private float lastJumpPressTime = float.NegativeInfinity;
 
         private void OnEnable(){
             moveAction.action.Enable();
@@ -59,6 +63,12 @@ namespace Characters.Player {
             SpecialPressed = specialAction.action.WasPressedThisFrame();
             UltimatePressed = ultimateAction.action.WasPressedThisFrame();
             SpecialHeld = specialAction.action.IsPressed();
+            if (JumpPressed)
+                lastJumpPressTime = Time.time;
+        }
+
+        public void ConsumeJumpBuffer(){
+            lastJumpPressTime = float.NegativeInfinity;
         }
     }
 }

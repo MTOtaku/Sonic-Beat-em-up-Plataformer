@@ -29,6 +29,13 @@ namespace Characters.Shared {
 
         [field: Tooltip("Quantos air dodges por pulo (só vale se o MoveSet tiver Can Air Dodge)")]
         [field: SerializeField] public int MaxAirDodges { get; private set; } = 1;
+        
+        [field: Tooltip("Quanto da velocidade de subida sobra ao soltar o pulo cedo. 0.5 = corta pela metade (pulo baixo). 1 = sem pulo variável.")]
+        [field: SerializeField] public float JumpCutMultiplier { get; private set; } = 0.5f;
+
+        [field: Tooltip("Tempo pra ainda conseguir pular depois de sair de uma borda andando, em segundos")]
+        [field: SerializeField] public float CoyoteTime { get; private set; } = 0.1f;
+        
 
         [field: Header("Voo")]
         [field: Tooltip("Pode voar. No ar, sem pulos extras sobrando, apertar o pulo começa o voo.")]
