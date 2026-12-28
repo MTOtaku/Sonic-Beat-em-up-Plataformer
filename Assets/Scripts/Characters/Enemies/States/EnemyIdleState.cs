@@ -10,7 +10,8 @@ namespace Characters.Enemies {
         }
 
         public void Enter(){
-            enemy.Movement.Stop();
+            enemy.Movement.Move(Vector2.zero); // alterado para ficar igual o do player
+            
             enemy.CharacterAnimator.Play(enemy.Animations.Idle);
         }
 

@@ -30,6 +30,7 @@ namespace Characters.Shared {
         private float gravityScale = 1f;
         private bool hasAirDecelerationOverride;
         private float airDecelerationOverride;
+        private Vector3 moveVelocity;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
@@ -44,11 +45,14 @@ namespace Characters.Shared {
             if (IsGrounded && verticalVelocity < 0f) {
                 verticalVelocity = -2f;
             }
-
+            
             Vector3 horizontal = new Vector3(moveInput.x, 0f, moveInput.y);
             if (horizontal.sqrMagnitude > 1f) {
                 horizontal.Normalize();
             }
+
+            Vector3 targetVelocity = new Vector3(horizontal.x, 0f, horizontal.z * Stats.DepthSpeedMultiplier) * Stats.MoveSpeed;
+            moveVelocity = Vector3.MoveTowards(moveVelocity, targetVelocity, MoveRate(targetVelocity) * Time.deltaTime);
 
             float deceleration = !IsGrounded && hasAirDecelerationOverride ? airDecelerationOverride : knockbackDeceleration;
             knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, deceleration * Time.deltaTime);
@@ -59,7 +63,7 @@ namespace Characters.Shared {
                 verticalVelocity = -wallSlideSpeed;
             }
 
-            Vector3 finalMove = (horizontal * Stats.MoveSpeed) + (Vector3.up * verticalVelocity) + (knockbackVelocity);
+            Vector3 finalMove = moveVelocity + (Vector3.up * verticalVelocity) + knockbackVelocity;
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
         }
@@ -80,6 +84,15 @@ namespace Characters.Shared {
 
         private float JumpVelocity(float height){
             return Mathf.Sqrt(2f * gravity * height);
+        }
+        
+        private float MoveRate(Vector3 targetVelocity){
+            if (!IsGrounded) {
+                return Stats.AirAcceleration;
+            }
+
+            bool hasInput = targetVelocity.sqrMagnitude > 0.0001f;
+            return hasInput ? Stats.Acceleration : Stats.Deceleration;
         }
 
         public void SetStats(MovementStats stats){
@@ -141,6 +154,7 @@ namespace Characters.Shared {
 
         public void Stop(){
             moveInput = Vector2.zero;
+            moveVelocity = Vector3.zero;
         }
 
         public void Freeze(){
@@ -175,6 +189,7 @@ namespace Characters.Shared {
             controller.enabled = true;
             verticalVelocity = 0f;
             knockbackVelocity = Vector3.zero;
+            moveVelocity = Vector3.zero;
         }
     }
 }

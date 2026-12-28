@@ -7,8 +7,21 @@ namespace Characters.Shared {
         [field: SerializeField] public float MoveSpeed { get; private set; } = 5f;
 
         [field: SerializeField] public float JumpHeight { get; private set; } = 1f;
+        
+        [field: Tooltip("Velocidade no eixo Z (profundidade) em relação ao X. 0.6 = anda a 60% da velocidade pra cima e pra baixo.")]
+        [field: SerializeField] public float DepthSpeedMultiplier { get; private set; } = 0.6f;
+
+        [field: Tooltip("Quão rápido chega na velocidade máxima no chão. Alto = resposta quase instantânea.")]
+        [field: SerializeField] public float Acceleration { get; private set; } = 60f;
+
+        [field: Tooltip("Quão rápido para no chão ao soltar o direcional. Alto = para quase na hora.")]
+        [field: SerializeField] public float Deceleration { get; private set; } = 50f;
 
         [field: Header("Ar")]
+        
+        [field: Tooltip("Controle no ar: quão rápido acelera, freia e muda de direção durante um pulo. Menor = pulo mais 'comprometido'.")]
+        [field: SerializeField] public float AirAcceleration { get; private set; } = 25f;
+        
         [field: SerializeField] public int MaxAirJumps { get; private set; }
 
         [field: Tooltip("Altura de cada pulo extra no ar")]
