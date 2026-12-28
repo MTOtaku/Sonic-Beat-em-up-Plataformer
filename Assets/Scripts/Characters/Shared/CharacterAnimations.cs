@@ -9,6 +9,9 @@ namespace Characters.Shared {
 
         [SerializeField] private AnimationClip idleLockOn;
         [SerializeField] private AnimationClip walk;
+        [SerializeField] private AnimationClip turn;
+        [SerializeField] private AnimationClip run;
+        [SerializeField] private AnimationClip runBrake;
 
         [Header("Ar")]
         [SerializeField] private AnimationClip jump;
@@ -48,6 +51,7 @@ namespace Characters.Shared {
         public AnimationClip Idle => idle;
         public AnimationClip IdleLockOn => idleLockOn != null ? idleLockOn : idle;
         public AnimationClip Walk => walk;
+        public AnimationClip Turn => turn;
 
         public AnimationClip Jump => jump;
         public AnimationClip AirJump => airJump != null ? airJump : jump;

@@ -31,10 +31,24 @@ namespace Characters.Player {
             }
 
             player.Movement.Move(input);
+
+            int previousFacing = player.Visual.FacingDirection;
             player.UpdateFacing(input);
+
+            if (player.Visual.FacingDirection != previousFacing) {
+                PlayTurn();
+            }
         }
 
         public void Exit(){
+        }
+        
+        private void PlayTurn(){
+            if (player.Animations.Turn == null) {
+                return;
+            }
+
+            player.CharacterAnimator.Play(player.Animations.Turn, player.Animations.Walk);
         }
     }
 }
