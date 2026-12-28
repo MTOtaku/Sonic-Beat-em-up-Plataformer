@@ -47,6 +47,7 @@ namespace Characters.Player {
         public PlayerWallJumpState WallJumpState { get; private set; }
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
+        public PlayerQuickStepState QuickStepState { get; private set; }
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
         public bool IsPushingWall {
@@ -91,6 +92,7 @@ namespace Characters.Player {
             HurtState = new PlayerHurtState(this);
             BlockState = new PlayerBlockState(this);
             ParryState = new PlayerParryState(this);
+            QuickStepState = new PlayerQuickStepState(this);
         }
 
         private void OnEnable(){
@@ -229,7 +231,13 @@ namespace Characters.Player {
                 StateMachine.ChangeState(AttackState);
                 return true;
             }
-
+            
+            if (Reader.DoubleTapDirection != Vector2.zero) {
+                QuickStepState.SetDirection(Reader.DoubleTapDirection);
+                StateMachine.ChangeState(QuickStepState);
+                return true;
+            }
+            
             if (Reader.JumpBuffered) {
                 Reader.ConsumeJumpBuffer();
                 AirActions.ConsumeCoyote();

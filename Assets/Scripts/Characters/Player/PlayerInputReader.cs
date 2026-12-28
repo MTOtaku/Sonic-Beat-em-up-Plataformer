@@ -13,6 +13,15 @@ namespace Characters.Player {
         [SerializeField] private InputActionReference lockOnAction;
         [SerializeField] private InputActionReference nextTargetAction;
         [SerializeField] private float jumpBufferTime = 0.12f;
+        [SerializeField] private float doubleTapWindow = 0.25f;
+
+        private Vector2 lastTapDirection;
+        private float lastTapTime = float.NegativeInfinity;
+        private bool wasNeutral = true;
+
+        private float lastJumpPressTime = float.NegativeInfinity;
+
+        public Vector2 DoubleTapDirection { get; private set; }
 
         public Vector2 MoveInput { get; private set; }
         public bool JumpPressed { get; private set; }
@@ -26,8 +35,6 @@ namespace Characters.Player {
         public bool UltimatePressed { get; private set; }
         public bool SpecialHeld { get; private set; }
         public bool JumpBuffered => Time.time - lastJumpPressTime <= jumpBufferTime;
-
-        private float lastJumpPressTime = float.NegativeInfinity;
 
         private void OnEnable(){
             moveAction.action.Enable();
@@ -63,12 +70,48 @@ namespace Characters.Player {
             SpecialPressed = specialAction.action.WasPressedThisFrame();
             UltimatePressed = ultimateAction.action.WasPressedThisFrame();
             SpecialHeld = specialAction.action.IsPressed();
-            if (JumpPressed)
+            if (JumpPressed) {
                 lastJumpPressTime = Time.time;
+            }
+
+            ReadDoubleTap();
         }
 
         public void ConsumeJumpBuffer(){
             lastJumpPressTime = float.NegativeInfinity;
+        }
+
+        private void ReadDoubleTap(){
+            DoubleTapDirection = Vector2.zero;
+
+            bool isNeutral = MoveInput.sqrMagnitude < 0.25f;
+
+            if (isNeutral) {
+                wasNeutral = true;
+                return;
+            }
+
+            if (!wasNeutral) {
+                return;
+            }
+
+            wasNeutral = false;
+            Vector2 direction = ToCardinal(MoveInput);
+
+            if (direction == lastTapDirection && Time.time - lastTapTime <= doubleTapWindow) {
+                DoubleTapDirection = direction;
+                lastTapTime = float.NegativeInfinity;
+                return;
+            }
+
+            lastTapDirection = direction;
+            lastTapTime = Time.time;
+        }
+
+        private static Vector2 ToCardinal(Vector2 input){
+            return Mathf.Abs(input.x) >= Mathf.Abs(input.y)
+                ? new Vector2(Mathf.Sign(input.x), 0f)
+                : new Vector2(0f, Mathf.Sign(input.y));
         }
     }
 }

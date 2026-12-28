@@ -35,7 +35,16 @@ namespace Characters.Shared {
         [field: Tooltip("Tempo pra ainda conseguir pular depois de sair de uma borda andando, em segundos")]
         [field: SerializeField] public float CoyoteTime { get; private set; } = 0.1f;
 
+        [field: Header("Quick Step")]
+        [field: Tooltip("Velocidade do passo rápido")]
+        [field: SerializeField] public float QuickStepSpeed { get; private set; } = 12f;
 
+        [field: Tooltip("Duração do passo, em segundos")]
+        [field: SerializeField] public float QuickStepDuration { get; private set; } = 0.2f;
+
+        [field: Tooltip("Tempo invulnerável no começo do passo, em segundos (0 = sem invulnerabilidade)")]
+        [field: SerializeField] public float QuickStepInvulnerability { get; private set; } = 0.12f;
+        
         [field: Header("Voo")]
         [field: Tooltip("Pode voar. No ar, sem pulos extras sobrando, apertar o pulo começa o voo.")]
         [field: SerializeField] public bool CanFly { get; private set; }
