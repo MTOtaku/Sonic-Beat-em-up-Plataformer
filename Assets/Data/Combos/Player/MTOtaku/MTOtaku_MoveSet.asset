@@ -37,6 +37,7 @@ MonoBehaviour:
   <CanAirDodge>k__BackingField: 1
   <AirDodgeForce>k__BackingField: 10
   <AirDodgeDuration>k__BackingField: 0.3
+  <DashAttack>k__BackingField: {fileID: 11400000, guid: 7c084de26eb5c9742b6753f465991469, type: 2}
   <GroundSpecials>k__BackingField:
     <Neutral>k__BackingField: {fileID: 11400000, guid: 76151c4afeaeca043bf9697e627fb88c, type: 2}
     <Up>k__BackingField: {fileID: 0}

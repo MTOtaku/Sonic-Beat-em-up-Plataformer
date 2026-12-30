@@ -48,6 +48,7 @@ namespace Characters.Player {
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
         public PlayerQuickStepState QuickStepState { get; private set; }
+        public PlayerDashAttackState DashAttackState  { get; private set; }
         public PlayerRunState RunState { get; private set; }
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
@@ -95,6 +96,7 @@ namespace Characters.Player {
             ParryState = new PlayerParryState(this);
             QuickStepState = new PlayerQuickStepState(this);
             RunState = new PlayerRunState(this);
+            DashAttackState = new PlayerDashAttackState(this);
         }
 
         private void OnEnable(){

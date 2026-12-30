@@ -28,7 +28,12 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-
+            
+            if (!isBraking && player.Reader.AttackPressed && player.MoveSet.DashAttack != null) {
+                player.StateMachine.ChangeState(player.DashAttackState);
+                return;
+            }
+            
             if (player.TryStartGroundAction()) {
                 return;
             }
