@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: MTOtaku_MovementStats
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.MovementStats
   <MoveSpeed>k__BackingField: 5
-  <JumpHeight>k__BackingField: 1
+  <JumpHeight>k__BackingField: 1.5
   <DepthSpeedMultiplier>k__BackingField: 0.6
   <Acceleration>k__BackingField: 60
   <Deceleration>k__BackingField: 50
   <AirAcceleration>k__BackingField: 25
   <MaxAirJumps>k__BackingField: 1
-  <AirJumpHeight>k__BackingField: 0.8
+  <AirJumpHeight>k__BackingField: 1
   <MaxAirDodges>k__BackingField: 1
   <JumpCutMultiplier>k__BackingField: 0.5
   <CoyoteTime>k__BackingField: 0.1

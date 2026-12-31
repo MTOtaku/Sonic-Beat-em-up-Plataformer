@@ -54,6 +54,9 @@ namespace Characters.Shared {
         [field: Tooltip("Quão rápido para ao frear a corrida. Menor que a Deceleration do chão, pra a freada durar o bastante pra animação de freio aparecer.")]
         [field: SerializeField] public float RunBrakeDeceleration { get; private set; } = 20f;
         
+        [field: Tooltip("Velocidade mínima pra o ataque correndo virar Dash Attack. Abaixo disso, sai o combo normal.")]
+        [field: SerializeField] public float DashAttackMinSpeed { get; private set; } = 6f;
+        
         [field: Header("Voo")]
         [field: Tooltip("Pode voar. No ar, sem pulos extras sobrando, apertar o pulo começa o voo.")]
         [field: SerializeField] public bool CanFly { get; private set; }

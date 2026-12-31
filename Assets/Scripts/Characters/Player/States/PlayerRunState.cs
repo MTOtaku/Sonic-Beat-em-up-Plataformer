@@ -28,7 +28,13 @@ namespace Characters.Player {
                 player.StateMachine.ChangeState(player.AirState);
                 return;
             }
-
+            
+            bool isFastEnough = player.Movement.HorizontalSpeed >= player.Movement.Stats.DashAttackMinSpeed;
+            if (!isBraking && isFastEnough && player.Reader.AttackPressed && player.MoveSet.DashAttack != null) {
+                player.StateMachine.ChangeState(player.DashAttackState);
+                return;
+            }
+            
             if (player.TryStartGroundAction()) {
                 return;
             }
