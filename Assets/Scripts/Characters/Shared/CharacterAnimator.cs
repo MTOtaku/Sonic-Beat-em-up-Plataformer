@@ -58,11 +58,11 @@ namespace Characters.Shared {
             StartClip(clip);
         }
 
-        public void Play(string extraName){
-            if (Animations.TryGetExtra(extraName, out AnimationClip clip))
+        public void Play(string clipName){
+            if (Animations.TryGetClip(clipName, out AnimationClip clip))
                 Play(clip);
             else
-                Debug.LogWarning($"{name} não tem a animação extra '{extraName}' na ficha", this);
+                Debug.LogWarning($"{name} não tem a animação '{clipName}' na ficha (nem padrão, nem extra)", this);
         }
 
         public void SetAnimations(CharacterAnimations animations){

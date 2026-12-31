@@ -14,14 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Combat.ComboAction
   <Damage>k__BackingField: 25
   <HitstunDuration>k__BackingField: 0.4
+  <HitstopDuration>k__BackingField: 0.1
   <Knockback>k__BackingField: {x: 10, y: 0}
   <KnockbackPower>k__BackingField: 3
   <Animation>k__BackingField: {fileID: 7400000, guid: f87fd05c0e178a84280707c6c6efc9ab, type: 2}
   <IsGrab>k__BackingField: 0
   <IsLauncher>k__BackingField: 1
   <SelfImpulse>k__BackingField: {x: 0, y: 0}
+  <ImpulseOnDashEvent>k__BackingField: 0
   <GravityScale>k__BackingField: 1
   <LastsUntilLanding>k__BackingField: 0
   <LandingTimeout>k__BackingField: 3
   <LandingFollowUp>k__BackingField: {fileID: 0}
   <MeterGain>k__BackingField: 10
+  <StopOnHit>k__BackingField: 0
