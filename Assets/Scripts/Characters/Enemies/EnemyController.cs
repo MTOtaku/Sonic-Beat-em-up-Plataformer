@@ -9,6 +9,7 @@ namespace Characters.Enemies {
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CharacterAnimator))]
     [RequireComponent(typeof(Toughness))]
+    [RequireComponent(typeof(HitStop))]
     public class EnemyController : MonoBehaviour {
         [Header("AI")] [SerializeField] private float detectionRange = 8f;
         [SerializeField] private float attackRangeX = 1.2f;
@@ -25,6 +26,7 @@ namespace Characters.Enemies {
         public Health Health { get; private set; }
         public CharacterAnimator CharacterAnimator { get; private set; }
         public Toughness Toughness { get; private set; }
+        public HitStop HitStop { get; private set; }
 
         public StateMachine StateMachine { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
@@ -66,6 +68,7 @@ namespace Characters.Enemies {
             Hurtbox = GetComponentInChildren<Hurtbox>();
             CharacterAnimator = GetComponent<CharacterAnimator>();
             Toughness = GetComponent<Toughness>();
+            HitStop = GetComponent<HitStop>();
 
             StateMachine = new StateMachine();
             IdleState = new EnemyIdleState(this);
@@ -99,6 +102,10 @@ namespace Characters.Enemies {
         }
 
         private void Update(){
+            if (HitStop.IsFrozen) {
+                return;
+            }
+
             StateMachine.Tick();
         }
 

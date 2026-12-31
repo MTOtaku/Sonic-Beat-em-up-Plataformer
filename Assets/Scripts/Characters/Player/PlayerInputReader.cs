@@ -15,12 +15,6 @@ namespace Characters.Player {
         [SerializeField] private float jumpBufferTime = 0.12f;
         [SerializeField] private float doubleTapWindow = 0.25f;
 
-        private Vector2 lastTapDirection;
-        private float lastTapTime = float.NegativeInfinity;
-        private bool wasNeutral = true;
-
-        private float lastJumpPressTime = float.NegativeInfinity;
-
         public Vector2 DoubleTapDirection { get; private set; }
 
         public Vector2 MoveInput { get; private set; }
@@ -35,6 +29,17 @@ namespace Characters.Player {
         public bool UltimatePressed { get; private set; }
         public bool SpecialHeld { get; private set; }
         public bool JumpBuffered => Time.time - lastJumpPressTime <= jumpBufferTime;
+
+        private Vector2 lastTapDirection;
+        private float lastTapTime = float.NegativeInfinity;
+        private bool wasNeutral = true;
+        private float lastJumpPressTime = float.NegativeInfinity;
+        private bool pendingJump;
+        private bool pendingAttack;
+        private bool pendingBlock;
+        private bool pendingSpecial;
+        private bool pendingUltimate;
+        private Vector2 pendingDoubleTap;
 
         private void OnEnable(){
             moveAction.action.Enable();
@@ -58,54 +63,69 @@ namespace Characters.Player {
             ultimateAction.action.Disable();
         }
 
-        public void ReadInput(){
+        public void ReadInput(bool isFrozen = false){
             MoveInput = moveAction.action.ReadValue<Vector2>();
-            JumpPressed = jumpAction.action.WasPressedThisFrame();
             JumpHeld = jumpAction.action.IsPressed();
-            AttackPressed = attackAction.action.WasPressedThisFrame();
-            BlockPressed = blockAction.action.WasPressedThisFrame();
             BlockHeld = blockAction.action.IsPressed();
+            SpecialHeld = specialAction.action.IsPressed();
+
+            JumpPressed = ReadPress(jumpAction, ref pendingJump, isFrozen);
+            AttackPressed = ReadPress(attackAction, ref pendingAttack, isFrozen);
+            BlockPressed = ReadPress(blockAction, ref pendingBlock, isFrozen);
+            SpecialPressed = ReadPress(specialAction, ref pendingSpecial, isFrozen);
+            UltimatePressed = ReadPress(ultimateAction, ref pendingUltimate, isFrozen);
+
             LockOnPressed = lockOnAction.action.WasPressedThisFrame();
             NextTargetPressed = nextTargetAction.action.WasPressedThisFrame();
-            SpecialPressed = specialAction.action.WasPressedThisFrame();
-            UltimatePressed = ultimateAction.action.WasPressedThisFrame();
-            SpecialHeld = specialAction.action.IsPressed();
+
             if (JumpPressed) {
                 lastJumpPressTime = Time.time;
             }
 
-            ReadDoubleTap();
+            Vector2 tap = ReadDoubleTap();
+
+            if (tap == Vector2.zero) {
+                tap = pendingDoubleTap;
+            }
+
+            pendingDoubleTap = isFrozen ? tap : Vector2.zero;
+            DoubleTapDirection = isFrozen ? Vector2.zero : tap;
+        }
+
+        // Garante o Input Buffer mesmo com o congelamento do HitStop
+        private static bool ReadPress(InputActionReference input, ref bool pending, bool isFrozen){
+            bool pressed = input.action.WasPressedThisFrame() || pending;
+            pending = isFrozen && pressed;
+            return !isFrozen && pressed;
         }
 
         public void ConsumeJumpBuffer(){
             lastJumpPressTime = float.NegativeInfinity;
         }
 
-        private void ReadDoubleTap(){
-            DoubleTapDirection = Vector2.zero;
-
+        private Vector2 ReadDoubleTap(){
             bool isNeutral = MoveInput.sqrMagnitude < 0.25f;
 
             if (isNeutral) {
                 wasNeutral = true;
-                return;
+                return Vector2.zero;
             }
 
             if (!wasNeutral) {
-                return;
+                return Vector2.zero;
             }
 
             wasNeutral = false;
             Vector2 direction = ToCardinal(MoveInput);
 
             if (direction == lastTapDirection && Time.time - lastTapTime <= doubleTapWindow) {
-                DoubleTapDirection = direction;
                 lastTapTime = float.NegativeInfinity;
-                return;
+                return direction;
             }
 
             lastTapDirection = direction;
             lastTapTime = Time.time;
+            return Vector2.zero;
         }
 
         private static Vector2 ToCardinal(Vector2 input){

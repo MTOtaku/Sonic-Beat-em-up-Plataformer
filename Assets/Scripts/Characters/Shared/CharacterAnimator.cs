@@ -14,6 +14,7 @@ namespace Characters.Shared {
         private AnimationClipPlayable current;
         private AnimationClip currentClip;
         private AnimationClip nextClip;
+        private bool isPaused;
 
         private void Awake(){
             Animations = defaultAnimations;
@@ -76,8 +77,16 @@ namespace Characters.Shared {
                 current.Destroy();
 
             current = AnimationClipPlayable.Create(graph, clip);
+            current.SetSpeed(isPaused ? 0 : 1);
             output.SetSourcePlayable(current);
             currentClip = clip;
+        }
+
+        public void SetPaused(bool paused){
+            isPaused = paused;
+
+            if (current.IsValid())
+                current.SetSpeed(paused ? 0 : 1);
         }
     }
 }

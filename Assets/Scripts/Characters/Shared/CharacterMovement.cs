@@ -13,6 +13,17 @@ namespace Characters.Shared {
         [SerializeField] private float groundSnapDistance = 0.5f;
         [SerializeField] private LayerMask groundLayers = ~0;
 
+        public MovementStats Stats { get; private set; }
+        public bool IsGrounded { get; private set; }
+        public Vector3 WallNormal { get; private set; }
+        public float VerticalVelocity => verticalVelocity;
+        public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
+        public bool HitWall => (collisionFlags & CollisionFlags.Sides) != 0;
+        public bool IsAttached => attachedTo != null;
+        public bool HasLanded => IsGrounded && verticalVelocity <= 0f;
+        public float HorizontalSpeed => new Vector2(moveVelocity.x, moveVelocity.z).magnitude;
+        private bool IsFrozen => hitStop != null && hitStop.IsFrozen;
+
         private CharacterController controller;
         private Vector2 moveInput;
         private float verticalVelocity;
@@ -26,31 +37,22 @@ namespace Characters.Shared {
         private Vector3 moveVelocity;
         private bool canCutJump;
         private bool hasRunMomentum;
-
         private bool isRunning;
-
-        public MovementStats Stats { get; private set; }
-        public bool IsGrounded { get; private set; }
-        public Vector3 WallNormal { get; private set; }
-        public float VerticalVelocity => verticalVelocity;
-        public bool HasKnockback => knockbackVelocity.sqrMagnitude > 0.01f;
-        public bool HitWall => (collisionFlags & CollisionFlags.Sides) != 0;
-        public bool IsAttached => attachedTo != null;
-        public bool HasLanded => IsGrounded && verticalVelocity <= 0f;
-        public float HorizontalSpeed => new Vector2(moveVelocity.x, moveVelocity.z).magnitude;
+        private HitStop hitStop;
 
         private void Awake(){
             controller = GetComponent<CharacterController>();
             Stats = defaultStats;
+            TryGetComponent(out hitStop);
         }
 
         private void Update(){
-            if (IsAttached) {
+            if (IsAttached || IsFrozen) {
                 return;
             }
-            
+
             bool wasGrounded = IsGrounded;
-            
+
             if (IsGrounded && verticalVelocity < 0f) {
                 verticalVelocity = -2f;
             }
@@ -78,9 +80,9 @@ namespace Characters.Shared {
             collisionFlags = controller.Move(finalMove * Time.deltaTime);
             IsGrounded = controller.isGrounded;
             SnapToGround(wasGrounded);
-            
+
             if (HasLanded) {
-                hasRunMomentum = false;   
+                hasRunMomentum = false;
             }
         }
 
@@ -233,11 +235,11 @@ namespace Characters.Shared {
             moveVelocity = Vector3.zero;
             canCutJump = false;
         }
-        
+
         public void KeepRunMomentum(){
             hasRunMomentum = true;
         }
-        
+
         private void SnapToGround(bool wasGrounded){
             if (!wasGrounded || IsGrounded || verticalVelocity > 0f) {
                 return;
