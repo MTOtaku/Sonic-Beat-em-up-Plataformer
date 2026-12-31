@@ -63,6 +63,8 @@ GameObject:
   - component: {fileID: 3404914695970073827}
   - component: {fileID: 1829930659496218039}
   - component: {fileID: 7540187697944893168}
+  - component: {fileID: 7282063130792658259}
+  - component: {fileID: 370795042841815933}
   m_Layer: 6
   m_Name: Enemy_Template
   m_TagString: Untagged
@@ -123,12 +125,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1324cc117e2edca4390c69d4ce857377, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterMovement
-  moveSpeed: 10
-  jumpHeight: 1
+  defaultStats: {fileID: 0}
   gravity: 30
   knockbackDeceleration: 20
   wallSlideSpeed: 2
   wallJumpForce: {x: 8, y: 12}
+  groundSnapDistance: 0.5
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &8854508878722110315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,8 +232,16 @@ MonoBehaviour:
   armor: 0
   throwThreshold: 4
   wallStunDuration: 1.5
-  juggleGravityScale: 0.5
   parryStunDuration: 1
+  airGravityScale: 1
+  hangTime: 0.15
+  hangGravityScale: 0.2
+  hangDecay: 0.7
+  minKnockdownTime: 0.6
+  groundBounceFactor: 0.35
+  minGroundBounceSpeed: 3
+  airDrag: 3
+  bounceHorizontalKeep: 0.7
 --- !u!114 &7540187697944893168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,6 +254,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e12ec399bf594e55b9daf517cb6ed97b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combat.Targetable
+--- !u!114 &7282063130792658259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716700716706334574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 522bca3c73934f9bb82d4df588f68815, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.HitStop
+  maxDuration: 0.25
+--- !u!114 &370795042841815933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716700716706334574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404d89b7a88a4553a7515027b70879fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.HitFeedback
 --- !u!1 &4144896550497797183
 GameObject:
   m_ObjectHideFlags: 0

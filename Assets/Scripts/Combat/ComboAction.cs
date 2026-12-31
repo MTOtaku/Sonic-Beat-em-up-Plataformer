@@ -5,6 +5,8 @@ namespace Combat {
     public class ComboAction : ScriptableObject {
         [field: SerializeField] public int Damage { get; private set; } = 10;
         [field: SerializeField] public float HitstunDuration { get; private set; } = 0.4f;
+        [field: Tooltip("Tempo que o atacante e o atingido congelam no acerto, em segundos. Fraco ~0.05, médio ~0.08, forte ~0.12. 0 = sem hitstop.")]
+        [field: SerializeField] public float HitstopDuration { get; private set; } = 0.06f;
         [field: SerializeField] public Vector2 Knockback { get; private set; } = Vector2.zero;
         [field: SerializeField] public int KnockbackPower { get; private set; } = 1;
         [field: SerializeField] public AnimationClip Animation { get; private set; }

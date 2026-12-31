@@ -67,6 +67,7 @@ namespace Combat {
                     Power = currentAction.KnockbackPower,
                     GrabPoint = currentAction.IsGrab ? grabPoint : null,
                     IsLauncher = currentAction.IsLauncher,
+                    Hitstop = currentAction.HitstopDuration,
                 };
 
                 GuardResult result = hurtbox.TakeHit(hit);

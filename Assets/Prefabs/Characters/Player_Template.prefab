@@ -300,8 +300,11 @@ GameObject:
   - component: {fileID: 780740561526202836}
   - component: {fileID: 3820005645863742689}
   - component: {fileID: 1363581207159978409}
+  - component: {fileID: 4169028121969392811}
   - component: {fileID: 2582736801555277945}
   - component: {fileID: 4324375161109317910}
+  - component: {fileID: 4085528106348432026}
+  - component: {fileID: 3299593586697224775}
   m_Layer: 3
   m_Name: Player_Template
   m_TagString: Untagged
@@ -363,11 +366,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
   defaultStats: {fileID: 11400000, guid: 1e4484c94b0a9ec459149af831957ce3, type: 2}
-  jumpHeight: 1
   gravity: 25
   knockbackDeceleration: 20
   wallSlideSpeed: 0.5
   wallJumpForce: {x: 10, y: 10}
+  groundSnapDistance: 0.5
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &602970973661815630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -484,6 +490,8 @@ MonoBehaviour:
   grabAction: {fileID: 2262863750925380588, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   lockOnAction: {fileID: -375833370041126842, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   nextTargetAction: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpBufferTime: 0.12
+  doubleTapWindow: 0.25
 --- !u!114 &780740561526202836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -525,6 +533,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.CharacterAnimator
   animator: {fileID: 8358519431571697970}
   defaultAnimations: {fileID: 11400000, guid: f1cca5276aae8984e813f531ee32990c, type: 2}
+--- !u!114 &4169028121969392811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 522bca3c73934f9bb82d4df588f68815, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Shared.HitStop
+  maxDuration: 0.25
 --- !u!114 &2582736801555277945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -549,3 +570,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73083fd383154ab3b1bd229178b2f2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.FormHandler
+--- !u!114 &4085528106348432026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26145be91388439b835ed689582df367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.Player.AirActions
+--- !u!114 &3299593586697224775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8959358100915691096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404d89b7a88a4553a7515027b70879fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Combat.HitFeedback

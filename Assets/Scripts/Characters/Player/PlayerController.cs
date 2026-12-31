@@ -15,6 +15,7 @@ namespace Characters.Player {
     [RequireComponent(typeof(UltimateMeter))]
     [RequireComponent(typeof(FormHandler))]
     [RequireComponent(typeof(AirActions))]
+    [RequireComponent(typeof(HitStop))]
     public class PlayerController : MonoBehaviour {
         [SerializeField] private MoveSet moveSet;
         public CharacterMovement Movement { get; private set; }
@@ -33,6 +34,7 @@ namespace Characters.Player {
         public AnimationEventReceiver AnimationEvents { get; private set; }
         public FormHandler FormHandler { get; private set; }
         public AirActions AirActions { get; private set; }
+        public HitStop HitStop { get; private set; }
 
 
         public StateMachine StateMachine { get; private set; }
@@ -48,7 +50,7 @@ namespace Characters.Player {
         public PlayerBlockState BlockState { get; private set; }
         public PlayerParryState ParryState { get; private set; }
         public PlayerQuickStepState QuickStepState { get; private set; }
-        public PlayerDashAttackState DashAttackState  { get; private set; }
+        public PlayerDashAttackState DashAttackState { get; private set; }
         public PlayerRunState RunState { get; private set; }
         public MoveSet MoveSet => formMoveSet != null ? formMoveSet : moveSet;
 
@@ -80,6 +82,7 @@ namespace Characters.Player {
             AnimationEvents = GetComponentInChildren<AnimationEventReceiver>();
             FormHandler = GetComponent<FormHandler>();
             AirActions = GetComponent<AirActions>();
+            HitStop = GetComponent<HitStop>();
 
             StateMachine = new StateMachine();
             IdleState = new PlayerIdleState(this);
@@ -110,7 +113,7 @@ namespace Characters.Player {
         }
 
         private void Update(){
-            Reader.ReadInput();
+            Reader.ReadInput(HitStop.IsFrozen);
 
             if (Reader.LockOnPressed) {
                 LockOn.Toggle();
@@ -122,6 +125,10 @@ namespace Characters.Player {
 
             if (Movement.IsGrounded) {
                 AirActions.Restore();
+            }
+
+            if (HitStop.IsFrozen) {
+                return;
             }
 
             StateMachine.Tick();

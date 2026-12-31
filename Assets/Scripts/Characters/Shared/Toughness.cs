@@ -39,6 +39,10 @@ namespace Characters.Shared {
         [Tooltip("Quanto da velocidade pra frente sobra a cada quique. 0.7 = perde 30% a cada quique.")]
         [SerializeField] private float bounceHorizontalKeep = 0.7f;
 
+        private bool hasOverride;
+        private int overrideArmor;
+        private int overrideThrowThreshold;
+
         public float AirDrag => airDrag;
         public float BounceHorizontalKeep => bounceHorizontalKeep;
         public float GroundBounceFactor => groundBounceFactor;
@@ -54,10 +58,6 @@ namespace Characters.Shared {
         public float HangGravityScale => hangGravityScale;
         public float HangDecay => hangDecay;
         public float MinKnockdownTime => minKnockdownTime;
-
-        private bool hasOverride;
-        private int overrideArmor;
-        private int overrideThrowThreshold;
 
         public HitReaction Evaluate(HitData hit){
             if (hit.Power < Armor) {
