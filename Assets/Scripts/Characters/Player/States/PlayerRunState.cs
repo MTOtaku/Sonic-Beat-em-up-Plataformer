@@ -29,7 +29,8 @@ namespace Characters.Player {
                 return;
             }
             
-            if (!isBraking && player.Reader.AttackPressed && player.MoveSet.DashAttack != null) {
+            bool isFastEnough = player.Movement.HorizontalSpeed >= player.Movement.Stats.DashAttackMinSpeed;
+            if (!isBraking && isFastEnough && player.Reader.AttackPressed && player.MoveSet.DashAttack != null) {
                 player.StateMachine.ChangeState(player.DashAttackState);
                 return;
             }

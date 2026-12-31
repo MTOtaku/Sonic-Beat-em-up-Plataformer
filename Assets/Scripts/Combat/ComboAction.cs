@@ -17,6 +17,9 @@ namespace Combat {
         [field: SerializeField] public float LandingTimeout { get; private set; } = 3f;
         [field: SerializeField] public ComboAction LandingFollowUp { get; private set; }
         [field: SerializeField] public float MeterGain { get; private set; } = 5f;
+        [field: Tooltip("Ao acertar, o atacante perde o momentum e para de deslizar. Bom pra golpes multi-hit que avançam.")]
+        [field: SerializeField] public bool StopOnHit { get; private set; }
+        
         public float Duration => Animation.length;
     }
 }
