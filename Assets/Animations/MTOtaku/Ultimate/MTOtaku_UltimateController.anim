@@ -3646,7 +3646,7 @@ AnimationClip:
     messageOptions: 0
   - time: 1.3
     functionName: GrabbedAnimation
-    data: Hurt_HighKnockback
+    data: HurtHighKnockback
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
@@ -3660,7 +3660,7 @@ AnimationClip:
     messageOptions: 0
   - time: 1.5833334
     functionName: GrabbedAnimation
-    data: Hurt_HighKnockback
+    data: HurtHighKnockback
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
@@ -3674,14 +3674,14 @@ AnimationClip:
     messageOptions: 0
   - time: 2.3166666
     functionName: GrabbedAnimation
-    data: Hurt_HighKnockback
+    data: HurtHighKnockback
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
   - time: 2.7
     functionName: GrabbedAnimation
-    data: Hurt_AirRise
+    data: HurtAirRise
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
@@ -3695,7 +3695,7 @@ AnimationClip:
     messageOptions: 0
   - time: 3.3
     functionName: GrabbedAnimation
-    data: Hurt_HighKnockback
+    data: HurtHighKnockback
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0

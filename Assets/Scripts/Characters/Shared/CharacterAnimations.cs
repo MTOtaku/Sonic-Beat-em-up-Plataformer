@@ -83,7 +83,50 @@ namespace Characters.Shared {
         public AnimationClip GroundBounce => groundBounce != null ? groundBounce : Knockdown;
         public AnimationClip GetUp => getUp;
 
-        public bool TryGetExtra(string extraName, out AnimationClip clip){
+        // Procura pelo nome: primeiro nos extras, depois nas animações padrão da ficha
+        public bool TryGetClip(string clipName, out AnimationClip clip){
+            if (TryGetExtra(clipName, out clip)) {
+                return true;
+            }
+
+            clip = clipName switch {
+                nameof(Idle) => Idle,
+                nameof(IdleLockOn) => IdleLockOn,
+                nameof(Walk) => Walk,
+                nameof(Turn) => Turn,
+                nameof(Run) => Run,
+                nameof(RunBrake) => RunBrake,
+                nameof(QuickStep) => QuickStep,
+                nameof(Jump) => Jump,
+                nameof(AirJump) => AirJump,
+                nameof(Fly) => Fly,
+                nameof(Fall) => Fall,
+                nameof(AirDodge) => AirDodge,
+                nameof(WallSlide) => WallSlide,
+                nameof(WallJump) => WallJump,
+                nameof(GroundBlockHold) => GroundBlockHold,
+                nameof(GroundBlockHit) => GroundBlockHit,
+                nameof(AirBlockHold) => AirBlockHold,
+                nameof(AirBlockHit) => AirBlockHit,
+                nameof(Parry) => Parry,
+                nameof(Hurt) => Hurt,
+                nameof(HurtAirRise) => HurtAirRise,
+                nameof(HurtAirFall) => HurtAirFall,
+                nameof(HurtAirFallLoop) => HurtAirFallLoop,
+                nameof(HurtHighKnockback) => HurtHighKnockback,
+                nameof(StunGround) => StunGround,
+                nameof(StunAir) => StunAir,
+                nameof(Grabbed) => Grabbed,
+                nameof(Knockdown) => Knockdown,
+                nameof(GroundBounce) => GroundBounce,
+                nameof(GetUp) => GetUp,
+                _ => null,
+            };
+
+            return clip != null;
+        }
+
+        private bool TryGetExtra(string extraName, out AnimationClip clip){
             foreach (NamedAnimation extra in extras) {
                 if (extra.Name == extraName) {
                     clip = extra.Clip;
